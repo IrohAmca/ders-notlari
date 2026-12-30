@@ -1,0 +1,184 @@
+{
+  "siteTitle": "Ders Notları Portalı",
+  "siteSubtitle": "Defter düzeninde hazırlanmış HTML ders notları ve indirilebilir PDF çalışma paketleri.",
+  "updatedAt": "2026-12-29",
+  "sharedResources": [],
+  "courses": [
+    {
+      "id": "sinyaller",
+      "title": "Sinyaller ve Sistemler",
+      "code": "Hafta 8–13",
+      "subtitle": "8–13. haftaların ders anlatımları, sağ kenarda sezgisel mini notlar, adım adım çözümlü sorular ve formül özetleri.",
+      "accent": "navy",
+      "badge": "6 Hafta",
+      "stats": "6 hafta · 28 konu · 24 soru",
+      "path": "courses/sinyaller/index.html",
+      "resources": [],
+      "tags": [
+        "LTI Sistemler",
+        "Konvolüsyon",
+        "Fourier Serisi",
+        "CTFT"
+      ],
+      "items": [
+        {
+          "id": "hafta-08",
+          "label": "Hafta 8",
+          "title": "LZD (LTI) Sistemler ve Ayrık Zamanlı Konvolüsyon",
+          "description": "Dirak ayrışımı, impuls yanıtı, süperpozisyonla çıkış hesabı ve grafiksel konvolüsyon yöntemi.",
+          "meta": "4 konu · 5 soru",
+          "html": "courses/sinyaller/hafta-08.html",
+          "pdf": "courses/sinyaller/pdf/hafta-08.pdf"
+        },
+        {
+          "id": "hafta-09",
+          "label": "Hafta 9",
+          "title": "Sürekli Zamanlı Konvolüsyon ve LTI Sistemlerin Özellikleri",
+          "description": "Grafiksel konvolüsyon integrali, çakışma durumları, dürtü özelliği ve paralel bağlantıda eşdeğer impuls yanıtı.",
+          "meta": "3 konu · 2 soru",
+          "html": "courses/sinyaller/hafta-09.html",
+          "pdf": "courses/sinyaller/pdf/hafta-09.pdf"
+        },
+        {
+          "id": "hafta-10",
+          "label": "Hafta 10",
+          "title": "LTI Sistemlerin Özellikleri ve Bağlantı Yapıları",
+          "description": "Konvolüsyonun yer değişme, dağılma ve birleşme özellikleri; paralel ve seri bağlantılar ile dürtü fonksiyonu (Dirac) özelliği.",
+          "meta": "5 konu · 4 soru",
+          "html": "courses/sinyaller/hafta-10.html",
+          "pdf": "courses/sinyaller/pdf/hafta-10.pdf"
+        },
+        {
+          "id": "hafta-11",
+          "label": "Hafta 11",
+          "title": "Periyodik Sinyallerin Fourier Serisi Gösterimi",
+          "description": "Dikgen fonksiyonlar, vektör analojisi, kompleks üstel Fourier serisi, kare dalganın katsayıları, spektrum çizimi ve MATLAB doğrulaması.",
+          "meta": "4 konu · 2 soru",
+          "html": "courses/sinyaller/hafta-11.html",
+          "pdf": "courses/sinyaller/pdf/hafta-11.pdf"
+        },
+        {
+          "id": "hafta-12",
+          "label": "Hafta 12",
+          "title": "Fourier Serileri: Dirichlet Şartları ve Özellikler",
+          "description": "Doğrusallık, zaman kaydırma, türev/integral özellikleri, tarak fonksiyonu ve harmonik spektrumu.",
+          "meta": "7 konu · 6 soru",
+          "html": "courses/sinyaller/hafta-12.html",
+          "pdf": "courses/sinyaller/pdf/hafta-12.pdf"
+        },
+        {
+          "id": "hafta-13",
+          "label": "Hafta 13",
+          "title": "Sürekli Zamanlı Fourier Dönüşümü (CTFT)",
+          "description": "Periyodikten periyodik olmayana geçiş, analiz/sentez denklemleri, yakınsama şartları ve temel dönüşüm çiftleri.",
+          "meta": "5 konu · 5 soru",
+          "html": "courses/sinyaller/hafta-13.html",
+          "pdf": "courses/sinyaller/pdf/hafta-13.pdf"
+        }
+      ]
+    },
+    {
+      "id": "elektronik-1",
+      "title": "Elektronik 1 (Final)",
+      "code": "Konu & Çözümler",
+      "subtitle": "Diyot, Zener, BJT AC analizi, h-parametreleri, kaskad yükselteçler, FET ve çıkmış sınav soru çözümleri.",
+      "accent": "brown",
+      "badge": "3 Fasikül",
+      "stats": "2 konu anlatımı · 1 soru çözümü",
+      "path": "courses/elektronik-1/index.html",
+      "resources": [],
+      "tags": [
+        "Diyot & Zener",
+        "BJT AC Analizi",
+        "h-Parametre",
+        "Kaskad & FET",
+        "Çıkmış Sorular"
+      ],
+      "items": [
+        {
+          "id": "01_Konu_Anlatimi_Diyot_Zener_ve_BJT_AC",
+          "label": "Fasikül 01",
+          "title": "Diyot, Zener ve BJT AC Analizi",
+          "description": "Diyot devreleri, Zener regülatör analizi ve BJT küçük sinyal AC eşdeğer devre konu anlatımı.",
+          "meta": "Konu anlatımı",
+          "html": "courses/elektronik-1/01_Konu_Anlatimi_Diyot_Zener_ve_BJT_AC.html",
+          "pdf": "courses/elektronik-1/pdf/01_Konu_Anlatimi_Diyot_Zener_ve_BJT_AC.pdf"
+        },
+        {
+          "id": "02_Konu_Anlatimi_hParam_Kaskad_ve_FET",
+          "label": "Fasikül 02",
+          "title": "h-Parametre, Kaskad ve FET",
+          "description": "İki kapılı h-parametre modeli, kaskad bağlı yükselteçler ve FET devreleri konu anlatımı.",
+          "meta": "Konu anlatımı",
+          "html": "courses/elektronik-1/02_Konu_Anlatimi_hParam_Kaskad_ve_FET.html",
+          "pdf": "courses/elektronik-1/pdf/02_Konu_Anlatimi_hParam_Kaskad_ve_FET.pdf"
+        },
+        {
+          "id": "03_Cikmis_Final_ve_Vize_Sorulari_Cozumleri",
+          "label": "Fasikül 03",
+          "title": "Çıkmış Final ve Vize Soruları Çözümleri",
+          "description": "Geçmiş final ve vize sorularının adım adım çözümleri, devre şemaları ve kontrol notları.",
+          "meta": "Çözümlü sorular",
+          "html": "courses/elektronik-1/03_Cikmis_Final_ve_Vize_Sorulari_Cozumleri.html",
+          "pdf": "courses/elektronik-1/pdf/03_Cikmis_Final_ve_Vize_Sorulari_Cozumleri.pdf"
+        }
+      ]
+    },
+    {
+      "id": "diferansiyel-denklemler",
+      "title": "Diferansiyel Denklemler",
+      "code": "Konu & Çözümler",
+      "subtitle": "Yüksek mertebe, BKK, Legendre, Laplace dönüşümleri, devre çözümleri, transfer fonksiyonu, akciğer RC modeli ve çıkmış vize/final çözümleri.",
+      "accent": "navy",
+      "badge": "4 Fasikül",
+      "stats": "2 konu anlatımı · 2 sınav çözümü",
+      "path": "courses/diferansiyel-denklemler/index.html",
+      "resources": [],
+      "tags": [
+        "Yüksek Mertebe & BKK",
+        "Legendre",
+        "Laplace & Devreler",
+        "Transfer Fonksiyonu",
+        "Çıkmış Vize & Final"
+      ],
+      "items": [
+        {
+          "id": "01_Konu_Anlatimi_Yuksek_Mertebe_BKK_ve_Legendre",
+          "label": "Fasikül 01",
+          "title": "Yüksek Mertebe, BKK, Legendre ve Vize Çözümleri",
+          "description": "Yüksek mertebeden sabit katsayılı homojen denklemler, belirsiz katsayılar yöntemi, parametrelerin değişimi, Legendre denklemleri ve videoda çözülen 11 vize sorusu.",
+          "meta": "Video 17–19, 22 · Konu + 11 vize sorusu",
+          "html": "courses/diferansiyel-denklemler/01_Konu_Anlatimi_Yuksek_Mertebe_BKK_ve_Legendre.html",
+          "pdf": "courses/diferansiyel-denklemler/pdf/01_Konu_Anlatimi_Yuksek_Mertebe_BKK_ve_Legendre.pdf"
+        },
+        {
+          "id": "02_Konu_Anlatimi_Laplace_Devre_ve_Transfer_Fonksiyonu",
+          "label": "Fasikül 02",
+          "title": "Laplace Dönüşümü, Devre Çözümleri ve Transfer Fonksiyonu",
+          "description": "Laplace dönüşümü temelleri ve s-kaydırma, seri RC/RL/RLC devre çözümleri, başlangıç akımlı RL bütünleme sorusu, sıfır/kutup kararlılık analizi ve akciğer RC modeli.",
+          "meta": "Video 23–25 · Konu + Akciğer RC modeli",
+          "html": "courses/diferansiyel-denklemler/02_Konu_Anlatimi_Laplace_Devre_ve_Transfer_Fonksiyonu.html",
+          "pdf": "courses/diferansiyel-denklemler/pdf/02_Konu_Anlatimi_Laplace_Devre_ve_Transfer_Fonksiyonu.pdf"
+        },
+        {
+          "id": "03_Cikmis_Vize_Sorulari_ve_Cozumleri",
+          "label": "Fasikül 03",
+          "title": "Çıkmış Vize Soruları ve Çözümleri",
+          "description": "ERÜ BM 2023-2024 vize sınavı (7 soru), öğrenci defter soruları ve doğrulanmış hata düzeltmeleri ile Fen Fak 80 vize alıştırması özeti.",
+          "meta": "2023-24 Vize + defter soruları",
+          "html": "courses/diferansiyel-denklemler/03_Cikmis_Vize_Sorulari_ve_Cozumleri.html",
+          "pdf": "courses/diferansiyel-denklemler/pdf/03_Cikmis_Vize_Sorulari_ve_Cozumleri.pdf"
+        },
+        {
+          "id": "04_Cikmis_Final_Sorulari_ve_Cozumleri",
+          "label": "Fasikül 04",
+          "title": "Çıkmış Final Soruları ve Çözümleri",
+          "description": "ERÜ BM 11.01.2024 ve 09.01.2025 finalleri ile Fen Fak MAT 221 2022 finallerinin adım adım doğrulanmış çözümleri ve ek Fen Fak PDF özeti.",
+          "meta": "2024 & 2025 Final + Fen Fak MAT 221",
+          "html": "courses/diferansiyel-denklemler/04_Cikmis_Final_Sorulari_ve_Cozumleri.html",
+          "pdf": "courses/diferansiyel-denklemler/pdf/04_Cikmis_Final_Sorulari_ve_Cozumleri.pdf"
+        }
+      ]
+    }
+  ]
+}

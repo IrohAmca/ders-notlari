@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Çıkmış Final Soruları ve Çözümleri — Diferansiyel Denklemler</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+</head>
+<body>
+
+  <nav class="top-nav">
+    <div class="nav-group">
+      <a class="nav-link" href="../../index.html">← Ana Sayfa</a>
+      <a class="nav-link" href="index.html">← Diferansiyel Denklemler</a>
+    </div>
+    <div class="nav-group">
+      <a class="nav-link pdf-btn" href="pdf/04_Cikmis_Final_Sorulari_ve_Cozumleri.pdf" download>PDF indir</a>
+    </div>
+  </nav>
+
+  <main class="notebook-sheet">
+
+    <header class="sheet-header">
+      <div>
+        <span class="module-badge">Fasikül 04 • Final Arşivi</span>
+        <span class="course-label">ERÜ Biyomedikal + Fen Fakültesi MAT 221</span>
+        <h1 class="sheet-title">Çıkmış Final Soruları ve Çözümleri</h1>
+        <p class="sheet-subtitle">ERÜ BM 11.01.2024 Final (8 soru), 09.01.2025 Final (4 soru) ve Fen Fakültesi MAT 221 2022 Finalleri (10 soru) — toplam 22 doğrulanmış çözüm.</p>
+        <div class="tag-row">
+          <span class="tag red">Laplace Dönüşümü</span>
+          <span class="tag teal">Cauchy–Euler</span>
+          <span class="tag brown">Bernoulli &amp; Clairaut</span>
+          <span class="tag">Parametre Değişimi</span>
+          <span class="tag">Mertebe İndirgeme</span>
+        </div>
+      </div>
+      <aside class="margin-note margin-note--tip">
+        <span class="margin-note-kind">Sınav Stratejisi</span>
+        <div class="margin-note-label">En Çok Çıkan 4 Konu</div>
+        <p><strong>1)</strong> RL Devresi (Laplace)<br><strong>2)</strong> Cauchy–Euler<br><strong>3)</strong> Bernoulli / Dönüşüm<br><strong>4)</strong> Clairaut / Aykırı çözüm</p>
+      </aside>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- BÖLÜM 1: ERÜ BM 11.01.2024 FİNAL SINAVI                   -->
+    <!-- ========================================================= -->
+    <div class="section-bar"><span class="sec-num">Bölüm 1</span> ERÜ Biyomedikal Mühendisliği — 11.01.2024 Final Sınavı (8 Soru, 80 dk)</div>
+
+    <div class="note-row">
+      <div class="main-col">
+        <!-- 2024 S1 -->
+        <article class="question-card long">
+          <div class="question-header">
+            <span class="question-badge">Soru 1 • 25p</span>
+            <span class="exam-badge exam-badge--final">Final 11.01.2024</span>
+            <span class="method-badge">RL Devresi • Laplace Dönüşümü</span>
+          </div>
+          <p class="question-statement">
+            Başlangıçta akım akmayan RL devresinde $t=0^+$ anında anahtar kapatılmaktadır. $R=4\,\Omega$, $L=2\,\text{H}$, $V=20\,\text{V}$.<br>
+            <strong>a)</strong> Herhangi bir $t$ anındaki $i(t)$ akımını Laplace dönüşümü ile bulunuz (15p).<br>
+            <strong>b)</strong> $R$ ve $L$ elemanları üzerindeki gerilim düşümlerini bulunuz (5p).<br>
+            <strong>c)</strong> $V_R(t)$ ve $V_L(t)$ grafiklerini çiziniz (5p).
+          </p>
+          <div class="solution-block">
+            <ol class="solution-steps">
+              <li><strong>a) KVL ve Laplace dönüşümü:</strong> $2i' + 4i = 20$, $i(0) = 0$.
+                <div class="step-latex">$$\begin{aligned} 2\big[sI(s) - 0\big] + 4I(s) &= \frac{20}{s} \\ I(s) = \frac{10}{s(s+2)} &= \frac{5}{s} - \frac{5}{s+2} \end{aligned}$$</div>
+                Ters Laplace dönüşümü ile:
+                <div class="step-latex">$$i(t) = 5\big(1 - e^{-2t}\big)\;\text{A}$$</div>
+              </li>
+              <li><strong>b) Eleman gerilimleri:</strong>
+                <div class="step-latex">$$\begin{aligned} V_R(t) &= R\,i(t) = 20\big(1 - e^{-2t}\big)\;\text{V} \\ V_L(t) &= L\,\frac{di}{dt} = 2\cdot 10e^{-2t} = 20e^{-2t}\;\text{V} \end{aligned}$$</div>
+                <em>Kontrol:</em> $V_R(t) + V_L(t) = 20\,\text{V} = V$.
+              </li>
+            </ol>
+
+            <div class="svg-box">
+              <svg viewBox="0 0 380 155" width="360" height="146" xmlns="http://www.w3.org/2000/svg">
+                <!-- Eksenler -->
+                <line x1="48" y1="128" x2="352" y2="128" stroke="#33271e" stroke-width="1.8"/>
+                <line x1="48" y1="128" x2="48" y2="16" stroke="#33271e" stroke-width="1.8"/>
+                <text x="358" y="132" font-family="Cambria Math, serif" font-size="13" fill="#33271e">t (s)</text>
+                <text x="20" y="20" font-family="Cambria Math, serif" font-size="12" fill="#33271e">V (V)</text>
+                <!-- 20V asimptot -->
+                <line x1="48" y1="30" x2="345" y2="30" stroke="#9b2c2c" stroke-width="1" stroke-dasharray="4,4"/>
+                <text x="41" y="34" text-anchor="end" font-family="Patrick Hand, sans-serif" font-size="12" fill="#33271e">20</text>
+                <text x="41" y="83" text-anchor="end" font-family="Patrick Hand, sans-serif" font-size="12" fill="#33271e">10</text>
+                <text x="41" y="132" text-anchor="end" font-family="Patrick Hand, sans-serif" font-size="12" fill="#33271e">0</text>
+                <!-- V_R(t) = 20(1-e^-2t) -->
+                <path d="M48,128 Q80,68 120,48 T240,32 T340,30.5" fill="none" stroke="#2f6b57" stroke-width="2.5"/>
+                <text x="285" y="47" font-family="Cambria Math, serif" font-size="12.5" fill="#2f6b57">V_R(t) = 20(1−e⁻²ᵗ)</text>
+                <!-- V_L(t) = 20e^-2t -->
+                <path d="M48,30 Q80,90 120,110 T240,126 T340,127.5" fill="none" stroke="#1e5668" stroke-width="2.5"/>
+                <text x="220" y="114" font-family="Cambria Math, serif" font-size="12.5" fill="#1e5668">V_L(t) = 20e⁻²ᵗ</text>
+                <!-- Kesişim -->
+                <circle cx="89" cy="79" r="3.8" fill="#9b2c2c"/>
+                <line x1="89" y1="79" x2="89" y2="128" stroke="#9b2c2c" stroke-width="1" stroke-dasharray="3,3"/>
+                <text x="89" y="143" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="11.5" fill="#9b2c2c">0.347 s</text>
+              </svg>
+              <div class="svg-cap">Şekil 1 — c şıkkı: $t = \frac{\ln 2}{2} \approx 0{,}347\,\text{s}$ anında $V_R = V_L = 10\,\text{V}$ olarak kesişirler.</div>
+            </div>
+            <div class="answer-highlight">
+              <span class="answer-label">Sonuç:</span>
+              <span class="answer">$i(t)=5(1-e^{-2t})\,\text{A}$ &nbsp;|&nbsp; $V_R=20(1-e^{-2t})\,\text{V}$ &nbsp;|&nbsp; $V_L=20e^{-2t}\,\text{V}$</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2024 S2 -->
+        <article class="question-card">
+          <div class="question-header">
+            <span class="question-badge">Soru 2 • 20p</span>
+            <span class="exam-badge exam-badge--final">Final 11.01.2024</span>
+            <span class="method-badge">Yerine Koyma → Lineer</span>
+          </div>
+          <p class="question-statement">$\sin y\,\dfrac{dy}{dx} - \dfrac{1}{x}\cos y = 3$ denkleminin genel çözümünü bulunuz.</p>
+          <div class="solution-block">
+            <ol class="solution-steps">
+              <li>$u = \cos y$ dönüşümü yapalım: $\dfrac{du}{dx} = -\sin y\,\dfrac{dy}{dx}$.</li>
+              <li>Denklem: $-u' - \dfrac{1}{x}u = 3 \implies u' + \dfrac{1}{x}u = -3$ (1. mertebe lineer).</li>
+              <li>İntegral çarpanı: $\mu(x) = e^{\int \frac{1}{x}\,dx} = x$.
+                <div class="step-latex">$$(xu)' = -3x \implies xu = -\frac{3}{2}x^2 + C$$</div>
+              </li>
+            </ol>
+            <div class="answer-highlight">
+              <span class="answer-label">Sonuç:</span>
+              <span class="answer">$x\cos y = -\dfrac{3}{2}x^2 + C$</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2024 S3 -->
+        <article class="question-card">
+          <div class="question-header">
+            <span class="question-badge">Soru 3 • 15p</span>
+            <span class="exam-badge exam-badge--final">Final 11.01.2024</span>
+            <span class="method-badge">Laplace • Kaydırma Teoremi</span>
+          </div>
+          <p class="question-statement">$y'' - 6y' + 9y = t^2 e^{3t}$, &nbsp;$y(0)=2$, &nbsp;$y'(0)=6$ başlangıç değer problemini Laplace dönüşümü ile çözünüz.</p>
+          <div class="solution-block">
+            <ol class="solution-steps">
+              <li>Laplace al ($\mathcal{L}\{t^2 e^{3t}\} = \dfrac{2!}{(s-3)^3}$):
+                <div class="step-latex">$$(s^2Y - 2s - 6) - 6(sY - 2) + 9Y = \frac{2}{(s-3)^3}$$</div>
+              </li>
+              <li>Düzenleyelim: $(s-3)^2 Y = 2(s-3) + \dfrac{2}{(s-3)^3} \implies Y(s) = \dfrac{2}{s-3} + \dfrac{2}{4!}\cdot\dfrac{4!}{(s-3)^5}$.</li>
+              <li>Ters Laplace dönüşümü ($\mathcal{L}^{-1}\!\left\{\frac{n!}{(s-a)^{n+1}}\right\} = t^n e^{at}$):</li>
+            </ol>
+            <div class="answer-highlight">
+              <span class="answer-label">Sonuç:</span>
+              <span class="answer">$y(t) = \left(2 + \dfrac{t^4}{12}\right)e^{3t}$</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2024 S4 -->
+        <article class="question-card">
+          <div class="question-header">
+            <span class="question-badge">Soru 4 • 20p</span>
+            <span class="exam-badge exam-badge--final">Final 11.01.2024</span>
+            <span class="method-badge">Cauchy–Euler • Mertebe İndirgeme</span>
+          </div>
+          <p class="question-statement">$x^2 y''' + 5xy'' + 3y' = x$ denkleminin çözümünü bulunuz.</p>
+          <div class="solution-block">
+            <ol class="solution-steps">
+              <li>$z = y'$ yazarsak: $x^2 z'' + 5xz' + 3z = x$ (2. mertebe Cauchy–Euler).</li>
+              <li>Homojen ($z=x^m$): $m(m-1)+5m+3 = m^2+4m+3 = (m+1)(m+3) = 0 \implies z_h = \dfrac{c_1}{x} + \dfrac{c_2}{x^3}$.</li>
+              <li>Özel ($z_p = Ax$): $0 + 5Ax + 3Ax = 8Ax = x \implies A = \dfrac{1}{8} \implies z_p = \dfrac{x}{8}$.</li>
+              <li>$y = \int z\,dx$ ile bir kez integre edelim (sabitler yeniden adlandırıldı):</li>
+            </ol>
+            <div class="answer-highlight">
+              <span class="answer-label">Sonuç:</span>
+              <span class="answer">$y(x) = C_1\ln|x| + \dfrac{C_2}{x^2} + \dfrac{x^2}{16} + C_3$</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2024 S5-S8 -->
+        <article class="question-card">
+          <div class="question-header">
+            <span class="question-badge">Soru 5–8 • 4×5p</span>
+            <span class="exam-badge exam-badge--final">Final 11.01.2024 Test</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Soru</th><th>Özet / Gerekçe</th><th>Cevap</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><strong>Soru 5</strong></td>
+                  <td>Homojen olmayan: $y' = (1 + \ln(y^2/x))\,y/x$ içindeki $y^2/x$ oranı 0. derece değildir.</td>
+                  <td><span class="ans">C</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Soru 6</strong></td>
+                  <td>$M_y = N_x$ sağlayanlar: <strong>I</strong> ($\cos y$), <strong>II</strong> ($e^{xy}(1+xy)$), <strong>III</strong> ($2x\cos y + 3y^2e^x + 3$).</td>
+                  <td><span class="ans">E) I–II–III</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Soru 7</strong></td>
+                  <td>$ty'' + t^3y' - e^{yt} = 2t + 3$: $e^{yt}$ nedeniyle derecesiz ve lineer değil.</td>
+                  <td><span class="ans">B) 2. mertebe, derecesiz, lineer değil</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Soru 8</strong></td>
+                  <td>Transfer fonksiyonu yanlış ifadeler: <strong>III</strong> (farklı sistemler aynı TF'ye sahip olabilir), <strong>V</strong> (yalnızca $s$-domeninde tanımlıdır).</td>
+                  <td><span class="ans">D) III–V</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+      <aside class="margin-col">
+        <div class="margin-note margin-note--warning">
+          <span class="margin-note-kind">Arşiv Notu</span>
+          <div class="margin-note-label">Yinelenen Dosyalar</div>
+          <p>Drive'daki <code>IMG-20240119-WA0016/17/18.jpg</code> dosyaları bu sınavın baş aşağı çekilmiş kopyalarıdır (s.2, s.4 ve s.1).</p>
+        </div>
+        <div class="margin-note margin-note--theory">
+          <span class="margin-note-kind">Kısayol</span>
+          <div class="margin-note-label">Soru 4 İpucu</div>
+          <p>Denklemde $y$ terimi yoksa hemen $z = y'$ de! Mertebe 3'ten 2'ye düşer.</p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- BÖLÜM 2: ERÜ BM 09.01.2025 FİNAL SINAVI                   -->
+    <!-- ========================================================= -->
+    <div class="section-bar page-break"><span class="sec-num">Bölüm 2</span> ERÜ Biyomedikal Mühendisliği — 09.01.2025 Final Sınavı (4 Klasik Soru, 70 dk)</div>
+
+    <div class="note-row">
+      <div class="main-col">
+        <!-- 2025 S1 -->
+        <article class="question-card">
+          <div class="question-header">
+            <span class="question-badge">Soru 1 • 20p</span>
+            <span class="exam-badge exam-badge--final">Final 09.01.2025</span>
+            <span class="method-badge">RL Devresi • Laplace Dönüşümü</span>
+          </div>
+          <p class="question-statement">
+            Başlangıçta $L$ endüktansından $1{,}5\,\text{A}$ akım geçen RL devresinde $t=0^+$'da anahtar kapatılıyor. $R=8\,\Omega$, $L=4\,\text{H}$, $V=16\,\text{V}$. $i(t)$ akımını Laplace ile bulunuz.
+          </p>
+          <div class="solution-block">
+            <ol class="solution-steps">
+              <li>$4i' + 8i = 16 \implies i' + 2i = 4$, $i(0) = 1{,}5 = \frac{3}{2}$.</li>
+              <li>Laplace: $\big[sI(s) - \frac{3}{2}\big] + 2I(s) = \dfrac{4}{s} \implies (s+2)I(s) = \dfrac{4}{s} + \dfrac{3}{2}$.</li>
+              <li>Basit kesirler:
+                <div class="step-latex">$$\begin{aligned} I(s) &= \frac{4}{s(s+2)} + \frac{3/2}{s+2} \\ &= \frac{2}{s} - \frac{2}{s+2} + \frac{3/2}{s+2} = \frac{2}{s} - \frac{1/2}{s+2} \end{aligned}$$</div>
+              </li>
+            </ol>
+            <div class="answer-highlight">
+              <span class="answer-label">Sonuç:</span>
+              <span class="answer">$i(t) = 2 - 0{,}5\,e^{-2t}\;\text{A}$</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2025 S2 -->
+        <article class="question-card long">
+          <div class="question-header">
+            <span class="question-badge">Soru 2 • 20p</span>
+            <span class="exam-badge exam-badge--final">Final 09.01.2025</span>
+            <span class="method-badge">Homojen Olmayan Cauchy–Euler</span>
+          </div>
+          <p class="question-statement">$xy'' + 2y' - 6\dfrac{y}{x} = \dfrac{1}{x}\big(x + \sin(\ln x)\big)$ diferansiyel denkleminin çözümünü bulunuz.</p>
+          <div class="solution-block">
+            <ol class="solution-steps">
+              <li>Tüm terimleri $x$ ile çarp: $x^2 y'' + 2xy' - 6y = x + \sin(\ln x)$.</li>
+              <li>$x = e^t \;(t = \ln x)$ dönüşümü uygula ($x^2y'' = \ddot{y}-\dot{y}$, $xy' = \dot{y}$):
+                <div class="step-latex">$$\ddot{y} + \dot{y} - 6y = e^t + \sin t$$</div>
+              </li>
+              <li><strong>Homojen çözüm:</strong> $r^2 + r - 6 = (r+3)(r-2) = 0 \implies y_h = c_1 e^{2t} + c_2 e^{-3t} = c_1 x^2 + \dfrac{c_2}{x^3}$.</li>
+              <li><strong>Özel 1 ($e^t$):</strong> $y_{p1} = Ae^t \implies (1+1-6)A = 1 \implies A = -\dfrac{1}{4} \implies y_{p1} = -\dfrac{x}{4}$.</li>
+              <li><strong>Özel 2 ($\sin t$):</strong> $y_{p2} = B\sin t + C\cos t$ koyunca $(-7B - C)\sin t + (B - 7C)\cos t = \sin t \implies B = 7C,\; -50C = 1 \implies C = -\dfrac{1}{50},\; B = -\dfrac{7}{50}$.</li>
+            </ol>
+            <div class="answer-highlight">
+              <span class="answer-label">Sonuç:</span>
+              <span class="answer">$y(x) = c_1 x^2 + \dfrac{c_2}{x^3} - \dfrac{x}{4} - \dfrac{7\sin(\ln x) + \cos(\ln x)}{50}$</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2025 S3 -->
+        <article class="question-card long">
+          <div class="question-header">
+            <span class="question-badge">Soru 3 • 20p</span>
+            <span class="exam-badge exam-badge--final">Final 09.01.2025</span>
+            <span class="method-badge">x'e Göre Çözülebilir • Aykırı Çözüm</span>
+          </div>
+          <p class="question-statement">$y(y')^3 + 8y^3 = 4xy^2 y'$ denklemini $x$ bağımsız değişkenine göre çözünüz.</p>
+          <div class="solution-block">
+            <ol class="solution-steps">
+              <li>$p = y'$ yaz, $x$'i yalnız bırak: $\displaystyle x = \frac{p^2}{4y} + \frac{2y}{p}$.</li>
+              <li>$y$'ye göre türev al ($\frac{dx}{dy} = \frac{1}{p}$):
+                <div class="step-latex">$$\begin{aligned} \frac{1}{p} &= \frac{p}{2y}\frac{dp}{dy} - \frac{p^2}{4y^2} + \frac{2}{p} - \frac{2y}{p^2}\frac{dp}{dy} \\ (p^3 - 4y^2)&\!\left(\frac{1}{2yp^2}\frac{dp}{dy} - \frac{1}{4py^2}\right) = 0 \end{aligned}$$</div>
+              </li>
+              <li><strong>Genel çözüm:</strong> $\dfrac{dp}{p} = \dfrac{dy}{2y} \implies p^2 = Cy \implies p = \pm\sqrt{Cy}$. $x$ ifadesine yazınca:
+                <div class="step-latex">$$x = \frac{C}{4} + 2\sqrt{\frac{y}{C}} \implies 4y = C\!\left(x - \frac{C}{4}\right)^2$$</div>
+              </li>
+              <li><strong>Aykırı çözüm:</strong> $p^3 = 4y^2 \implies p = (4y^2)^{1/3} \implies x = 3\cdot 4^{-1/3} y^{1/3} \implies y = \dfrac{4}{27}x^3$.</li>
+            </ol>
+            <div class="answer-highlight">
+              <span class="answer-label">Sonuç:</span>
+              <span class="answer">Genel: $4y = C\!\left(x - \dfrac{C}{4}\right)^2$ &nbsp;|&nbsp; Aykırı: $y = \dfrac{4}{27}x^3$</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2025 S4 -->
+        <article class="question-card">
+          <div class="question-header">
+            <span class="question-badge">Soru 4 • 20p</span>
+            <span class="exam-badge exam-badge--final">Final 09.01.2025</span>
+            <span class="method-badge">Bernoulli ($n = 3/2$)</span>
+          </div>
+          <p class="question-statement">$2y' - 4y\sin x = -4y^{3/2}\sin x$ diferansiyel denkleminin genel çözümünü bulunuz.</p>
+          <div class="solution-block">
+            <ol class="solution-steps">
+              <li>2'ye böl: $y' - 2y\sin x = -2y^{3/2}\sin x$.</li>
+              <li>$u = y^{-1/2} \implies y^{-3/2}y' = -2u'$. Yerine koy: $u' + (\sin x)\,u = \sin x$.</li>
+              <li>İntegral çarpanı: $\mu(x) = e^{\int \sin x\,dx} = e^{-\cos x}$.
+                <div class="step-latex">$$\big(u\,e^{-\cos x}\big)' = \sin x\,e^{-\cos x} = \big(e^{-\cos x}\big)' \implies u = 1 + Ce^{\cos x}$$</div>
+              </li>
+            </ol>
+            <div class="answer-highlight">
+              <span class="answer-label">Sonuç:</span>
+              <span class="answer">$y(x) = \dfrac{1}{\big(1 + Ce^{\cos x}\big)^2}$ &nbsp;(+ $y=0$)</span>
+            </div>
+          </div>
+        </article>
+      </div>
+      <aside class="margin-col">
+        <div class="margin-note margin-note--tip">
+          <span class="margin-note-kind">2025 Gözlem</span>
+          <div class="margin-note-label">Tamamen Klasik Sınav</div>
+          <p>2025 Finalinde test yoktu; 4 klasik sorunun tamamı 20'şer puandı. Ödev puanları sınav notuna ayrıca eklendi.</p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- BÖLÜM 3: FEN FAKÜLTESİ MAT 221 2022 FİNALLERİ             -->
+    <!-- ========================================================= -->
+    <div class="section-bar page-break"><span class="sec-num">Bölüm 3</span> Ek / Fen Fakültesi (MAT 221) — 2022 Final Sınavları (10 Doğrulanmış Soru)</div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Sınav / No</th>
+            <th>Soru (Yöntem)</th>
+            <th>Doğrulanmış Çözüm</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>23.01.2022 #1</strong></td>
+            <td>$y' + (\tan x)y = y^{-1}\cos^2 x$ <em>(Bernoulli $n=-1$, $u=y^2$)</em></td>
+            <td>$y^2 = (2x + C)\cos^2 x$</td>
+          </tr>
+          <tr>
+            <td><strong>23.01.2022 #2</strong></td>
+            <td>$y - xy' - \frac{1}{(y')^2} = 0$ <em>(Clairaut)</em></td>
+            <td>Genel: $y = Cx + \frac{1}{C^2}$ &nbsp;|&nbsp; Aykırı: $y = 3\left(\frac{x}{2}\right)^{2/3}$</td>
+          </tr>
+          <tr>
+            <td><strong>23.01.2022 #3</strong></td>
+            <td>$x^2 y'' + xy' + y = x + 4\cos(\ln x)$ <em>(Cauchy–Euler, rezonans)</em></td>
+            <td>$y = c_1\cos(\ln x) + c_2\sin(\ln x) + \frac{x}{2} + 2\ln x\sin(\ln x)$</td>
+          </tr>
+          <tr>
+            <td><strong>23.01.2022 #4</strong></td>
+            <td>$xy'' + (4x+2)y' + 4(1+x)y = 0$, $y_1 = e^{-2x}$ <em>(Mertebe indirgeme)</em></td>
+            <td>$y = \left(c_1 + \frac{c_2}{x}\right)e^{-2x}$</td>
+          </tr>
+          <tr>
+            <td><strong>23.01.2022 #5</strong></td>
+            <td>$y'' - 3y' + 2y = \frac{e^{2x}}{1+e^{2x}}$ <em>(Parametre değişimi)</em></td>
+            <td>$y = c_1 e^x + c_2 e^{2x} - e^x\arctan(e^x) + e^{2x}\!\left(x - \frac{1}{2}\ln(1+e^{2x})\right)$</td>
+          </tr>
+          <tr>
+            <td><strong>24.06.2022 #1</strong></td>
+            <td>$y = xy' - (y')^{3/2}$ <em>(Clairaut)</em></td>
+            <td>Genel: $y = Cx - C^{3/2}$ &nbsp;|&nbsp; Aykırı: $y = \frac{4}{27}x^3$</td>
+          </tr>
+          <tr>
+            <td><strong>24.06.2022 #2</strong></td>
+            <td>$xy' - y = y^3 e^{-x^2}$ <em>(Bernoulli $n=3$, $u=y^{-2}$)</em></td>
+            <td>$\dfrac{x^2}{y^2} = e^{-x^2} + C$</td>
+          </tr>
+          <tr>
+            <td><strong>24.06.2022 #3</strong></td>
+            <td>$y'' + y = (\sec x)(\tan x)$ <em>(Parametre değişimi)</em></td>
+            <td>$y = c_1\cos x + c_2\sin x + x\cos x - \sin x\ln|\cos x|$</td>
+          </tr>
+          <tr>
+            <td><strong>24.06.2022 #4</strong></td>
+            <td>$y'' + 5y' + 6y = e^{-2x} + 10\sin x$ <em>(Belirsiz katsayılar)</em></td>
+            <td>$y = c_1 e^{-2x} + c_2 e^{-3x} + xe^{-2x} + \sin x - \cos x$</td>
+          </tr>
+          <tr>
+            <td><strong>24.06.2022 #5</strong></td>
+            <td>$x^3 y''' + 2x^2 y'' - xy' + y = 0$ <em>(3. mertebe Cauchy–Euler)</em></td>
+            <td>$y = c_1 x + c_2 x\ln x + \dfrac{c_3}{x}$</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- BÖLÜM 4: EK FEN FAKÜLTESİ PDF ENVANTERİ                   -->
+    <!-- ========================================================= -->
+    <div class="section-bar"><span class="sec-num">Bölüm 4</span> Ek Fen Fakültesi Çalışma PDF'leri ve Hata Uyarısı</div>
+
+    <div class="summary-section">
+      <div class="formula-sheet-grid">
+        <div class="formula-mini-card">
+          <div class="formula-mini-name">Dif denk çıkmış soru ve çözümleri.pdf</div>
+          <p><strong>36 sayfa.</strong> Karma test ve klasik çıkmış sorular (integral çarpanı, tam dif, bakteri, ayrılabilir, sabit katsayılı lineer).</p>
+        </div>
+        <div class="formula-mini-card">
+          <div class="formula-mini-name">Final Çalışma Soruları.pdf</div>
+          <p><strong>14 sayfa (s.14 boş).</strong> 41 adet el yazısı yüksek mertebe, belirsiz katsayı, parametre değişimi, Cauchy–Euler ve sınır değer sorusu.</p>
+        </div>
+        <div class="formula-mini-card">
+          <div class="formula-mini-name">Karma Sorular Final.pdf</div>
+          <p><strong>8 sayfa.</strong> 11 adet (S10 iki kez numaralı) çözümlü yüksek mertebe ve Cauchy–Euler sorusu.</p>
+        </div>
+        <div class="formula-mini-card">
+          <div class="formula-mini-name">ÖRNEK SORULAR - FİNAL.pdf</div>
+          <p><strong>12 sayfa.</strong> 16 adet (çoğu test) çözümlü örnek final sorusu.</p>
+        </div>
+      </div>
+
+      <div class="inline-callout inline-callout--warning" style="margin-top:14px;">
+        <div class="inline-callout-title">ÖRNEK SORULAR - FİNAL.pdf • Soru 10 (s.7–8) İşaret Hatası!</div>
+        $y'' + y = 4e^x$, $y(0) = 4$, $y'(0) = -3$ probleminde çözüm $c_2 + 2 = -3 \implies c_2 = \mathbf{-5}$ bulunur.
+        Ancak el yazısı PDF'nin kutulu cevabında yanlışlıkla $+5\sin x$ yazılmıştır.
+        <strong>Doğru cevap (A şıkkı):</strong> $y(x) = 2\cos x - 5\sin x + 2e^x$.
+      </div>
+    </div>
+
+    <footer class="sheet-footer">
+      <span>Diferansiyel Denklemler • Fasikül 04: Çıkmış Final Soruları ve Çözümleri</span>
+      <span>Kaynaklar: ERÜ BM 2024–2025 Finalleri &amp; Fen Fak MAT 221 Arşivi</span>
+    </footer>
+  </main>
+
+</body>
+</html>

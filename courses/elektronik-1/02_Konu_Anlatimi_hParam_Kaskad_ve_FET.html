@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elektronik 1 — Fasikül 02: h-Parametre, Kaskad Sistemler ve FET</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    @media print {
+      .question-card { padding: 10px 14px !important; }
+      .solution-steps li { margin-bottom: 5px !important; }
+      .step-latex { margin: 2px 0 !important; }
+    }
+  </style>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+
+<nav class="top-nav">
+  <div class="nav-group">
+    <a class="nav-link" href="../../index.html">← Ana Sayfa</a>
+    <a class="nav-link" href="index.html">← Elektronik 1</a>
+    <a class="nav-link" href="01_Konu_Anlatimi_Diyot_Zener_ve_BJT_AC.html">Fasikül 01</a>
+    <a class="nav-link active" href="02_Konu_Anlatimi_hParam_Kaskad_ve_FET.html">Fasikül 02</a>
+    <a class="nav-link" href="03_Cikmis_Final_ve_Vize_Sorulari_Cozumleri.html">Fasikül 03</a>
+  </div>
+  <div class="nav-group">
+    <a class="nav-link" href="https://drive.google.com/drive/folders/1kjaSv1VeMWmPmpRMieSf54xJ-5lKEh6M" target="_blank" rel="noopener noreferrer">Ders PDF'leri (Drive)</a>
+    <a class="nav-link pdf-btn" href="pdf/02_Konu_Anlatimi_hParam_Kaskad_ve_FET.pdf" download>PDF indir</a>
+  </div>
+</nav>
+
+<main class="notebook-sheet">
+  <header class="sheet-header">
+    <div>
+      <div>
+        <span class="week-badge">Fasikül 02</span>
+        <span class="course-label">Elektronik 1</span>
+      </div>
+      <h1 class="sheet-title">h-Parametre, Kaskad Sistemler ve FET</h1>
+      <p class="sheet-subtitle">İki-kapılı yükselteçler, tam ve yaklaşık hibrit (h-parametre) analizi, CE–CE kaskad, Darlington &amp; akım aynası, JFET / D-MOSFET / E-MOSFET DC kutuplama</p>
+      <div class="source-pills">
+        <span class="source-pill">📄 hafta8.pdf</span>
+        <span class="source-pill">📄 hafta10.pdf</span>
+        <span class="source-pill">📄 hafta11.pdf</span>
+        <span class="source-pill">📄 elektronik_1_not.pdf</span>
+      </div>
+      <div class="overview-box">
+        <p>Bu fasikül Elektronik 1 finalinin ikinci büyük omurgasını toplar: <strong>iki-kapılı sistemlerde kaynak/yük ($R_S, R_L$) etkileri</strong>, <strong>tam ve yaklaşık h-parametre modeli</strong> (Boylestad ile hocanın Türkçe ders notu işaret farkı dahil), <strong>çok katlı kaskad yükselteçler</strong> (CE–CE, EF–CB, Cascode, Darlington, Akım Aynası) ve <strong>alan etkili transistörler</strong> (JFET, D-MOSFET, E-MOSFET).</p>
+      </div>
+    </div>
+    <div class="margin-col">
+      <aside class="margin-note margin-note--intuition">
+        <span class="margin-note-kind">Sezgi</span>
+        <div class="margin-note-label">Fasikülün Büyük Resmi</div>
+        <p>Finalde üç şey sürekli çıkar: (1) <strong>h-parametre işaret tuzağı</strong> ($I_o$ vs $I_L$), (2) kaskadda <strong>sondan başa</strong> gitmek ve (3) FET'te <strong>$I_G = 0$</strong> ile parabol–doğru kesişiminden $Q$-noktası bulmak.</p>
+      </aside>
+    </div>
+  </header>
+
+  <!-- BÖLÜM 1: İKİ-KAPILI SİSTEMLER VE KASKAD YÜKSELTEÇLER -->
+  <section class="topic-section" id="iki-kapili-sistemler">
+    <div class="note-row topic-head-row">
+      <div class="main-col">
+        <div class="topic-heading-wrap">
+          <span class="topic-num">1</span>
+          <h2 class="topic-title">İki-Kapılı Sistemler, $R_S$ / $R_L$ Etkileri ve Kaskad Bağlantı</h2>
+          <span class="timestamp-tag">hafta8 s. 29–33 · hafta10 s. 62–68</span>
+        </div>
+        <p class="topic-paragraph">Bir yükselteci iç detaylarına bakmadan giriş empedansı $Z_i$, çıkış empedansı $Z_o$ ve yüksüz gerilim kazancı $A_{vNL}$ ile bir <strong>iki-kapılı kara kutu</strong> olarak modellemek, özellikle çok katlı (kaskad) devrelerde hesabı dramatik ölçüde sadeleştirir.</p>
+
+        <figure class="circuit-figure">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 250" width="920" height="250" style="width:100%;height:auto;max-width:920px"><rect x="0" y="0" width="920" height="250" rx="6" fill="#ffffff"/><circle cx="58" cy="128" r="19" fill="#fff" stroke="#1e4e8c" stroke-width="2"/><path d="M46.98,128 q5.51,-11.02 11.02,0 t11.02,0" fill="none" stroke="#1e4e8c" stroke-width="1.9"/><text x="31" y="133" text-anchor="end" font-size="14.5" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">V<tspan dy="3.5" font-size="11">s</tspan><tspan dy="-3.5">&#8203;</tspan></text><text x="58" y="100" text-anchor="middle" font-size="14" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">+</text><text x="58" y="152" text-anchor="middle" font-size="14" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">−</text><polyline points="58,147 58,198 195,198" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="58,109 58,68 85,68" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(85,68) rotate(0)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 14.7,0 18.0833,7.5 24.85,-7.5 31.6167,7.5 38.3833,-7.5 45.15,7.5 51.9167,-7.5 55.3,0 70,0"/></g><text x="120" y="48" text-anchor="middle" font-size="15" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3.5" font-size="11.5">S</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="155,68 195,68" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="178" cy="68" r="4.2" fill="#ffffff" stroke="#1e4e8c" stroke-width="2"/><text x="178" y="52" text-anchor="middle" font-size="14" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">V<tspan dy="3.5" font-size="10.5">i1</tspan><tspan dy="-3.5">&#8203;</tspan></text><polygon points="191,68 184.072,72 184.072,64" fill="#1e4e8c"/><text x="184" y="88" text-anchor="end" font-size="12.5" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif">I<tspan dy="3.5" font-size="9.5">i1</tspan><tspan dy="-3.5">&#8203;</tspan></text><rect x="195" y="42" width="225" height="176" rx="10" fill="#f2f6fc" stroke="#1e4e8c" stroke-width="2.2"/><text x="307" y="30" text-anchor="middle" font-size="14.5" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">Kat 1 (ör. EF / CE)</text><g transform="translate(225,88) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 22,0 26.6,6.5 35.8,-6.5 45,6.5 54.2,-6.5 63.4,6.5 68,0 90,0"/></g><polyline points="195,68 225,68 225,88" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="225,178 225,198 195,198" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="248" y="138" text-anchor="start" font-size="13.5" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">Z<tspan dy="3.5" font-size="10">i1</tspan><tspan dy="-3.5">&#8203;</tspan></text><circle cx="308" cy="133" r="19" fill="#fff" stroke="#1e6045" stroke-width="2"/><text x="308" y="128" text-anchor="middle" font-size="13" fill="#1e6045" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">+</text><text x="308" y="146" text-anchor="middle" font-size="13" fill="#1e6045" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">−</text><rect x="272" y="160" width="72" height="19" rx="3" fill="#f2f6fc"/><text x="308" y="174" text-anchor="middle" font-size="12" fill="#1e6045" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">A<tspan dy="3.5" font-size="9.5">vNL1</tspan><tspan dy="-3.5">&#8203;</tspan>V<tspan dy="3.5" font-size="9.5">i1</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="308,152 308,198 420,198" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="308,114 308,68 332,68" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(332,68) rotate(0)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 11,0 14.8,6.5 22.4,-6.5 30,6.5 37.6,-6.5 45.2,6.5 49,0 60,0"/></g><text x="362" y="54" text-anchor="middle" font-size="13.5" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">Z<tspan dy="3.5" font-size="10">o1</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="392,68 420,68" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(420,68) rotate(0)" fill="none" stroke="#9b2c2c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0,0 L32,0 M32,-14 L32,14 M40,-14 L40,14 M40,0 L72,0" stroke-width="2.4"/></g><text x="456" y="46" text-anchor="middle" font-size="13.5" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">C<tspan dy="3.5" font-size="10">kuplaj</tspan><tspan dy="-3.5">&#8203;</tspan></text><text x="456" y="102" text-anchor="middle" font-size="11.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">AC: kısa</text><text x="456" y="117" text-anchor="middle" font-size="11.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">DC: açık</text><polyline points="420,198 492,198" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="484" cy="68" r="4.2" fill="#ffffff" stroke="#1e4e8c" stroke-width="2"/><text x="480" y="88" text-anchor="middle" font-size="13.5" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">V<tspan dy="3.5" font-size="10">i2</tspan><tspan dy="-3.5">&#8203;</tspan></text><rect x="492" y="42" width="225" height="176" rx="10" fill="#fdf6f0" stroke="#9b2c2c" stroke-width="2.2"/><text x="604" y="30" text-anchor="middle" font-size="14.5" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">Kat 2 (ör. CB / CE)</text><g transform="translate(522,88) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 22,0 26.6,6.5 35.8,-6.5 45,6.5 54.2,-6.5 63.4,6.5 68,0 90,0"/></g><polyline points="492,68 522,68 522,88" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="522,178 522,198 492,198" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="545" y="138" text-anchor="start" font-size="13.5" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">Z<tspan dy="3.5" font-size="10">i2</tspan><tspan dy="-3.5">&#8203;</tspan></text><circle cx="605" cy="133" r="19" fill="#fff" stroke="#1e6045" stroke-width="2"/><text x="605" y="128" text-anchor="middle" font-size="13" fill="#1e6045" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">+</text><text x="605" y="146" text-anchor="middle" font-size="13" fill="#1e6045" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">−</text><rect x="569" y="160" width="72" height="19" rx="3" fill="#fdf6f0"/><text x="605" y="174" text-anchor="middle" font-size="12" fill="#1e6045" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">A<tspan dy="3.5" font-size="9.5">vNL2</tspan><tspan dy="-3.5">&#8203;</tspan>V<tspan dy="3.5" font-size="9.5">i2</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="605,152 605,198 717,198" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="605,114 605,68 629,68" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(629,68) rotate(0)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 11,0 14.8,6.5 22.4,-6.5 30,6.5 37.6,-6.5 45.2,6.5 49,0 60,0"/></g><text x="659" y="54" text-anchor="middle" font-size="13.5" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">Z<tspan dy="3.5" font-size="10">o2</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="689,68 717,68" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="717,68 805,68 805,88" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="752" cy="68" r="4.2" fill="#ffffff" stroke="#9b2c2c" stroke-width="2"/><text x="752" y="52" text-anchor="middle" font-size="14.5" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">V<tspan dy="3.5" font-size="11">o</tspan><tspan dy="-3.5">&#8203;</tspan></text><g transform="translate(805,88) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 19,0 23.3333,7.5 32,-7.5 40.6667,7.5 49.3333,-7.5 58,7.5 66.6667,-7.5 71,0 90,0"/></g><text x="824" y="138" text-anchor="start" font-size="15" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3.5" font-size="11.5">L</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="805,178 805,198 717,198" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M456,198 L456,207 M442,207 L470,207 M447,212 L465,212 M452,217 L460,217" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round"/><circle cx="456" cy="198" r="3.5" fill="#12284c"/><rect x="195" y="226" width="522" height="20" rx="4" fill="#fff8c4" stroke="#d9be52" stroke-width="1"/><text x="456" y="241" text-anchor="middle" font-size="12.5" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">A<tspan dy="3.5" font-size="9.5">vT</tspan><tspan dy="-3.5">&#8203;</tspan> = A<tspan dy="3.5" font-size="9.5">v1</tspan><tspan dy="-3.5">&#8203;</tspan> · A<tspan dy="3.5" font-size="9.5">v2</tspan><tspan dy="-3.5">&#8203;</tspan>   |   A<tspan dy="3.5" font-size="9.5">v1</tspan><tspan dy="-3.5">&#8203;</tspan>: yük = Z<tspan dy="3.5" font-size="9.5">i2</tspan><tspan dy="-3.5">&#8203;</tspan>   |   A<tspan dy="3.5" font-size="9.5">v2</tspan><tspan dy="-3.5">&#8203;</tspan>: yük = R<tspan dy="3.5" font-size="9.5">L</tspan><tspan dy="-3.5">&#8203;</tspan></text></svg>
+          <figcaption><strong>Şekil 1.</strong> İki-kapılı kaskad yükselteç blok şeması: kaynak direnci $R_S$, Kat 1, kuplaj kondansatörü $C_{kuplaj}$, Kat 2 ve yük direnci $R_L$.</figcaption>
+        </figure>
+
+        <div class="formula-box">
+          <span class="formula-label">Yük ($R_L$), Kaynak ($R_S$) ve Kaskad Kazanç Bağıntıları</span>
+          <div>$$A_v = \frac{V_o}{V_i} = \frac{R_L}{R_L + Z_o}\,A_{vNL}, \qquad A_{vs} = \frac{V_o}{V_s} = \frac{Z_i}{Z_i + R_S}\cdot\frac{R_L}{R_L + Z_o}\,A_{vNL}$$</div>
+          <div>$$A_{vT} = A_{v1}\cdot A_{v2}\cdots A_{vn}, \qquad A_{iT} = -A_{vT}\,\frac{Z_{i1}}{R_L}$$</div>
+        </div>
+
+        <div class="hand-list-wrap">
+          <div class="hand-list-title">Kaskad Analizde 3 Altın Kural</div>
+          <ul class="hand-list">
+            <li><strong>DC analizler bağımsızdır:</strong> Kuplaj kondansatörleri ($C_{kuplaj}$) DC'de açık devre olduğu için her katın Q-noktası tek başına çözülür.</li>
+            <li><strong>AC'de katlar birbirini yükler:</strong> Bir sonraki katın giriş empedansı $Z_{i(k+1)}$, önceki katın <strong>yük direnci</strong> gibi davranır.</li>
+            <li><strong>Sondan başa çözüm:</strong> Hesaba her zaman yük direnci $R_L$'nin bağlı olduğu <strong>son kattan</strong> başlanır.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="margin-col">
+        <aside class="margin-note margin-note--intuition">
+          <span class="margin-note-kind">Sezgi</span>
+          <div class="margin-note-label">Neden $Z_i \uparrow$, $Z_o \downarrow$?</div>
+          <p>İdeal gerilim yükselteci kaynaktan sinyal kaybetmemek için $Z_i \gg R_S$ ister ($\frac{Z_i}{Z_i+R_S}\to 1$). Yüke sinyal kaybetmemek için de $Z_o \ll R_L$ ister ($\frac{R_L}{R_L+Z_o}\to 1$).</p>
+        </aside>
+      </div>
+    </div>
+
+    <div class="note-row question-row">
+      <div class="main-col">
+        <article class="question-card">
+          <div class="question-header">
+            <span class="question-badge">Soru 1</span>
+            <span class="timestamp-tag">hafta10.pdf s. 68 (EF + CB Kaskad)</span>
+          </div>
+          <div class="question-statement">
+            $R_S = 1\text{ k}\Omega$, $R_L = 8.2\text{ k}\Omega$ olan iki katlı yükselteçte 1. kat (EF): $Z_{i1} = 10\text{ k}\Omega$, $Z_{o1} = 12\,\Omega$, $A_{vNL1} \cong 1$; 2. kat (CB): $Z_{i2} = 26\,\Omega$, $Z_{o2} = 5.1\text{ k}\Omega$, $A_{vNL2} = 240$'tır. $A_{v1}, A_{v2}, A_{vT}, A_{vs}, A_{iT}$ değerlerini bulunuz ve EF tamponu olmasaydı elde edilecek $A_{vs}$ ile karşılaştırınız.
+          </div>
+          <div class="solution-block">
+            <div class="solution-title">Çözüm</div>
+            <ol class="solution-steps">
+              <li><div>1. katın yükü, 2. katın giriş empedansı $Z_{i2} = 26\,\Omega$'dur:</div><div class="step-latex">$$A_{v1} = \frac{Z_{i2}}{Z_{i2}+Z_{o1}}\,A_{vNL1} = \frac{26}{26+12}\,(1) = 0.684$$</div></li>
+              <li><div>2. katın yükü doğrudan $R_L = 8.2\text{ k}\Omega$'dur:</div><div class="step-latex">$$A_{v2} = \frac{R_L}{R_L+Z_{o2}}\,A_{vNL2} = \frac{8.2\text{ k}}{8.2\text{ k}+5.1\text{ k}}\,(240) = 147.97$$</div></li>
+              <li><div>Toplam gerilim kazancı $A_{vT}$:</div><div class="step-latex">$$A_{vT} = A_{v1}\cdot A_{v2} = (0.684)(147.97) = 101.24$$</div></li>
+              <li><div>Kaynak direnci $R_S$ etkisiyle toplam sistem kazancı $A_{vs}$:</div><div class="step-latex">$$A_{vs} = \frac{Z_{i1}}{Z_{i1}+R_S}\,A_{vT} = \frac{10\text{ k}}{10\text{ k}+1\text{ k}}\,(101.24) = 92.04$$</div></li>
+              <li><div>Toplam akım kazancı $A_{iT}$:</div><div class="step-latex">$$A_{iT} = -A_{vT}\,\frac{Z_{i1}}{R_L} = -(101.24)\,\frac{10\text{ k}}{8.2\text{ k}} = -123.47$$</div></li>
+              <li><div>Karşılaştırma (EF tamponu olmadan, kaynak doğrudan CB'ye bağlansaydı):</div><div class="step-latex">$$A_{vs(\text{tamponsuz})} = \frac{26}{26+1000}\,(147.97) = 3.75$$</div></li>
+            </ol>
+          </div>
+          <div class="answer-highlight">
+            <span class="answer-label">Sonuç:</span>
+            <span class="answer-math">\[A_{vT} = 101.24,\quad A_{vs} = 92.04,\quad A_{iT} = -123.47 \;\;(\text{EF sayesinde } 3.75 \to 92.04!)\]</span>
+          </div>
+          <p class="question-takeaway">★ Ortak kolektörlü (EF) tampon katı gerilim kazancı üretmez ($A_{v1}<1$), ama empedans uyumuyla toplam kazancı <strong>24.5 kat</strong> büyütür.</p>
+        </article>
+      </div>
+      <div class="margin-col">
+        <aside class="margin-note margin-note--tip">
+          <span class="margin-note-kind">İpucu</span>
+          <div class="margin-note-label">Sınavda Hızlı Kontrol</div>
+          <p>Bir katın kendi yüksüz kazancı $A_{vNL1}=1$ olsa bile $Z_i \gg R_S$ ve $Z_o \ll Z_{i2}$ sağlayıp sonraki yüksek kazançlı katı koruyorsa sistem kazancını dramatik biçimde artırır.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 2: TAM VE YAKLAŞIK HİBRİT (h-PARAMETRE) MODELİ -->
+  <section class="topic-section" id="h-parametre-modeli">
+    <div class="note-row topic-head-row">
+      <div class="main-col">
+        <div class="topic-heading-wrap">
+          <span class="topic-num">2</span>
+          <h2 class="topic-title">Tam ve Yaklaşık Hibrit ($h$-Parametre) Modeli</h2>
+          <span class="timestamp-tag">hafta10 s. 9–54 · hafta8 s. 41–44</span>
+        </div>
+        <p class="topic-paragraph">İki-kapılı hibrit ($h$-parametre) modelde giriş devresi <strong>Thévenin</strong> eşdeğeri ($h_i$ direnci ve $h_r V_2$ bağımlı gerilim kaynağı), çıkış devresi ise <strong>Norton</strong> eşdeğeri ($h_f I_1$ bağımlı akım kaynağı ve $1/h_o$ paralel direnci) ile temsil edilir.</p>
+
+        <figure class="circuit-figure">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 290" width="860" height="290" style="width:100%;height:auto;max-width:860px"><rect x="0" y="0" width="860" height="290" rx="6" fill="#ffffff"/><rect x="122" y="34" width="560" height="214" rx="10" fill="#fafbfe" stroke="#526074" stroke-width="1.8" stroke-dasharray="8,5"/><text x="402" y="24" text-anchor="middle" font-size="15" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">Tam Hibrit (h-Parametre) İki-Kapılı Eşdeğer Devresi</text><circle cx="92" cy="82" r="4.2" fill="#ffffff" stroke="#1e4e8c" stroke-width="2"/><circle cx="92" cy="214" r="4.2" fill="#ffffff" stroke="#1e4e8c" stroke-width="2"/><text x="70" y="86" text-anchor="end" font-size="16" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">+</text><text x="56" y="152" text-anchor="middle" font-size="16" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">V<tspan dy="3.5" font-size="12.5">1</tspan><tspan dy="-3.5">&#8203;</tspan></text><text x="70" y="218" text-anchor="end" font-size="16" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">−</text><polyline points="92,82 168,82" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polygon points="140,82 132.206,86.5 132.206,77.5" fill="#1e4e8c"/><text x="138" y="66" text-anchor="middle" font-size="13.5" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">I<tspan dy="3.5" font-size="10">1</tspan><tspan dy="-3.5">&#8203;</tspan> (I<tspan dy="3.5" font-size="10">i</tspan><tspan dy="-3.5">&#8203;</tspan>)</text><g transform="translate(168,82) rotate(0)" fill="none" stroke="#1e4e8c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 19,0 23.5,8 32.5,-8 41.5,8 50.5,-8 59.5,8 68.5,-8 73,0 92,0"/></g><text x="214" y="62" text-anchor="middle" font-size="16" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">h<tspan dy="3.5" font-size="12.5">i</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="260,82 318,82 318,120" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polygon points="318,120 342,144 318,168 294,144" fill="#fff" stroke="#1e6045" stroke-width="2.2"/><text x="318" y="139" text-anchor="middle" font-size="14" fill="#1e6045" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">+</text><text x="318" y="159" text-anchor="middle" font-size="14" fill="#1e6045" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">−</text><text x="350" y="149" text-anchor="start" font-size="15" fill="#1e6045" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">h<tspan dy="3.5" font-size="11.5">r</tspan><tspan dy="-3.5">&#8203;</tspan> V<tspan dy="3.5" font-size="11.5">2</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="318,168 318,214 92,214" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="430,52 430,232" fill="none" stroke="#cbd5e1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4"/><polyline points="488,82 758,82" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="488,214 758,214" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="488,82 488,124" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polygon points="488,124 510,146 488,168 466,146" fill="#fff" stroke="#1e6045" stroke-width="2"/><polyline points="488,133.9 488,155.9" fill="none" stroke="#1e6045" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><polygon points="488,158.76 484.25,152.265 491.75,152.265" fill="#1e6045"/><text x="488" y="148" text-anchor="middle" font-size="10" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif"></text><text x="472" y="185" text-anchor="end" font-size="15" fill="#1e6045" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">h<tspan dy="3.5" font-size="11.5">f</tspan><tspan dy="-3.5">&#8203;</tspan> I<tspan dy="3.5" font-size="11.5">1</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="488,168 488,214" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="588,82 588,108" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="588" cy="82" r="3.8" fill="#12284c"/><g transform="translate(588,108) rotate(90)" fill="none" stroke="#9b2c2c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 14,0 18.3333,8 27,-8 35.6667,8 44.3333,-8 53,8 61.6667,-8 66,0 80,0"/></g><text x="608" y="142" text-anchor="start" font-size="15.5" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">1/h<tspan dy="3.5" font-size="12">o</tspan><tspan dy="-3.5">&#8203;</tspan></text><text x="608" y="162" text-anchor="start" font-size="12" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">(g<tspan dy="3.5" font-size="9.5">o</tspan><tspan dy="-3.5">&#8203;</tspan>=h<tspan dy="3.5" font-size="9.5">o</tspan><tspan dy="-3.5">&#8203;</tspan>)</text><polyline points="588,188 588,214" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="588" cy="214" r="3.8" fill="#12284c"/><circle cx="682" cy="82" r="4.2" fill="#ffffff" stroke="#9b2c2c" stroke-width="2"/><circle cx="682" cy="214" r="4.2" fill="#ffffff" stroke="#9b2c2c" stroke-width="2"/><polygon points="662,71 669.794,66.5 669.794,75.5" fill="#1e4e8c"/><polyline points="705,71 664,71" fill="none" stroke="#1e4e8c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="685" y="58" text-anchor="middle" font-size="12.2" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">I<tspan dy="3.5" font-size="9.5">2</tspan><tspan dy="-3.5">&#8203;</tspan> = I<tspan dy="3.5" font-size="9.5">o</tspan><tspan dy="-3.5">&#8203;</tspan> (Boylestad)</text><polyline points="688,95 728,95" fill="none" stroke="#9b2c2c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><polygon points="730,95 722.206,99.5 722.206,90.5" fill="#9b2c2c"/><text x="722" y="113" text-anchor="middle" font-size="12.2" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">I<tspan dy="3.5" font-size="9.5">L</tspan><tspan dy="-3.5">&#8203;</tspan> = −I<tspan dy="3.5" font-size="9.5">2</tspan><tspan dy="-3.5">&#8203;</tspan> (Hoca)</text><polyline points="758,82 758,108" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(758,108) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 14,0 18.3333,8 27,-8 35.6667,8 44.3333,-8 53,8 61.6667,-8 66,0 80,0"/></g><text x="776" y="149" text-anchor="start" font-size="15.5" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3.5" font-size="12">L</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="758,188 758,214" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="818" y="90" text-anchor="middle" font-size="16" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">+</text><text x="818" y="152" text-anchor="middle" font-size="16" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">V<tspan dy="3.5" font-size="12.5">2</tspan><tspan dy="-3.5">&#8203;</tspan></text><text x="818" y="214" text-anchor="middle" font-size="16" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">−</text><text x="260" y="272" text-anchor="middle" font-size="14.5" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">V<tspan dy="3.5" font-size="11">1</tspan><tspan dy="-3.5">&#8203;</tspan> = h<tspan dy="3.5" font-size="11">i</tspan><tspan dy="-3.5">&#8203;</tspan> I<tspan dy="3.5" font-size="11">1</tspan><tspan dy="-3.5">&#8203;</tspan> + h<tspan dy="3.5" font-size="11">r</tspan><tspan dy="-3.5">&#8203;</tspan> V<tspan dy="3.5" font-size="11">2</tspan><tspan dy="-3.5">&#8203;</tspan></text><text x="590" y="272" text-anchor="middle" font-size="14.5" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">I<tspan dy="3.5" font-size="11">2</tspan><tspan dy="-3.5">&#8203;</tspan> = h<tspan dy="3.5" font-size="11">f</tspan><tspan dy="-3.5">&#8203;</tspan> I<tspan dy="3.5" font-size="11">1</tspan><tspan dy="-3.5">&#8203;</tspan> + h<tspan dy="3.5" font-size="11">o</tspan><tspan dy="-3.5">&#8203;</tspan> V<tspan dy="3.5" font-size="11">2</tspan><tspan dy="-3.5">&#8203;</tspan></text></svg>
+          <figcaption><strong>Şekil 2.</strong> Tam hibrid ($h$-parametre) iki-kapılı eşdeğer devresi. Mavi ok Boylestad çıkış akımı $I_o$'yu (porta doğru), kırmızı ok ise hocanın Türkçe ders notlarındaki yük akımı $I_L = -I_2$'yi (yüke doğru) gösterir.</figcaption>
+        </figure>
+
+        <div class="hand-list-wrap">
+          <div class="hand-list-title">Boylestad Kitap Notasyonu ↔ Hocanın Türkçe Notları (İşaret Karşılaştırması)</div>
+          <div style="overflow-x:auto;">
+            <table style="width:100%; border-collapse:collapse; font-size:15.5px; margin-top:6px;">
+              <thead>
+                <tr style="background:#eef3fa; border-bottom:2px solid #1e4e8c;">
+                  <th style="padding:7px 8px; text-align:left;">Büyüklük</th>
+                  <th style="padding:7px 8px; text-align:left;">Boylestad Notasyonu ($I_o$ porta doğru)</th>
+                  <th style="padding:7px 8px; text-align:left;">Hoca Ders Notu ($I_L = -I_2$ yüke doğru)</th>
+                  <th style="padding:7px 8px; text-align:left;">Fark?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom:1px solid #d7e0ee;">
+                  <td style="padding:6px 8px;"><strong>$A_I$</strong></td>
+                  <td style="padding:6px 8px;">$+\dfrac{h_f}{1 + h_o R_L}$</td>
+                  <td style="padding:6px 8px;">$\dfrac{-h_f}{1 + h_o Z_L}$</td>
+                  <td style="padding:6px 8px;"><strong>Zıt işaretli</strong></td>
+                </tr>
+                <tr style="border-bottom:1px solid #d7e0ee;">
+                  <td style="padding:6px 8px;"><strong>$Z_i$ / $R_i$</strong></td>
+                  <td style="padding:6px 8px;">$h_i - \dfrac{h_f h_r R_L}{1 + h_o R_L} = h_i - h_r R_L A_i$</td>
+                  <td style="padding:6px 8px;">$h_i + h_r A_I Z_L$</td>
+                  <td style="padding:6px 8px;">Aynı sayı</td>
+                </tr>
+                <tr style="border-bottom:1px solid #d7e0ee;">
+                  <td style="padding:6px 8px;"><strong>$A_V$</strong></td>
+                  <td style="padding:6px 8px;">$\dfrac{-h_f R_L}{h_i + (h_i h_o - h_f h_r) R_L}$</td>
+                  <td style="padding:6px 8px;">$A_I\,\dfrac{Z_L}{R_i}$</td>
+                  <td style="padding:6px 8px;">Aynı sayı &amp; işaret</td>
+                </tr>
+                <tr style="border-bottom:1px solid #d7e0ee;">
+                  <td style="padding:6px 8px;"><strong>$Y_o = 1/Z_o$</strong></td>
+                  <td style="padding:6px 8px;">$h_o - \dfrac{h_f h_r}{h_i + R_s}$</td>
+                  <td style="padding:6px 8px;">$h_o - \dfrac{h_f h_r}{R_s + h_i}$</td>
+                  <td style="padding:6px 8px;">Birebir aynı</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="formula-box">
+          <span class="formula-label">Model Dönüşümleri: $r_e \leftrightarrow h$-Parametre ve CE $\to$ CB</span>
+          <div>$$h_{ie} = \beta r_e, \quad h_{fe} = \beta_{ac}, \quad r_o = \frac{1}{h_{oe}} \qquad \Big| \qquad h_{ib} = r_e, \quad h_{fb} = -\alpha \approx -1, \quad r_o = \frac{1}{h_{ob}}$$</div>
+          <div>$$h_{ib} \cong \frac{h_{ie}}{1+h_{fe}}, \quad h_{rb} \cong \frac{h_{ie}h_{oe}}{1+h_{fe}} - h_{re}, \quad h_{fb} \cong \frac{-h_{fe}}{1+h_{fe}}, \quad h_{ob} \cong \frac{h_{oe}}{1+h_{fe}}$$</div>
+        </div>
+
+        <div class="hand-list-wrap">
+          <div class="hand-list-title">Yaklaşık $h$-Parametre Modeli Özet Tablosu ($h_r \cong 0$, $1/h_o$ büyük)</div>
+          <div style="overflow-x:auto;">
+            <table style="width:100%; border-collapse:collapse; font-size:15px; margin-top:6px;">
+              <thead>
+                <tr style="background:#eef3fa; border-bottom:2px solid #1e4e8c;">
+                  <th style="padding:6px 7px; text-align:left;">Konfigürasyon</th>
+                  <th style="padding:6px 7px; text-align:left;">$Z_i$</th>
+                  <th style="padding:6px 7px; text-align:left;">$Z_o$</th>
+                  <th style="padding:6px 7px; text-align:left;">$A_v$</th>
+                  <th style="padding:6px 7px; text-align:left;">$A_i$</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom:1px solid #d7e0ee;">
+                  <td style="padding:5px 7px;"><strong>CE Fixed-Bias</strong></td>
+                  <td style="padding:5px 7px;">$R_B \parallel h_{ie}$</td>
+                  <td style="padding:5px 7px;">$R_C \parallel \frac{1}{h_{oe}}$</td>
+                  <td style="padding:5px 7px;">$-\frac{h_{fe}(R_C \parallel 1/h_{oe})}{h_{ie}}$</td>
+                  <td style="padding:5px 7px;">$\cong h_{fe}$</td>
+                </tr>
+                <tr style="border-bottom:1px solid #d7e0ee;">
+                  <td style="padding:5px 7px;"><strong>CE Voltage-Divider</strong></td>
+                  <td style="padding:5px 7px;">$R' \parallel h_{ie}$</td>
+                  <td style="padding:5px 7px;">$\cong R_C$</td>
+                  <td style="padding:5px 7px;">$-\frac{h_{fe}(R_C \parallel 1/h_{oe})}{h_{ie}}$</td>
+                  <td style="padding:5px 7px;">$\frac{h_{fe}R'}{R'+h_{ie}}$</td>
+                </tr>
+                <tr style="border-bottom:1px solid #d7e0ee;">
+                  <td style="padding:5px 7px;"><strong>CE Unbypassed $R_E$</strong></td>
+                  <td style="padding:5px 7px;">$R_B \parallel (h_{fe}R_E)$</td>
+                  <td style="padding:5px 7px;">$R_C$</td>
+                  <td style="padding:5px 7px;">$\cong -\frac{R_C}{R_E}$</td>
+                  <td style="padding:5px 7px;">$-\frac{h_{fe}R_B}{R_B+Z_b}$</td>
+                </tr>
+                <tr style="border-bottom:1px solid #d7e0ee;">
+                  <td style="padding:5px 7px;"><strong>Emitter-Follower (CC)</strong></td>
+                  <td style="padding:5px 7px;">$R_B \parallel (h_{fe}R_E)$</td>
+                  <td style="padding:5px 7px;">$R_E \parallel \frac{h_{ie}}{h_{fe}}$</td>
+                  <td style="padding:5px 7px;">$\frac{R_E}{R_E + h_{ie}/h_{fe}} \approx 1$</td>
+                  <td style="padding:5px 7px;">$\frac{h_{fe}R_B}{R_B+Z_b}$</td>
+                </tr>
+                <tr>
+                  <td style="padding:5px 7px;"><strong>Common-Base (CB)</strong></td>
+                  <td style="padding:5px 7px;">$R_E \parallel h_{ib}$</td>
+                  <td style="padding:5px 7px;">$R_C$</td>
+                  <td style="padding:5px 7px;">$-\frac{h_{fb}R_C}{h_{ib}}$</td>
+                  <td style="padding:5px 7px;">$h_{fb} \cong -1$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="margin-col">
+        <aside class="margin-note margin-note--warning">
+          <span class="margin-note-kind">Dikkat</span>
+          <div class="margin-note-label">İşaret &amp; Tablo Tuzağı</div>
+          <p>Çevrimiçi sınavlarda (<code>elektronik_soru_1.pdf</code>) CE, CC ve CB h-parametrelerinin <strong>üçü birden</strong> tabloda verilir! Devre hangi bağlantı tipindeyse yalnız o satırı seç, diğer ikisini çeldirici olarak yok say.</p>
+        </aside>
+        <aside class="margin-note margin-note--theory" style="margin-top:12px;">
+          <span class="margin-note-kind">Teori</span>
+          <div class="margin-note-label">Slayt Düzeltmesi</div>
+          <p><code>hafta8</code> s. 43'te Emitter-Follower için $Z_i = R_o \parallel Z_b$ yazım hatası vardır; doğrusu <strong>$Z_i = R_B \parallel Z_b$</strong>'dir.</p>
+        </aside>
+      </div>
+    </div>
+
+    <div class="note-row question-row">
+      <div class="main-col">
+        <article class="question-card">
+          <div class="question-header">
+            <span class="question-badge">Soru 2</span>
+            <span class="timestamp-tag">hafta10.pdf s. 27–28 (El Yazısı CE Tam h-Parametre)</span>
+          </div>
+          <div class="question-statement">
+            $R_s = 1\text{ k}\Omega$, $R_L = 10\text{ k}\Omega$ olan ortak emiterli (CE) devrede $h_{ie} = 1100\,\Omega$, $h_{fe} = 50$, $h_{re} = 2.5\times 10^{-4}$, $h_{oe} = 25\times 10^{-6}\text{ A/V}$ verilmiştir. Hocanın notasyonuyla $A_I, R_i, A_V, R_o$ ve $R_o' = R_o \parallel R_L$ değerlerini hesaplayınız.
+          </div>
+          <div class="solution-block">
+            <div class="solution-title">Çözüm</div>
+            <ol class="solution-steps">
+              <li><div>Akım kazancı ($I_L = -I_2$ tanımı):</div><div class="step-latex">$$A_I = \frac{-h_{fe}}{1 + h_{oe}R_L} = \frac{-50}{1 + (25\times 10^{-6})(10^4)} = \frac{-50}{1.25} = -40$$</div></li>
+              <li><div>Giriş direnci $R_i$ (ters gerilim geri beslemesi $h_{re}$ etkisi dahil):</div><div class="step-latex">$$R_i = h_{ie} + h_{re}A_I R_L = 1100 + (2.5\times 10^{-4})(-40)(10^4) = 1100 - 100 = 1000\,\Omega = 1\text{ k}\Omega$$</div></li>
+              <li><div>Gerilim kazancı $A_V$:</div><div class="step-latex">$$A_V = A_I\,\frac{R_L}{R_i} = (-40)\,\frac{10\text{ k}\Omega}{1\text{ k}\Omega} = -400$$</div></li>
+              <li><div>Çıkış iletkenliği $Y_o$ ve dirençleri $R_o, R_o'$:</div><div class="step-latex">$$Y_o = 25\times 10^{-6} - \frac{(50)(2.5\times 10^{-4})}{1000 + 1100} = 19.05\times 10^{-6}\text{ S} \implies R_o = 52.5\text{ k}\Omega$$</div></li>
+              <li><div>Yük paralel bağlı çıkış direnci:</div><div class="step-latex">$$R_o' = R_o \parallel R_L = 52.5\text{ k}\Omega \parallel 10\text{ k}\Omega = 8.40\text{ k}\Omega$$</div></li>
+            </ol>
+          </div>
+          <div class="answer-highlight">
+            <span class="answer-label">Sonuç:</span>
+            <span class="answer-math">\[A_I = -40,\quad R_i = 1\text{ k}\Omega,\quad A_V = -400,\quad R_o = 52.5\text{ k}\Omega,\quad R_o' = 8.40\text{ k}\Omega\]</span>
+          </div>
+          <p class="question-takeaway">★ Negatif $A_V$ ($-400$), CE devredeki $180^\circ$ faz terslemesini doğrular.</p>
+        </article>
+      </div>
+      <div class="margin-col"></div>
+    </div>
+
+    <div class="note-row question-row">
+      <div class="main-col">
+        <article class="question-card">
+          <div class="question-header">
+            <span class="question-badge">Soru 3</span>
+            <span class="timestamp-tag">hafta10.pdf s. 29–30 (El Yazısı OC / CC Tam h-Parametre)</span>
+          </div>
+          <div class="question-statement">
+            $R_s = 8\text{ k}\Omega$, $R_L = 5\text{ k}\Omega$ olan ortak kolektörlü (CC / OC) devrede $h_{ic} = 1100\,\Omega$, $h_{fc} = -51$, $h_{rc} = 1$, $h_{oc} = 25\times 10^{-6}\text{ A/V}$ verilmiştir. $A_I, R_i, A_V, R_o$ ve $R_o'$ değerlerini bulunuz.
+          </div>
+          <div class="solution-block">
+            <div class="solution-title">Çözüm</div>
+            <ol class="solution-steps">
+              <li><div>Akım kazancı (CC'de $h_{fc} = -(1+h_{fe}) = -51$ olduğundan $A_I$ pozitiftir):</div><div class="step-latex">$$A_I = \frac{-(-51)}{1 + (25\times 10^{-6})(5000)} = \frac{51}{1.125} = 45.33$$</div></li>
+              <li><div>Giriş direnci ($h_{rc} = 1$ nedeniyle çok büyür!):</div><div class="step-latex">$$R_i = 1100 + (1)(45.33)(5000) = 227.77\text{ k}\Omega$$</div></li>
+              <li><div>Gerilim kazancı ($1$'in hemen altında, faz terslemesiz):</div><div class="step-latex">$$A_V = A_I\,\frac{R_L}{R_i} = 45.33\,\frac{5\text{ k}\Omega}{227.77\text{ k}\Omega} = 0.995$$</div></li>
+              <li><div>Çıkış iletkenliği $Y_o$ ve dirençleri $R_o, R_o'$ (çok düşük!):</div><div class="step-latex">$$Y_o = 25\times 10^{-6} - \frac{(-51)(1)}{8000 + 1100} = 5.629\text{ mS} \implies R_o = 177.6\,\Omega,\quad R_o' = 177.6 \parallel 5\text{ k} = 171.5\,\Omega$$</div></li>
+            </ol>
+          </div>
+          <div class="answer-highlight">
+            <span class="answer-label">Sonuç:</span>
+            <span class="answer-math">\[A_I = 45.33,\quad R_i = 227.77\text{ k}\Omega,\quad A_V = 0.995,\quad R_o = 177.6\,\Omega,\quad R_o' = 171.5\,\Omega\]</span>
+          </div>
+          <p class="question-takeaway">★ OC/CC devrede gerilim kazancı her zaman $A_V &lt; 1$ çıkar; asıl görevi yüksek $R_i$ ve düşük $R_o$ ile <strong>empedans tamponlama</strong> yapmaktır.</p>
+        </article>
+      </div>
+      <div class="margin-col">
+        <aside class="margin-note margin-note--tip">
+          <span class="margin-note-kind">Not</span>
+          <div class="margin-note-label">Küçük Yuvarlama Notu</div>
+          <p>Hocanın el yazısı çözümünde paydada $8000+1000=9000$ alınarak $R_o=175.7\,\Omega$ yazılmıştır; tam değer $8000+1100=9100$ ile $177.6\,\Omega$ eder.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 3: CE-CE KASKAD, DARLINGTON VE AKIM AYNASI -->
+  <section class="topic-section" id="kaskad-darlington-ayna">
+    <div class="note-row topic-head-row">
+      <div class="main-col">
+        <div class="topic-heading-wrap">
+          <span class="topic-num">3</span>
+          <h2 class="topic-title">CE–CE Kaskad, Darlington Çifti ve Akım Aynası</h2>
+          <span class="timestamp-tag">hafta8 s. 34–40 · hafta10 s. 60–61, 69–75</span>
+        </div>
+        <p class="topic-paragraph">Tek bir BJT katının gerilim veya akım kazancı yetmediğinde iki veya daha fazla transistör birbirine bağlanır. En yaygın topoloji <strong>R-C kuplajlı CE–CE kaskad yükselteç</strong>tir; kuplaj kondansatörü ($C_{kuplaj}$) DC'yi bloke eder, AC'de 1. katın çıkışını 2. katın girişine taşır.</p>
+
+        <figure class="circuit-figure">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 355" width="900" height="355" style="width:100%;height:auto;max-width:900px"><rect x="0" y="0" width="900" height="355" rx="6" fill="#ffffff"/><polyline points="120,36 760,36" fill="none" stroke="#9b2c2c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="440" y="24" text-anchor="middle" font-size="16" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">+V<tspan dy="3.5" font-size="12.5">CC</tspan><tspan dy="-3.5">&#8203;</tspan></text><circle cx="36" cy="182" r="4.2" fill="#ffffff" stroke="#1e4e8c" stroke-width="2"/><text x="32" y="166" text-anchor="middle" font-size="15" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">V<tspan dy="3.5" font-size="11.5">i</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="40,182 62,182" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(62,182) rotate(0)" fill="none" stroke="#1e4e8c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0,0 L19.5,0 M19.5,-13 L19.5,13 M26.5,-13 L26.5,13 M26.5,0 L46,0" stroke-width="2.4"/></g><text x="85" y="160" text-anchor="middle" font-size="13.5" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">C<tspan dy="3.5" font-size="10">1</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="108,182 146,182" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="146" cy="182" r="3.8" fill="#12284c"/><polyline points="146,36 146,68" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="146" cy="36" r="3.8" fill="#9b2c2c"/><g transform="translate(146,68) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 18,0 22,7 30,-7 38,7 46,-7 54,7 62,-7 66,0 84,0"/></g><text x="130" y="114" text-anchor="end" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3.5" font-size="10.5">1</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="146,152 146,182" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="146,182 146,208" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(146,208) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 16,0 19.8333,7 27.5,-7 35.1667,7 42.8333,-7 50.5,7 58.1667,-7 62,0 78,0"/></g><text x="130" y="252" text-anchor="end" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3.5" font-size="10.5">2</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="146,286 146,316" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M146,316 L146,325 M132,325 L160,325 M137,330 L155,330 M142,335 L150,335" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round"/><polyline points="146,182 222,182" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="261" cy="182" r="26" fill="none" stroke="#12284c" stroke-width="1.3" stroke-dasharray="none" opacity="0.45"/><polyline points="222,182 254,182" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="254,164 254,200" fill="none" stroke="#12284c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="254,175 276,158 276,144" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="254,189 276,206 276,220" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polygon points="273.36,203.96 263.45,202.621 269.565,194.708" fill="#12284c"/><text x="284" y="186" text-anchor="start" font-size="14.5" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">Q<tspan dy="3.5" font-size="11">1</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="276,36 276,56" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="276" cy="36" r="3.8" fill="#9b2c2c"/><g transform="translate(276,56) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 14,0 18.4,7 27.2,-7 36,7 44.8,-7 53.6,7 58,0 72,0"/></g><text x="292" y="96" text-anchor="start" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3.5" font-size="10.5">C1</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="276,128 276,144" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="276" cy="134" r="3.8" fill="#12284c"/><polyline points="276,220 276,232" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="276" cy="228" r="3.8" fill="#12284c"/><g transform="translate(276,232) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 13,0 17.2,7 25.6,-7 34,7 42.4,-7 50.8,7 55,0 68,0"/></g><text x="260" y="270" text-anchor="end" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3.5" font-size="10.5">E1</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="276,300 276,316" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M276,316 L276,325 M262,325 L290,325 M267,330 L285,330 M272,335 L280,335" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round"/><polyline points="276,228 344,228 344,246" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(344,246) rotate(90)" fill="none" stroke="#1e6045" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0,0 L18.5,0 M18.5,-12 L18.5,12 M25.5,-12 L25.5,12 M25.5,0 L44,0" stroke-width="2.4"/></g><text x="362" y="272" text-anchor="start" font-size="13.5" fill="#1e6045" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">C<tspan dy="3.5" font-size="10">E1</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="344,290 344,316" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M344,316 L344,325 M330,325 L358,325 M335,330 L353,330 M340,335 L348,335" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round"/><polyline points="276,134 376,134" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(376,134) rotate(0)" fill="none" stroke="#9b2c2c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0,0 L25,0 M25,-13 L25,13 M33,-13 L33,13 M33,0 L58,0" stroke-width="2.4"/></g><text x="405" y="112" text-anchor="middle" font-size="13.5" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">C<tspan dy="3.5" font-size="10">kuplaj</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="434,134 484,134 484,182" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="484" cy="182" r="3.8" fill="#12284c"/><polyline points="484,36 484,68" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="484" cy="36" r="3.8" fill="#9b2c2c"/><g transform="translate(484,68) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 18,0 22,7 30,-7 38,7 46,-7 54,7 62,-7 66,0 84,0"/></g><text x="468" y="114" text-anchor="end" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3.5" font-size="10.5">3</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="484,152 484,182" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="484,182 484,208" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(484,208) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 16,0 19.8333,7 27.5,-7 35.1667,7 42.8333,-7 50.5,7 58.1667,-7 62,0 78,0"/></g><text x="468" y="252" text-anchor="end" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3.5" font-size="10.5">4</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="484,286 484,316" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M484,316 L484,325 M470,325 L498,325 M475,330 L493,330 M480,335 L488,335" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round"/><polyline points="484,182 562,182" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="601" cy="182" r="26" fill="none" stroke="#12284c" stroke-width="1.3" stroke-dasharray="none" opacity="0.45"/><polyline points="562,182 594,182" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="594,164 594,200" fill="none" stroke="#12284c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="594,175 616,158 616,144" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="594,189 616,206 616,220" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polygon points="613.36,203.96 603.45,202.621 609.565,194.708" fill="#12284c"/><text x="624" y="186" text-anchor="start" font-size="14.5" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">Q<tspan dy="3.5" font-size="11">2</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="616,36 616,56" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="616" cy="36" r="3.8" fill="#9b2c2c"/><g transform="translate(616,56) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 14,0 18.4,7 27.2,-7 36,7 44.8,-7 53.6,7 58,0 72,0"/></g><text x="632" y="96" text-anchor="start" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3.5" font-size="10.5">C2</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="616,128 616,144" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="616" cy="134" r="3.8" fill="#12284c"/><polyline points="616,220 616,232" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="616" cy="228" r="3.8" fill="#12284c"/><g transform="translate(616,232) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 13,0 17.2,7 25.6,-7 34,7 42.4,-7 50.8,7 55,0 68,0"/></g><text x="600" y="270" text-anchor="end" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3.5" font-size="10.5">E2</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="616,300 616,316" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M616,316 L616,325 M602,325 L630,325 M607,330 L625,330 M612,335 L620,335" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round"/><polyline points="616,228 684,228 684,246" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(684,246) rotate(90)" fill="none" stroke="#1e6045" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0,0 L18.5,0 M18.5,-12 L18.5,12 M25.5,-12 L25.5,12 M25.5,0 L44,0" stroke-width="2.4"/></g><text x="702" y="272" text-anchor="start" font-size="13.5" fill="#1e6045" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">C<tspan dy="3.5" font-size="10">E2</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="684,290 684,316" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M684,316 L684,325 M670,325 L698,325 M675,330 L693,330 M680,335 L688,335" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round"/><polyline points="616,134 710,134" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(710,134) rotate(0)" fill="none" stroke="#1e4e8c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0,0 L22,0 M22,-13 L22,13 M30,-13 L30,13 M30,0 L52,0" stroke-width="2.4"/></g><text x="736" y="112" text-anchor="middle" font-size="13.5" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">C<tspan dy="3.5" font-size="10">2</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="762,134 824,134" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="824" cy="134" r="3.8" fill="#12284c"/><polyline points="824,134 824,180" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(824,180) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 19,0 23.1667,7.5 31.5,-7.5 39.8333,7.5 48.1667,-7.5 56.5,7.5 64.8333,-7.5 69,0 88,0"/></g><text x="842" y="228" text-anchor="start" font-size="14.5" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3.5" font-size="11">L</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="824,268 824,316" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M824,316 L824,325 M810,325 L838,325 M815,330 L833,330 M820,335 L828,335" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round"/><polyline points="824,134 866,134" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="868" cy="134" r="4.2" fill="#ffffff" stroke="#9b2c2c" stroke-width="2"/><text x="868" y="116" text-anchor="middle" font-size="15" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">V<tspan dy="3.5" font-size="11.5">o</tspan><tspan dy="-3.5">&#8203;</tspan></text></svg>
+          <figcaption><strong>Şekil 3.</strong> İki katlı R-C kuplajlı CE–CE kaskad BJT yükselteci. $C_{E1}, C_{E2}$ bypass kondansatörleri AC'de emiter dirençlerini kısa devre ederek kazancı yükseltir.</figcaption>
+        </figure>
+
+        <figure class="circuit-figure">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 315" width="860" height="315" style="width:100%;height:auto;max-width:860px"><rect x="0" y="0" width="860" height="315" rx="6" fill="#ffffff"/><text x="215" y="20" text-anchor="middle" font-size="15.5" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">(a) Darlington Çifti (β<tspan dy="3.5" font-size="12">D</tspan><tspan dy="-3.5">&#8203;</tspan> ≈ β<tspan dy="3.5" font-size="12">1</tspan><tspan dy="-3.5">&#8203;</tspan> · β<tspan dy="3.5" font-size="12">2</tspan><tspan dy="-3.5">&#8203;</tspan>)</text><polyline points="120,50 318,50" fill="none" stroke="#9b2c2c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="220" y="42" text-anchor="middle" font-size="13.5" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">+V<tspan dy="3.5" font-size="10">CC</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="138,50 138,72" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="138" cy="50" r="3.5" fill="#9b2c2c"/><g transform="translate(138,72) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 15,0 19.4,7 28.2,-7 37,7 45.8,-7 54.6,7 59,0 74,0"/></g><text x="122" y="113" text-anchor="end" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3.5" font-size="10.5">B</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="138,146 138,168" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="138" cy="168" r="3.6" fill="#12284c"/><circle cx="48" cy="168" r="4.2" fill="#ffffff" stroke="#1e4e8c" stroke-width="2"/><text x="48" y="150" text-anchor="middle" font-size="14" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">V<tspan dy="3.5" font-size="10.5">i</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="52,168 138,168" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="138,168 176,168" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="215" cy="168" r="26" fill="none" stroke="#12284c" stroke-width="1.3" stroke-dasharray="none" opacity="0.45"/><polyline points="176,168 208,168" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="208,150 208,186" fill="none" stroke="#12284c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="208,161 230,144 230,130" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="208,175 230,192 230,206" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polygon points="227.36,189.96 217.45,188.621 223.565,180.708" fill="#12284c"/><text x="190" y="136" text-anchor="middle" font-size="13.5" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">Q<tspan dy="3.5" font-size="10">1</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="230,130 230,50" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="230" cy="50" r="3.5" fill="#9b2c2c"/><circle cx="285" cy="206" r="26" fill="none" stroke="#12284c" stroke-width="1.3" stroke-dasharray="none" opacity="0.45"/><polyline points="246,206 278,206" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="278,188 278,224" fill="none" stroke="#12284c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="278,199 300,182 300,168" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="278,213 300,230 300,244" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polygon points="297.36,227.96 287.45,226.621 293.565,218.708" fill="#12284c"/><text x="312" y="206" text-anchor="start" font-size="13.5" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">Q<tspan dy="3.5" font-size="10">2</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="230,206 246,206" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="300,168 300,50" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="300" cy="50" r="3.5" fill="#9b2c2c"/><polyline points="300,244 300,254" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="300" cy="248" r="3.6" fill="#12284c"/><g transform="translate(300,254) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 6,0 9.5,6 16.5,-6 23.5,6 30.5,-6 34,0 40,0"/></g><text x="284" y="279" text-anchor="end" font-size="13.5" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3.5" font-size="10">E</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="300,294 300,304" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M300,304 L300,313 M286,313 L314,313 M291,318 L309,318 M296,323 L304,323" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round"/><polyline points="300,248 366,248" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="370" cy="248" r="4.2" fill="#ffffff" stroke="#9b2c2c" stroke-width="2"/><text x="370" y="232" text-anchor="middle" font-size="14" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">V<tspan dy="3.5" font-size="10.5">o</tspan><tspan dy="-3.5">&#8203;</tspan></text><text x="185" y="296" text-anchor="middle" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">V<tspan dy="3.5" font-size="9.5">BE(D)</tspan><tspan dy="-3.5">&#8203;</tspan> ≈ 1.4 V</text><polyline points="430,22 430,302" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,5"/><text x="648" y="20" text-anchor="middle" font-size="15.5" fill="#1e6045" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">(b) Akım Aynası (Current Mirror: I<tspan dy="3.5" font-size="12">O</tspan><tspan dy="-3.5">&#8203;</tspan> ≈ I<tspan dy="3.5" font-size="12">X</tspan><tspan dy="-3.5">&#8203;</tspan>)</text><polyline points="530,50 745,50" fill="none" stroke="#9b2c2c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="640" y="42" text-anchor="middle" font-size="13.5" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">+V<tspan dy="3.5" font-size="10">CC</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="578,50 578,76" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="578" cy="50" r="3.5" fill="#9b2c2c"/><g transform="translate(578,76) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 15,0 19.4,7 28.2,-7 37,7 45.8,-7 54.6,7 59,0 74,0"/></g><text x="560" y="118" text-anchor="end" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3.5" font-size="10.5">X</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="578,150 578,174" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="578" cy="174" r="3.6" fill="#12284c"/><polygon points="578,165 574,158.072 582,158.072" fill="#1e6045"/><text x="562" y="166" text-anchor="end" font-size="13.5" fill="#1e6045" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">I<tspan dy="3.5" font-size="10">X</tspan><tspan dy="-3.5">&#8203;</tspan></text><circle cx="607" cy="222" r="26" fill="none" stroke="#12284c" stroke-width="1.3" stroke-dasharray="none" opacity="0.45"/><polyline points="568,222 600,222" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="600,204 600,240" fill="none" stroke="#12284c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="600,215 622,198 622,184" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="600,229 622,246 622,260" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polygon points="619.36,243.96 609.45,242.621 615.565,234.708" fill="#12284c"/><polyline points="578,174 622,174 622,184" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="578,174 546,174 546,222 568,222" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="538" y="240" text-anchor="end" font-size="13.5" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">Q<tspan dy="3.5" font-size="10">1</tspan><tspan dy="-3.5">&#8203;</tspan></text><text x="534" y="256" text-anchor="end" font-size="11.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">(diyot)</text><polyline points="622,260 622,286" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M622,286 L622,295 M608,295 L636,295 M613,300 L631,300 M618,305 L626,305" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round"/><circle cx="622" cy="174" r="3.5" fill="#12284c"/><polyline points="622,174 664,174 664,222 696,222" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="664" y="166" text-anchor="middle" font-size="11.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">V<tspan dy="3.5" font-size="9.5">BE1</tspan><tspan dy="-3.5">&#8203;</tspan>=V<tspan dy="3.5" font-size="9.5">BE2</tspan><tspan dy="-3.5">&#8203;</tspan></text><circle cx="735" cy="222" r="26" fill="none" stroke="#12284c" stroke-width="1.3" stroke-dasharray="none" opacity="0.45"/><polyline points="696,222 728,222" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="728,204 728,240" fill="none" stroke="#12284c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="728,215 750,198 750,184" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="728,229 750,246 750,260" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polygon points="747.36,243.96 737.45,242.621 743.565,234.708" fill="#12284c"/><text x="758" y="226" text-anchor="start" font-size="13.5" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">Q<tspan dy="3.5" font-size="10">2</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="750,260 750,286" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M750,286 L750,295 M736,295 L764,295 M741,300 L759,300 M746,305 L754,305" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round"/><polyline points="750,50 750,76" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="750" cy="50" r="3.5" fill="#9b2c2c"/><g transform="translate(750,76) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 15,0 19.4,7 28.2,-7 37,7 45.8,-7 54.6,7 59,0 74,0"/></g><text x="768" y="118" text-anchor="start" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3.5" font-size="10.5">L</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="750,150 750,184" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polygon points="750,168 746,161.072 754,161.072" fill="#9b2c2c"/><text x="768" y="170" text-anchor="start" font-size="13.5" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">I<tspan dy="3.5" font-size="10">O</tspan><tspan dy="-3.5">&#8203;</tspan> ≈ I<tspan dy="3.5" font-size="10">X</tspan><tspan dy="-3.5">&#8203;</tspan></text></svg>
+          <figcaption><strong>Şekil 4.</strong> (a) NPN–NPN Darlington çifti: süper akım kazancı ($\beta_D \approx \beta_1\beta_2$) ve çok yüksek giriş empedansı ($V_{BE(D)}\approx 1.4\text{ V}$). (b) BJT Akım Aynası: diyot-bağlı $Q_1$ referans akımı $I_X$'i kurar, eş $Q_2$ aynı akımı yüke kopyalar ($I_O \approx I_X$).</figcaption>
+        </figure>
+
+        <div class="hand-list-wrap">
+          <div class="hand-list-title">Diğer Özel Çok Transistörlü Yapılar (Hızlı Hatırlatma)</div>
+          <ul class="hand-list">
+            <li><strong>Kaskod (Cascode, CE–CB):</strong> $Q_1$ yüksek $Z_i$ sağlar ve düşük kazançta çalışarak <strong>Miller kapasitansını azaltır</strong>; toplam kazanç yüksek olur (yüksek frekans uygulamaları).</li>
+            <li><strong>Feedback Pair (Sziklai):</strong> Darlington'un tamamlayıcı (PNP–NPN) karşılığıdır; yüksek $A_i$, $A_v \approx 1$, düşük $Z_o$ ve yüksek $Z_i$ verir.</li>
+            <li><strong>Zener Sabit Akım Kaynağı:</strong> Emiter akımı sabit tutulur: $I \cong I_E = \dfrac{V_Z - V_{BE}}{R_E}$.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="margin-col">
+        <aside class="margin-note margin-note--theory">
+          <span class="margin-note-kind">Ek Not</span>
+          <div class="margin-note-label">Çift Dirençli Geri Besleme</div>
+          <p><code>elektronik_1_not.pdf</code> s. 8 ve <code>elektronik_soru_1.pdf</code> s. 4/14'te geçen $R_{F1}$–$C_3$–$R_{F2}$ yapısında $C_3$ bypass kondansatörü AC'de orta noktayı toprağa çeker; Miller geri beslemesi kırılır, girişe $R_{F1}$, çıkışa $R_{F2}$ paralel düşer.</p>
+        </aside>
+      </div>
+    </div>
+
+    <div class="note-row question-row">
+      <div class="main-col">
+        <article class="question-card">
+          <div class="question-header">
+            <span class="question-badge">Soru 4</span>
+            <span class="timestamp-tag">hafta10.pdf s. 60–61 (El Yazısı Kaskad CE + CE)</span>
+          </div>
+          <div class="question-statement">
+            İki katlı R-C kuplajlı CE–CE devresinde her iki transistör de özdeş olup $h_{ie} = 1.1\text{ k}\Omega$, $h_{fe} = 50$ ve $h_{oe} R_L \ll 1$'dir. 1. kat: $R_1 = 200\text{ k}\Omega$, $R_2 = 10\text{ k}\Omega$, $R_{C1} = 4\text{ k}\Omega$; 2. kat: $R_3 = 36\text{ k}\Omega$, $R_4 = 15\text{ k}\Omega$, $R_{C2} = 3\text{ k}\Omega$ (emiter dirençleri bypass'lı). Toplam $A_V$, $R_i$ ve $A_I$ değerlerini bulunuz.
+          </div>
+          <div class="solution-block">
+            <div class="solution-title">Çözüm (Sondan Başa!)</div>
+            <ol class="solution-steps">
+              <li><div><strong>2. kat ($Q_2$):</strong> $A_{I2} = -h_{fe} = -50$, $R_{i2} = h_{ie} = 1.1\text{ k}\Omega$, yük $R_{L2} = R_{C2} = 3\text{ k}\Omega$:</div><div class="step-latex">$$A_{V2} = -50\,\frac{3\text{ k}\Omega}{1.1\text{ k}\Omega} = -136.36$$</div></li>
+              <li><div><strong>1. katın efektif yükü $R_{L1}$:</strong> $R_{C1}$ ile 2. katın giriş dirençlerinin paraleli:</div><div class="step-latex">$$R_{L1} = R_{C1} \parallel R_3 \parallel R_4 \parallel R_{i2} = 4\text{ k} \parallel 36\text{ k} \parallel 15\text{ k} \parallel 1.1\text{ k} = 797.7\,\Omega$$</div></li>
+              <li><div><strong>1. kat ($Q_1$):</strong> Gerilim kazancı:</div><div class="step-latex">$$A_{V1} = -50\,\frac{797.7\,\Omega}{1100\,\Omega} = -36.26$$</div></li>
+              <li><div><strong>Toplam gerilim kazancı:</strong> (iki adet $180^\circ$ tersleme → pozitif!)</div><div class="step-latex">$$A_V = A_{V1}\cdot A_{V2} = (-36.26)(-136.36) = 4944.7$$</div></li>
+              <li><div><strong>Giriş direnci $R_i$ ve toplam akım kazancı $A_I$:</strong></div><div class="step-latex">$$R_i = 10\text{ k} \parallel 200\text{ k} \parallel 1.1\text{ k} = 986.1\,\Omega, \qquad A_I = A_V\,\frac{R_i}{R_{C2}} = 4944.7\,\frac{986.1}{3000} = 1625.3$$</div></li>
+            </ol>
+          </div>
+          <div class="answer-highlight">
+            <span class="answer-label">Sonuç:</span>
+            <span class="answer-math">\[A_V = 4944.7,\quad R_i = 986.1\,\Omega,\quad A_I = 1625.3,\quad R_o' = 3\text{ k}\Omega\]</span>
+          </div>
+          <p class="question-takeaway">★ İki CE katı arka arkaya geldiğinde toplam faz kayması $180^\circ + 180^\circ = 360^\circ$ yani <strong>girişle aynı fazdadır</strong> ($A_V &gt; 0$).</p>
+        </article>
+      </div>
+      <div class="margin-col"></div>
+    </div>
+
+    <div class="note-row question-row">
+      <div class="main-col">
+        <article class="question-card">
+          <div class="question-header">
+            <span class="question-badge">Soru 5</span>
+            <span class="timestamp-tag">elektronik_soru_1.pdf s. 8 (Darlington AC $Z_i$)</span>
+          </div>
+          <div class="question-statement">
+            $\beta_1 = 100$, $\beta_2 = 150$, $R_B = 3\text{ M}\Omega$ ve $R_E = 500\,\Omega$ değerlerine sahip bir Darlington (CC) kuvvetlendiricinin yaklaşık AC giriş empedansı $Z_i$'yi hesaplayınız.
+          </div>
+          <div class="solution-block">
+            <div class="solution-title">Çözüm</div>
+            <ol class="solution-steps">
+              <li><div>Toplam Darlington akım kazancı:</div><div class="step-latex">$$\beta_D \approx \beta_1\cdot\beta_2 = 100 \times 150 = 15\,000$$</div></li>
+              <li><div>Beyzden içeri görülen empedans (küçük $r_e$ terimi ihmal edilirse):</div><div class="step-latex">$$Z_b \approx \beta_D\,R_E = 15\,000 \times 500\,\Omega = 7.5\text{ M}\Omega$$</div></li>
+              <li><div>Toplam giriş empedansı $R_B$ ile $Z_b$'nin paralelidir:</div><div class="step-latex">$$Z_i = R_B \parallel Z_b = 3\text{ M}\Omega \parallel 7.5\text{ M}\Omega = \frac{3\times 7.5}{3 + 7.5} = 2.14\text{ M}\Omega$$</div></li>
+            </ol>
+          </div>
+          <div class="answer-highlight">
+            <span class="answer-label">Sonuç:</span>
+            <span class="answer-math">\[\beta_D = 15\,000,\qquad Z_b = 7.5\text{ M}\Omega,\qquad Z_i = 2.14\text{ M}\Omega\]</span>
+          </div>
+          <p class="question-takeaway">★ Darlington sayesinde $500\,\Omega$'luk emiter direnci girişten bakınca <strong>$7.5\text{ M}\Omega$</strong> gibi görünür.</p>
+        </article>
+      </div>
+      <div class="margin-col"></div>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 4: JFET KUTUPLAMA VE SHOCKLEY TRANSFER EĞRİSİ -->
+  <section class="topic-section" id="jfet-kutuplama">
+    <div class="note-row topic-head-row">
+      <div class="main-col">
+        <div class="topic-heading-wrap">
+          <span class="topic-num">4</span>
+          <h2 class="topic-title">Alan Etkili Transistörler (JFET): Kutuplama ve Transfer Eğrisi</h2>
+          <span class="timestamp-tag">hafta11.pdf s. 3–72 · elektronik_1_not.pdf s. 10–15</span>
+        </div>
+        <p class="topic-paragraph">BJT <strong>akım kontrollü</strong> ($I_B \to I_C$) bir elemandır; FET ise <strong>gerilim kontrollü</strong> ($V_{GS} \to I_D$) ve çoğunluk taşıyıcılı (<em>unipolar</em>) bir elemandır. İdealde geçit akımı <strong>$I_G = 0\text{ A}$</strong> olduğu için giriş empedansı $\text{M}\Omega$–$\text{G}\Omega$ mertebesindedir.</p>
+
+        <div class="formula-box">
+          <span class="formula-label">Shockley Denklemi ve Hızlı Çizim İçin 4 Sihirli Nokta</span>
+          <div>$$I_D = I_{DSS}\left(1 - \frac{V_{GS}}{V_P}\right)^2 \qquad (V_P \le V_{GS} \le 0\text{, n-kanal JFET})$$</div>
+          <div style="font-size:15.5px; margin-top:4px; color:#334155;">$(0,\; I_{DSS}) \quad\cdot\quad (0.3\,V_P,\; 0.5\,I_{DSS}) \quad\cdot\quad (0.5\,V_P,\; 0.25\,I_{DSS}) \quad\cdot\quad (V_P,\; 0)$</div>
+        </div>
+
+        <figure class="circuit-figure">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" width="860" height="330" style="width:100%;height:auto;max-width:860px"><rect x="0" y="0" width="860" height="330" rx="6" fill="#ffffff"/><text x="210" y="24" text-anchor="middle" font-size="15" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">(a) JFET Self-Bias (V<tspan dy="3.5" font-size="11.5">GS</tspan><tspan dy="-3.5">&#8203;</tspan> = −I<tspan dy="3.5" font-size="11.5">D</tspan><tspan dy="-3.5">&#8203;</tspan> R<tspan dy="3.5" font-size="11.5">S</tspan><tspan dy="-3.5">&#8203;</tspan>)</text><polyline points="180,48 290,48" fill="none" stroke="#9b2c2c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="235" y="40" text-anchor="middle" font-size="14" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">+V<tspan dy="3.5" font-size="10.5">DD</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="234,48 234,68" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="234" cy="48" r="3.5" fill="#9b2c2c"/><g transform="translate(234,68) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 12,0 16.2,7 24.6,-7 33,7 41.4,-7 49.8,7 54,0 66,0"/></g><text x="252" y="106" text-anchor="start" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3.5" font-size="10.5">D</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="234,134 234,148" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="234" cy="140" r="3.5" fill="#12284c"/><polyline points="234,140 318,140" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(318,140) rotate(0)" fill="none" stroke="#1e4e8c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0,0 L19,0 M19,-11 L19,11 M25,-11 L25,11 M25,0 L44,0" stroke-width="2.4"/></g><circle cx="370" cy="140" r="4.2" fill="#ffffff" stroke="#9b2c2c" stroke-width="2"/><text x="370" y="124" text-anchor="middle" font-size="13.5" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">V<tspan dy="3.5" font-size="10">o</tspan><tspan dy="-3.5">&#8203;</tspan></text><circle cx="217" cy="192" r="28" fill="none" stroke="#12284c" stroke-width="1.3" opacity="0.45"/><polyline points="210,168 210,216" fill="none" stroke="#12284c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="210,172 234,172 234,148" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="210,212 234,212 234,236" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="176,192 202,192" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polygon points="209,192 200.34,197 200.34,187" fill="#12284c"/><text x="245" y="196" text-anchor="start" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">n-JFET</text><polyline points="176,192 118,192" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="118" cy="192" r="3.5" fill="#12284c"/><g transform="translate(118,192) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 19,0 23.6,7 32.8,-7 42,7 51.2,-7 60.4,7 65,0 84,0"/></g><text x="100" y="238" text-anchor="end" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3.5" font-size="10.5">G</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="118,276 118,294" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M118,294 L118,303 M104,303 L132,303 M109,308 L127,308 M114,313 L122,313" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round"/><polyline points="46,192 72,192" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="44" cy="192" r="4.2" fill="#ffffff" stroke="#1e4e8c" stroke-width="2"/><text x="44" y="174" text-anchor="middle" font-size="13.5" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">V<tspan dy="3.5" font-size="10">i</tspan><tspan dy="-3.5">&#8203;</tspan></text><g transform="translate(72,192) rotate(0)" fill="none" stroke="#1e4e8c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0,0 L20,0 M20,-11 L20,11 M26,-11 L26,11 M26,0 L46,0" stroke-width="2.4"/></g><text x="138" y="182" text-anchor="middle" font-size="12" fill="#1e6045" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">I<tspan dy="3.5" font-size="9.5">G</tspan><tspan dy="-3.5">&#8203;</tspan> = 0</text><polyline points="234,236 234,246" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="234" cy="242" r="3.5" fill="#12284c"/><g transform="translate(234,246) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 7,0 11,6 19,-6 27,6 35,-6 39,0 46,0"/></g><text x="218" y="274" text-anchor="end" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3.5" font-size="10.5">S</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="234,292 234,300" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M234,300 L234,309 M220,309 L248,309 M225,314 L243,314 M230,319 L238,319" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round"/><polyline points="234,242 296,242 296,254" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(296,254) rotate(90)" fill="none" stroke="#1e6045" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0,0 L13,0 M13,-11 L13,11 M19,-11 L19,11 M19,0 L32,0" stroke-width="2.4"/></g><text x="312" y="274" text-anchor="start" font-size="13" fill="#1e6045" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">C<tspan dy="3.5" font-size="9.5">S</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="296,286 296,300" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M296,300 L296,309 M282,309 L310,309 M287,314 L305,314 M292,319 L300,319" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round"/><polyline points="425,20 425,316" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,5"/><text x="650" y="24" text-anchor="middle" font-size="15" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">(b) Gerilim Bölücülü Kutuplama (V<tspan dy="3.5" font-size="11.5">GS</tspan><tspan dy="-3.5">&#8203;</tspan> = V<tspan dy="3.5" font-size="11.5">G</tspan><tspan dy="-3.5">&#8203;</tspan> − I<tspan dy="3.5" font-size="11.5">D</tspan><tspan dy="-3.5">&#8203;</tspan> R<tspan dy="3.5" font-size="11.5">S</tspan><tspan dy="-3.5">&#8203;</tspan>)</text><polyline points="530,48 745,48" fill="none" stroke="#9b2c2c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="640" y="40" text-anchor="middle" font-size="14" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">+V<tspan dy="3.5" font-size="10.5">DD</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="548,48 548,74" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="548" cy="48" r="3.5" fill="#9b2c2c"/><g transform="translate(548,74) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 19,0 23,7 31,-7 39,7 47,-7 55,7 63,-7 67,0 86,0"/></g><text x="530" y="120" text-anchor="end" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3.5" font-size="10.5">1</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="548,160 548,192" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="548" cy="192" r="3.5" fill="#12284c"/><g transform="translate(548,192) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 21,0 25,7 33,-7 41,7 49,-7 57,7 65,-7 69,0 90,0"/></g><text x="530" y="240" text-anchor="end" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3.5" font-size="10.5">2</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="548,282 548,298" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M548,298 L548,307 M534,307 L562,307 M539,312 L557,312 M544,317 L552,317" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round"/><text x="576" y="182" text-anchor="middle" font-size="13" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">V<tspan dy="3.5" font-size="9.5">G</tspan><tspan dy="-3.5">&#8203;</tspan></text><circle cx="460" cy="192" r="4.2" fill="#ffffff" stroke="#1e4e8c" stroke-width="2"/><text x="460" y="174" text-anchor="middle" font-size="13.5" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">V<tspan dy="3.5" font-size="10">i</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="464,192 484,192" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(484,192) rotate(0)" fill="none" stroke="#1e4e8c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0,0 L17,0 M17,-11 L17,11 M23,-11 L23,11 M23,0 L40,0" stroke-width="2.4"/></g><polyline points="524,192 548,192" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="548,192 636,192" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="677" cy="192" r="28" fill="none" stroke="#12284c" stroke-width="1.3" opacity="0.45"/><polyline points="670,168 670,216" fill="none" stroke="#12284c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="670,172 694,172 694,148" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="670,212 694,212 694,236" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="636,192 662,192" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polygon points="669,192 660.34,197 660.34,187" fill="#12284c"/><text x="705" y="196" text-anchor="start" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">n-JFET</text><polyline points="694,48 694,68" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="694" cy="48" r="3.5" fill="#9b2c2c"/><g transform="translate(694,68) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 12,0 16.2,7 24.6,-7 33,7 41.4,-7 49.8,7 54,0 66,0"/></g><text x="712" y="106" text-anchor="start" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3.5" font-size="10.5">D</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="694,134 694,148" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="694" cy="140" r="3.5" fill="#12284c"/><polyline points="694,140 772,140" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(772,140) rotate(0)" fill="none" stroke="#1e4e8c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0,0 L19,0 M19,-11 L19,11 M25,-11 L25,11 M25,0 L44,0" stroke-width="2.4"/></g><circle cx="824" cy="140" r="4.2" fill="#ffffff" stroke="#9b2c2c" stroke-width="2"/><text x="824" y="124" text-anchor="middle" font-size="13.5" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">V<tspan dy="3.5" font-size="10">o</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="694,236 694,246" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="694" cy="242" r="3.5" fill="#12284c"/><g transform="translate(694,246) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 7,0 11,6 19,-6 27,6 35,-6 39,0 46,0"/></g><text x="678" y="274" text-anchor="end" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3.5" font-size="10.5">S</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="694,292 694,300" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M694,300 L694,309 M680,309 L708,309 M685,314 L703,314 M690,319 L698,319" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round"/><polyline points="694,242 756,242 756,254" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(756,254) rotate(90)" fill="none" stroke="#1e6045" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0,0 L13,0 M13,-11 L13,11 M19,-11 L19,11 M19,0 L32,0" stroke-width="2.4"/></g><text x="772" y="274" text-anchor="start" font-size="13" fill="#1e6045" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">C<tspan dy="3.5" font-size="9.5">S</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="756,286 756,300" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M756,300 L756,309 M742,309 L770,309 M747,314 L765,314 M752,319 L760,319" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round"/></svg>
+          <figcaption><strong>Şekil 5.</strong> (a) JFET Self-Bias ($V_G = 0 \implies V_{GS} = -I_D R_S$) ve (b) JFET Gerilim Bölücülü Kutuplama ($V_G = \frac{R_2}{R_1+R_2}V_{DD}$, $V_{GS} = V_G - I_D R_S$).</figcaption>
+        </figure>
+
+        <div class="circuit-grid">
+          <figure class="circuit-figure" style="margin:0;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 290" width="460" height="290" style="width:100%;height:auto;max-width:460px"><polyline points="92,250 92,24" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="187,250 187,24" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="282,250 282,24" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="377,250 377,24" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="54,250 434,250" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="54,200.87 434,200.87" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="54,151.739 434,151.739" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="54,102.609 434,102.609" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="54,53.4783 434,53.4783" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="54,250 434,250" fill="none" stroke="#12284c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><polygon points="434,250 427.072,254 427.072,246" fill="#12284c"/><polyline points="377,250 377,24" fill="none" stroke="#12284c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><polygon points="377,24 381,30.9282 373,30.9282" fill="#12284c"/><polyline points="92,246.5 92,253.5" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="92" y="268" text-anchor="middle" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">-6V</text><polyline points="187,246.5 187,253.5" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="187" y="268" text-anchor="middle" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">-4V</text><polyline points="282,246.5 282,253.5" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="282" y="268" text-anchor="middle" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">-2V</text><polyline points="377,246.5 377,253.5" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="377" y="268" text-anchor="middle" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">0</text><polyline points="373.5,250 380.5,250" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="370" y="254" text-anchor="end" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">0</text><polyline points="373.5,200.87 380.5,200.87" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="370" y="204.87" text-anchor="end" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">2</text><polyline points="373.5,151.739 380.5,151.739" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="370" y="155.739" text-anchor="end" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">4</text><polyline points="373.5,102.609 380.5,102.609" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="370" y="106.609" text-anchor="end" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">6</text><polyline points="373.5,53.4783 380.5,53.4783" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="370" y="57.4783" text-anchor="end" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">8 mA</text><polyline points="92,250 96.75,249.945 101.5,249.782 106.25,249.509 111,249.127 115.75,248.635 120.5,248.035 125.25,247.325 130,246.506 134.75,245.578 139.5,244.541 144.25,243.395 149,242.139 153.75,240.774 158.5,239.3 163.25,237.717 168,236.025 172.75,234.224 177.5,232.313 182.25,230.293 187,228.164 191.75,225.926 196.5,223.579 201.25,221.122 206,218.557 210.75,215.882 215.5,213.098 220.25,210.204 225,207.202 229.75,204.09 234.5,200.87 239.25,197.54 244,194.1 248.75,190.552 253.5,186.895 258.25,183.128 263,179.252 267.75,175.267 272.5,171.173 277.25,166.97 282,162.657 286.75,158.235 291.5,153.704 296.25,149.064 301,144.315 305.75,139.457 310.5,134.489 315.25,129.412 320,124.226 324.75,118.931 329.5,113.527 334.25,108.013 339,102.39 343.75,96.6585 348.5,90.8174 353.25,84.8671 358,78.8077 362.75,72.6391 367.5,66.3614 372.25,59.9744 377,53.4783" fill="none" stroke="#1e4e8c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="377,250 92,102.609" fill="none" stroke="#1e6045" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7,4"/><circle cx="254.088" cy="186.434" r="5.5" fill="#fff099" stroke="#9b2c2c" stroke-width="2"/><text x="434" y="282" text-anchor="end" font-size="13.5" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">V<tspan dy="3.5" font-size="10">GS</tspan><tspan dy="-3.5">&#8203;</tspan> (V)</text><text x="387" y="28" text-anchor="start" font-size="13.5" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">I<tspan dy="3.5" font-size="10">D</tspan><tspan dy="-3.5">&#8203;</tspan> (mA)</text><rect x="262.088" y="158.434" width="118" height="19" rx="3" fill="#ffffff" fill-opacity="0.92"/><text x="266.088" y="172.434" text-anchor="start" font-size="12.5" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">Q(-2.59V, 2.59mA)</text><text x="101.5" y="75.587" text-anchor="start" font-size="12.5" fill="#1e6045" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">Self-bias: V<tspan dy="3.5" font-size="9.5">GS</tspan><tspan dy="-3.5">&#8203;</tspan> = −I<tspan dy="3.5" font-size="9.5">D</tspan><tspan dy="-3.5">&#8203;</tspan> R<tspan dy="3.5" font-size="9.5">S</tspan><tspan dy="-3.5">&#8203;</tspan></text><text x="158.5" y="203.326" text-anchor="start" font-size="12.5" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">Shockley eğrisi</text><text x="369" y="45.4783" text-anchor="end" font-size="12.5" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">I<tspan dy="3.5" font-size="9.5">DSS</tspan><tspan dy="-3.5">&#8203;</tspan>=8 mA</text><text x="245" y="16" text-anchor="middle" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">Ex 7.3 — JFET Self-Bias Transfer Eğrisi &amp; Q-Noktası</text></svg>
+            <figcaption><strong>Şekil 6a.</strong> Self-bias doğrusu orijinden geçer.</figcaption>
+          </figure>
+          <figure class="circuit-figure" style="margin:0;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 290" width="460" height="290" style="width:100%;height:auto;max-width:460px"><polyline points="85.6667,250 85.6667,24" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="191.222,250 191.222,24" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="296.778,250 296.778,24" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="392.833,250 392.833,24" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="54,250 434,250" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="54,200.87 434,200.87" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="54,151.739 434,151.739" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="54,102.609 434,102.609" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="54,53.4783 434,53.4783" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="54,250 434,250" fill="none" stroke="#12284c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><polygon points="434,250 427.072,254 427.072,246" fill="#12284c"/><polyline points="296.778,250 296.778,24" fill="none" stroke="#12284c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><polygon points="296.778,24 300.778,30.9282 292.778,30.9282" fill="#12284c"/><polyline points="85.6667,246.5 85.6667,253.5" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="85.6667" y="268" text-anchor="middle" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">-4V</text><polyline points="191.222,246.5 191.222,253.5" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="191.222" y="268" text-anchor="middle" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">-2V</text><polyline points="296.778,246.5 296.778,253.5" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="296.778" y="268" text-anchor="middle" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">0</text><polyline points="392.833,246.5 392.833,253.5" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="392.833" y="268" text-anchor="middle" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">V<tspan dy="3.5" font-size="9.5">G</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="293.278,250 300.278,250" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="289.778" y="254" text-anchor="end" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">0</text><polyline points="293.278,200.87 300.278,200.87" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="289.778" y="204.87" text-anchor="end" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">2</text><polyline points="293.278,151.739 300.278,151.739" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="289.778" y="155.739" text-anchor="end" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">4</text><polyline points="293.278,102.609 300.278,102.609" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="289.778" y="106.609" text-anchor="end" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">6</text><polyline points="293.278,53.4783 300.278,53.4783" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="289.778" y="57.4783" text-anchor="end" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">8 mA</text><polyline points="85.6667,250 89.1852,249.945 92.7037,249.782 96.2222,249.509 99.7407,249.127 103.259,248.635 106.778,248.035 110.296,247.325 113.815,246.506 117.333,245.578 120.852,244.541 124.37,243.395 127.889,242.139 131.407,240.774 134.926,239.3 138.444,237.717 141.963,236.025 145.481,234.224 149,232.313 152.519,230.293 156.037,228.164 159.556,225.926 163.074,223.579 166.593,221.122 170.111,218.557 173.63,215.882 177.148,213.098 180.667,210.204 184.185,207.202 187.704,204.09 191.222,200.87 194.741,197.54 198.259,194.1 201.778,190.552 205.296,186.895 208.815,183.128 212.333,179.252 215.852,175.267 219.37,171.173 222.889,166.97 226.407,162.657 229.926,158.235 233.444,153.704 236.963,149.064 240.481,144.315 244,139.457 247.519,134.489 251.037,129.412 254.556,124.226 258.074,118.931 261.593,113.527 265.111,108.013 268.63,102.39 272.148,96.6585 275.667,90.8174 279.185,84.8671 282.704,78.8077 286.222,72.6391 289.741,66.3614 293.259,59.9744 296.778,53.4783" fill="none" stroke="#1e4e8c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="392.833,250 96.2222,157.962" fill="none" stroke="#9b2c2c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7,4"/><circle cx="201.655" cy="190.678" r="5.5" fill="#fff099" stroke="#9b2c2c" stroke-width="2"/><text x="434" y="282" text-anchor="end" font-size="13.5" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">V<tspan dy="3.5" font-size="10">GS</tspan><tspan dy="-3.5">&#8203;</tspan> (V)</text><text x="306.778" y="28" text-anchor="start" font-size="13.5" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">I<tspan dy="3.5" font-size="10">D</tspan><tspan dy="-3.5">&#8203;</tspan> (mA)</text><rect x="209.655" y="162.678" width="118" height="19" rx="3" fill="#ffffff" fill-opacity="0.92"/><text x="213.655" y="176.678" text-anchor="start" font-size="12.5" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">Q(-1.80V, 2.41mA)</text><text x="101.5" y="141.913" text-anchor="start" font-size="12.5" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">V<tspan dy="3.5" font-size="9.5">GS</tspan><tspan dy="-3.5">&#8203;</tspan>=1.82 − I<tspan dy="3.5" font-size="9.5">D</tspan><tspan dy="-3.5">&#8203;</tspan>(1.5k)</text><text x="288.778" y="45.4783" text-anchor="end" font-size="12.5" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">I<tspan dy="3.5" font-size="9.5">DSS</tspan><tspan dy="-3.5">&#8203;</tspan>=8 mA</text><text x="245" y="16" text-anchor="middle" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">Ex 7.5 — Gerilim Bölücülü Kutuplama &amp; Q-Noktası</text></svg>
+            <figcaption><strong>Şekil 6b.</strong> Gerilim bölücülü doğru $(V_G, 0)$'dan başlar.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="margin-col">
+        <aside class="margin-note margin-note--intuition">
+          <span class="margin-note-kind">Sezgi</span>
+          <div class="margin-note-label">Neden Grafiksel Kesişim?</div>
+          <p>JFET'in $I_D$–$V_{GS}$ ilişkisi lineer değil <strong>paraboliktir</strong>. Dış devrenin KVL denklemi bir doğru verir; parabol ile doğrunun kesiştiği nokta devrenin gerçek DC çalışma noktası $Q(V_{GSQ}, I_{DQ})$'dur.</p>
+        </aside>
+        <aside class="margin-note margin-note--tip" style="margin-top:12px;">
+          <span class="margin-note-kind">Kısa Yol</span>
+          <div class="margin-note-label">Fixed-Bias</div>
+          <p>Sabit kutuplamada $V_{GSQ} = -V_{GG}$ doğrudan bilindiği için kesişim aramaya gerek kalmaz; direkt Shockley denklemine konur.</p>
+        </aside>
+      </div>
+    </div>
+
+    <div class="note-row question-row">
+      <div class="main-col">
+        <article class="question-card">
+          <div class="question-header">
+            <span class="question-badge">Soru 6</span>
+            <span class="timestamp-tag">hafta11.pdf s. 41–42 (Ex 7.3 — JFET Self-Bias)</span>
+          </div>
+          <div class="question-statement">
+            Şekil 5(a)'daki JFET self-bias devresinde $I_{DSS} = 8\text{ mA}$, $V_P = -6\text{ V}$, $V_{DD} = 20\text{ V}$, $R_D = 3.3\text{ k}\Omega$ ve $R_S = 1\text{ k}\Omega$ verilmiştir. $V_{GSQ}, I_{DQ}, V_D, V_S$ ve $V_{DS}$ değerlerini bulunuz.
+          </div>
+          <div class="solution-block">
+            <div class="solution-title">Çözüm</div>
+            <ol class="solution-steps">
+              <li><div>$I_G = 0 \implies V_G = 0\text{ V}$ olduğundan kutuplama doğrusu:</div><div class="step-latex">$$V_{GS} = -I_D R_S = -I_D\,(1\text{ k}\Omega)$$</div></li>
+              <li><div>Shockley eğrisi ile $V_{GS} = -I_D(1\text{ k}\Omega)$ doğrusunun kesişimi (Şekil 6a):</div><div class="step-latex">$$I_D = 8\left(1 + \frac{I_D}{6}\right)^2 \implies I_{DQ} = 2.59\text{ mA},\quad V_{GSQ} = -2.59\text{ V}$$</div></li>
+              <li><div>Düğüm gerilimleri ve $V_{DS}$:</div><div class="step-latex">$$V_S = I_{DQ}R_S = 2.59\text{ V},\quad V_D = 20 - (2.59)(3.3) = 11.46\text{ V},\quad V_{DS} = V_D - V_S = 8.87\text{ V}$$</div></li>
+            </ol>
+          </div>
+          <div class="answer-highlight">
+            <span class="answer-label">Sonuç:</span>
+            <span class="answer-math">\[I_{DQ} \approx 2.59\text{ mA},\quad V_{GSQ} \approx -2.59\text{ V},\quad V_D = 11.46\text{ V},\quad V_S = 2.59\text{ V},\quad V_{DS} = 8.87\text{ V}\]</span>
+          </div>
+          <p class="question-takeaway">★ Boylestad grafiğinde $Q(-2.6\text{ V},\; 2.6\text{ mA})$ olarak okunan değer, tam sayısal çözümle $0.01$ farkla uyumludur.</p>
+        </article>
+      </div>
+      <div class="margin-col"></div>
+    </div>
+
+    <div class="note-row question-row">
+      <div class="main-col">
+        <article class="question-card">
+          <div class="question-header">
+            <span class="question-badge">Soru 7</span>
+            <span class="timestamp-tag">hafta11.pdf s. 71–72 (Ex 7.5 — JFET Gerilim Bölücülü)</span>
+          </div>
+          <div class="question-statement">
+            Şekil 5(b)'deki devrede $I_{DSS} = 8\text{ mA}$, $V_P = -4\text{ V}$, $V_{DD} = 16\text{ V}$, $R_1 = 2.1\text{ M}\Omega$, $R_2 = 270\text{ k}\Omega$, $R_D = 2.4\text{ k}\Omega$ ve $R_S = 1.5\text{ k}\Omega$ verilmiştir. $V_G, I_{DQ}, V_{GSQ}, V_D, V_S, V_{DS}$ ve $V_{DG}$ değerlerini bulunuz.
+          </div>
+          <div class="solution-block">
+            <div class="solution-title">Çözüm</div>
+            <ol class="solution-steps">
+              <li><div>$I_G = 0$ olduğu için $R_1$–$R_2$ yüksüz gerilim bölücüdür:</div><div class="step-latex">$$V_G = \frac{R_2}{R_1 + R_2}\,V_{DD} = \frac{270\text{ k}}{2.1\text{ M} + 0.27\text{ M}}\,(16) = 1.82\text{ V}$$</div></li>
+              <li><div>Kutuplama doğrusu ($I_D=0 \Rightarrow V_{GS}=+1.82\text{ V}$; $V_{GS}=0 \Rightarrow I_D=1.21\text{ mA}$):</div><div class="step-latex">$$V_{GS} = 1.82 - I_D\,(1.5\text{ k}\Omega)$$</div></li>
+              <li><div>Shockley eğrisi ile doğrunun kesişimi (Şekil 6b):</div><div class="step-latex">$$I_{DQ} = 2.41\text{ mA},\qquad V_{GSQ} = -1.80\text{ V}$$</div></li>
+              <li><div>Düğüm gerilimleri:</div><div class="step-latex">$$V_D = 16 - (2.41)(2.4) = 10.20\text{ V},\quad V_S = (2.41)(1.5) = 3.62\text{ V}$$</div></li>
+              <li><div>Gerilim farkları:</div><div class="step-latex">$$V_{DS} = V_D - V_S = 6.58\text{ V},\qquad V_{DG} = V_D - V_G = 8.38\text{ V}$$</div></li>
+            </ol>
+          </div>
+          <div class="answer-highlight">
+            <span class="answer-label">Sonuç:</span>
+            <span class="answer-math">\[V_G = 1.82\text{ V},\quad I_{DQ} = 2.41\text{ mA},\quad V_{GSQ} = -1.80\text{ V},\quad V_{DS} = 6.58\text{ V},\quad V_{DG} = 8.38\text{ V}\]</span>
+          </div>
+          <p class="question-takeaway">★ Boylestad slaydı grafikten $(2.4\text{ mA},\; -1.8\text{ V})$ okur; her iki değer de tam çözümle birebir örtüşür.</p>
+        </article>
+      </div>
+      <div class="margin-col"></div>
+    </div>
+
+    <div class="note-row question-row">
+      <div class="main-col">
+        <article class="question-card">
+          <div class="question-header">
+            <span class="question-badge">Soru 10</span>
+            <span class="timestamp-tag">ELEKTRONİK 2.pdf s. 18 (JFET Sabit Beyz — Fixed-Bias DC)</span>
+          </div>
+          <figure class="circuit-figure" style="margin:8px 0 10px;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 265" width="420" height="265" style="width:100%;height:auto;max-width:420px">
+              <rect x="0" y="0" width="420" height="265" rx="6" fill="#ffffff"/>
+              <text x="210" y="20" text-anchor="middle" font-size="13.5" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">JFET Sabit Beyz (Fixed-Bias) — DC Devre</text>
+              <line x1="210" y1="40" x2="290" y2="40" stroke="#9b2c2c" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="250" cy="40" r="3.5" fill="#9b2c2c"/>
+              <text x="250" y="33" text-anchor="middle" font-size="13" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">+V<tspan dy="3" font-size="9.5">DD</tspan><tspan dy="-3"> = 16 V</tspan></text>
+              <line x1="250" y1="40" x2="250" y2="56" stroke="#12284c" stroke-width="2"/>
+              <g transform="translate(250,56) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 10,0 14,7 22,-7 30,7 38,-7 46,7 50,0 60,0"/></g>
+              <text x="268" y="90" text-anchor="start" font-size="12.5" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3" font-size="9.5">D</tspan><tspan dy="-3"> = 2 kΩ</tspan></text>
+              <line x1="250" y1="116" x2="250" y2="142" stroke="#12284c" stroke-width="2"/>
+              <circle cx="233" cy="162" r="26" fill="none" stroke="#12284c" stroke-width="1.3" opacity="0.45"/>
+              <line x1="226" y1="138" x2="226" y2="186" stroke="#12284c" stroke-width="4" stroke-linecap="round"/>
+              <polyline points="226,142 250,142" fill="none" stroke="#12284c" stroke-width="2"/>
+              <polyline points="226,182 250,182 250,226" fill="none" stroke="#12284c" stroke-width="2"/>
+              <line x1="160" y1="162" x2="218" y2="162" stroke="#12284c" stroke-width="2"/>
+              <polygon points="225,162 216.5,167 216.5,157" fill="#12284c"/>
+              <text x="262" y="156" text-anchor="start" font-size="12" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">n-JFET</text>
+              <text x="262" y="172" text-anchor="start" font-size="11.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">I<tspan dy="2.5" font-size="9">DSS</tspan><tspan dy="-2.5"> = 10 mA</tspan></text>
+              <text x="262" y="187" text-anchor="start" font-size="11.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">V<tspan dy="2.5" font-size="9">P</tspan><tspan dy="-2.5"> = −8 V</tspan></text>
+              <text x="242" y="132" text-anchor="end" font-size="11.5" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">D</text>
+              <text x="242" y="200" text-anchor="end" font-size="11.5" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">S</text>
+              <text x="196" y="153" text-anchor="middle" font-size="11.5" fill="#1e6045" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">I<tspan dy="2.5" font-size="9">G</tspan><tspan dy="-2.5"> = 0</tspan></text>
+              <circle cx="160" cy="162" r="3.2" fill="#12284c"/>
+              <g transform="translate(160,162) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 10,0 14,6 22,-6 30,6 38,-6 46,6 50,0 60,0"/></g>
+              <text x="142" y="196" text-anchor="end" font-size="12" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3" font-size="9.5">G</tspan><tspan dy="-3"> = 1 MΩ</tspan></text>
+              <polyline points="160,222 100,222 100,204" fill="none" stroke="#12284c" stroke-width="2"/>
+              <circle cx="100" cy="186" r="18" fill="#ffffff" stroke="#9b2c2c" stroke-width="2"/>
+              <text x="100" y="180" text-anchor="middle" font-size="14" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">−</text>
+              <text x="100" y="199" text-anchor="middle" font-size="14" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">+</text>
+              <text x="74" y="190" text-anchor="end" font-size="12" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">V<tspan dy="2.5" font-size="9">GG</tspan><tspan dy="-2.5"> = 2 V</tspan></text>
+              <line x1="100" y1="168" x2="100" y2="152" stroke="#12284c" stroke-width="2"/>
+              <path d="M100,152 L100,144 M88,144 L112,144 M93,139 L107,139 M97,134 L103,134" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round"/>
+              <path d="M250,226 L250,235 M236,235 L264,235 M241,240 L259,240 M246,245 L254,245" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </figure>
+          <div class="question-statement">
+            Şekildeki sabit kutuplamalı (fixed-bias) JFET devresinde $V_{DD} = 16\text{ V}$, $R_D = 2\text{ k}\Omega$, $R_G = 1\text{ M}\Omega$, $V_{GG} = 2\text{ V}$, $I_{DSS} = 10\text{ mA}$ ve $V_P = -8\text{ V}$ verilmiştir. $V_{GSQ}, I_{DQ}, V_{DS}, V_D, V_G$ ve $V_S$ değerlerini bulunuz.
+          </div>
+          <div class="solution-block">
+            <div class="solution-title">Çözüm</div>
+            <ol class="solution-steps">
+              <li><div>$I_G = 0$ olduğundan $R_G$ üzerinde gerilim düşümü yoktur ve $V_{GS}$ doğrudan $V_{GG}$'ye eşittir:</div><div class="step-latex">$$-V_{GG} - 0 - V_{GS} = 0 \implies V_{GSQ} = -2\text{ V}$$</div></li>
+              <li><div>Shockley denkleminden doğrudan $I_{DQ}$ bulunur (grafiksel kesişim gerekmez):</div><div class="step-latex">$$I_{DQ} = I_{DSS}\left(1 - \frac{V_{GSQ}}{V_P}\right)^2 = 10\left(1 - \frac{-2}{-8}\right)^2 = 10\left(\frac{3}{4}\right)^2 = \frac{90}{16} = 5.625\text{ mA}$$</div></li>
+              <li><div>Çıkış gözü KVL'si ve düğüm gerilimleri ($S$ ucu toprakta olduğundan $V_S = 0\text{ V}$):</div><div class="step-latex">$$V_{DS} = V_{DD} - I_{DQ}R_D = 16 - (5.625)(2) = 4.75\text{ V},\quad V_D = 4.75\text{ V},\quad V_G = -2\text{ V},\quad V_S = 0\text{ V}$$</div></li>
+            </ol>
+          </div>
+          <div class="answer-highlight">
+            <span class="answer-label">Sonuç:</span>
+            <span class="answer-math">\[V_{GSQ} = -2\text{ V},\quad I_{DQ} = 5.625\text{ mA},\quad V_{DS} = V_D = 4.75\text{ V},\quad V_G = -2\text{ V},\quad V_S = 0\text{ V}\]</span>
+          </div>
+          <p class="question-takeaway">★ Ders/Boylestad çözümünde standart Shockley bağıntısıyla $I_{DQ}=5.625\text{ mA}$ ve $V_{DS}=4.75\text{ V}$ elde edilir. (Kontrol notu: $|V_{GS}-V_P| = 6.0\text{ V} &gt; V_{DS} = 4.75\text{ V}$ olduğundan cihaz gerçekte doyma sınırının hafif altında, omik/triyot bölgesine yaklaşır.)</p>
+        </article>
+      </div>
+      <div class="margin-col"></div>
+    </div>
+
+    <div class="note-row question-row">
+      <div class="main-col">
+        <article class="question-card">
+          <div class="question-header">
+            <span class="question-badge">Soru 11</span>
+            <span class="timestamp-tag">ELEKTRONİK 2.pdf s. 20–21 (JFET Common-Gate — Ortak Geçit DC)</span>
+          </div>
+          <figure class="circuit-figure" style="margin:8px 0 10px;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 275" width="420" height="275" style="width:100%;height:auto;max-width:420px">
+              <rect x="0" y="0" width="420" height="275" rx="6" fill="#ffffff"/>
+              <text x="210" y="20" text-anchor="middle" font-size="13.5" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">JFET Ortak Geçit (Common-Gate) — DC Devre</text>
+              <line x1="175" y1="40" x2="255" y2="40" stroke="#9b2c2c" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="215" cy="40" r="3.5" fill="#9b2c2c"/>
+              <text x="215" y="33" text-anchor="middle" font-size="13" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">+V<tspan dy="3" font-size="9.5">DD</tspan><tspan dy="-3"> = 12 V</tspan></text>
+              <line x1="215" y1="40" x2="215" y2="54" stroke="#12284c" stroke-width="2"/>
+              <g transform="translate(215,54) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 10,0 14,7 22,-7 30,7 38,-7 46,7 50,0 60,0"/></g>
+              <text x="234" y="88" text-anchor="start" font-size="12.5" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3" font-size="9.5">D</tspan><tspan dy="-3"> = 1.5 kΩ</tspan></text>
+              <line x1="215" y1="114" x2="215" y2="132" stroke="#12284c" stroke-width="2"/>
+              <circle cx="198" cy="152" r="26" fill="none" stroke="#12284c" stroke-width="1.3" opacity="0.45"/>
+              <line x1="191" y1="128" x2="191" y2="176" stroke="#12284c" stroke-width="4" stroke-linecap="round"/>
+              <polyline points="191,132 215,132" fill="none" stroke="#12284c" stroke-width="2"/>
+              <polyline points="191,172 215,172 215,188" fill="none" stroke="#12284c" stroke-width="2"/>
+              <line x1="140" y1="152" x2="183" y2="152" stroke="#12284c" stroke-width="2"/>
+              <polygon points="190,152 181.5,157 181.5,147" fill="#12284c"/>
+              <line x1="140" y1="152" x2="140" y2="182" stroke="#12284c" stroke-width="2"/>
+              <path d="M140,182 L140,190 M126,190 L154,190 M131,195 L149,195 M136,200 L144,200" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round"/>
+              <text x="160" y="143" text-anchor="middle" font-size="11.5" fill="#1e6045" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">V<tspan dy="2.5" font-size="9">G</tspan><tspan dy="-2.5"> = 0</tspan></text>
+              <text x="232" y="146" text-anchor="start" font-size="12" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">n-JFET</text>
+              <text x="232" y="162" text-anchor="start" font-size="11.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">I<tspan dy="2.5" font-size="9">DSS</tspan><tspan dy="-2.5"> = 12 mA</tspan></text>
+              <text x="232" y="177" text-anchor="start" font-size="11.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">V<tspan dy="2.5" font-size="9">P</tspan><tspan dy="-2.5"> = −6 V</tspan></text>
+              <g transform="translate(215,188) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 8,0 12,6 20,-6 28,6 36,-6 44,6 48,0 56,0"/></g>
+              <text x="234" y="220" text-anchor="start" font-size="12.5" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3" font-size="9.5">S</tspan><tspan dy="-3"> = 680 Ω</tspan></text>
+              <line x1="215" y1="244" x2="215" y2="252" stroke="#12284c" stroke-width="2"/>
+              <path d="M215,252 L215,258 M201,258 L229,258 M206,263 L224,263 M211,268 L219,268" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </figure>
+          <div class="question-statement">
+            Şekildeki ortak geçitli (common-gate) JFET devresinde geçit doğrudan toprağa bağlıdır ($V_G = 0\text{ V}$). $V_{DD} = 12\text{ V}$, $R_D = 1.5\text{ k}\Omega$, $R_S = 680\,\Omega$, $I_{DSS} = 12\text{ mA}$ ve $V_P = -6\text{ V}$ olduğuna göre $I_{DQ}, V_{GSQ}, V_D, V_S$ ve $V_{DS}$ değerlerini hesaplayınız.
+          </div>
+          <div class="solution-block">
+            <div class="solution-title">Çözüm</div>
+            <ol class="solution-steps">
+              <li><div>$V_G = 0\text{ V}$ olduğundan giriş gözü KVL'si (<strong>işaret notu:</strong> el yazısı s. 20'deki kırmızı satırda eksi işareti unutulmuştur; doğrusu negatif olmalıdır):</div><div class="step-latex">$$0 - V_{GS} - I_D R_S = 0 \implies V_{GS} = -680\,I_D$$</div></li>
+              <li><div>Shockley denklemine yerleştirilir ve ikinci derece denklem çözülür:</div><div class="step-latex">$$I_D = 0.012\left(1 - \frac{-680\,I_D}{-6}\right)^2 \implies 115\,600\,I_D^2 - 2790\,I_D + 9 = 0$$</div></li>
+              <li><div>Fiziksel kök seçimi ($I_D \le I_{DSS} = 12\text{ mA}$):</div><div class="step-latex">$$I_{D1} = 3.835\text{ mA}\;(\text{geçerli}),\qquad I_{D2} = 20.300\text{ mA}\;(I_{DSS}\text{'ten büyük, geçersiz})$$</div></li>
+              <li><div>Düğüm gerilimleri ve $V_{DS}$:</div><div class="step-latex">$$V_{GSQ} = -680(3.835\text{ mA}) = -2.608\text{ V},\quad V_S = +2.608\text{ V}$$</div><div class="step-latex">$$V_D = 12 - (1.5)(3.835) = 6.247\text{ V},\quad V_{DS} = V_D - V_S = 3.639\text{ V}$$</div></li>
+            </ol>
+          </div>
+          <div class="answer-highlight">
+            <span class="answer-label">Sonuç:</span>
+            <span class="answer-math">\[I_{DQ} = 3.835\text{ mA},\quad V_{GSQ} = -2.608\text{ V},\quad V_D = 6.247\text{ V},\quad V_S = 2.608\text{ V},\quad V_{DS} = 3.639\text{ V}\]</span>
+          </div>
+          <p class="question-takeaway">★ Doyma kontrolü: $V_{DS} = 3.639\text{ V} \ge V_{GSQ} - V_P = -2.608 - (-6) = 3.392\text{ V}$ olduğundan transistör <strong>doyma bölgesinde</strong> çalışır.</p>
+        </article>
+      </div>
+      <div class="margin-col"></div>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 5: D-MOSFET VE E-MOSFET -->
+  <section class="topic-section" id="mosfet-karsilastirma">
+    <div class="note-row topic-head-row">
+      <div class="main-col">
+        <div class="topic-heading-wrap">
+          <span class="topic-num">5</span>
+          <h2 class="topic-title">D-MOSFET ve E-MOSFET: Sembol, Kutuplama ve Eğriler</h2>
+          <span class="timestamp-tag">hafta11.pdf s. 74–87 · elektronik_1_not.pdf s. 16–20</span>
+        </div>
+        <p class="topic-paragraph">MOSFET'lerde geçit (Gate) kanaldan ince bir $\text{SiO}_2$ yalıtkan tabakasıyla ayrıldığı için $I_G$ neredeyse sıfırdır. Sınavda sembole bakarak türü <strong>1 saniyede</strong> ayırt etmenin yolu kanal çizgisidir: <strong>D-MOSFET dolu (solid)</strong>, <strong>E-MOSFET kesikli (broken)</strong> kanal çizgisine sahiptir.</p>
+
+        <figure class="circuit-figure">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 325" width="860" height="325" style="width:100%;height:auto;max-width:860px"><rect x="0" y="0" width="860" height="325" rx="6" fill="#ffffff"/><text x="215" y="24" text-anchor="middle" font-size="15" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">(a) D-MOSFET — Dolu (Solid) Kanal Çizgisi</text><polyline points="180,48 295,48" fill="none" stroke="#9b2c2c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="238" y="40" text-anchor="middle" font-size="14" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">+V<tspan dy="3.5" font-size="10.5">DD</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="234,48 234,68" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="234" cy="48" r="3.5" fill="#9b2c2c"/><g transform="translate(234,68) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 12,0 16.2,7 24.6,-7 33,7 41.4,-7 49.8,7 54,0 66,0"/></g><text x="252" y="106" text-anchor="start" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3.5" font-size="10.5">D</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="234,134 234,148" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="216" cy="192" r="28" fill="none" stroke="#1e4e8c" stroke-width="1.3" opacity="0.45"/><polyline points="176,192 201,192" fill="none" stroke="#1e4e8c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="201,173 201,211" fill="none" stroke="#1e4e8c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="210,168 210,216" fill="none" stroke="#1e4e8c" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="210,172 234,172 234,148" fill="none" stroke="#1e4e8c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="210,212 234,212 234,236" fill="none" stroke="#1e4e8c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="234,192 210,192" fill="none" stroke="#1e4e8c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polygon points="211,192 219.227,187.25 219.227,196.75" fill="#1e4e8c"/><polyline points="234,192 234,212" fill="none" stroke="#1e4e8c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="234" cy="212" r="3" fill="#1e4e8c"/><text x="248" y="190" text-anchor="start" font-size="12.5" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">D-MOSFET</text><text x="248" y="206" text-anchor="start" font-size="11.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">(sürekli kanal)</text><polyline points="176,192 118,192" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="118" cy="192" r="3.5" fill="#12284c"/><g transform="translate(118,192) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 19,0 23.6,7 32.8,-7 42,7 51.2,-7 60.4,7 65,0 84,0"/></g><text x="100" y="238" text-anchor="end" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3.5" font-size="10.5">G</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="118,276 118,294" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M118,294 L118,303 M104,303 L132,303 M109,308 L127,308 M114,313 L122,313" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round"/><polyline points="234,236 234,246" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(234,246) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 7,0 11,6 19,-6 27,6 35,-6 39,0 46,0"/></g><text x="252" y="274" text-anchor="start" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3.5" font-size="10.5">S</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="234,292 234,300" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M234,300 L234,309 M220,309 L248,309 M225,314 L243,314 M230,319 L238,319" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round"/><text x="210" y="318" text-anchor="middle" font-size="12.5" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">Hem V<tspan dy="3.5" font-size="9.5">GS</tspan><tspan dy="-3.5">&#8203;</tspan> &lt; 0 hem V<tspan dy="3.5" font-size="9.5">GS</tspan><tspan dy="-3.5">&#8203;</tspan> &gt; 0 çalışır!</text><polyline points="430,20 430,316" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,5"/><text x="650" y="24" text-anchor="middle" font-size="15" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">(b) E-MOSFET — Kesikli (Broken) Kanal Çizgisi</text><polyline points="595,48 745,48" fill="none" stroke="#9b2c2c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="670" y="40" text-anchor="middle" font-size="14" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">+V<tspan dy="3.5" font-size="10.5">DD</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="694,48 694,68" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="694" cy="48" r="3.5" fill="#9b2c2c"/><g transform="translate(694,68) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 12,0 16.2,7 24.6,-7 33,7 41.4,-7 49.8,7 54,0 66,0"/></g><text x="712" y="106" text-anchor="start" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3.5" font-size="10.5">D</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="694,134 694,148" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="694" cy="140" r="3.5" fill="#12284c"/><polyline points="694,140 578,140 578,160" fill="none" stroke="#1e6045" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(578,160) rotate(90)" fill="none" stroke="#1e6045" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 9,0 13.25,6.5 21.75,-6.5 30.25,6.5 38.75,-6.5 43,0 52,0"/></g><text x="560" y="189" text-anchor="end" font-size="14" fill="#1e6045" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3.5" font-size="10.5">G</tspan><tspan dy="-3.5">&#8203;</tspan></text><polyline points="578,212 578,222 610,222 610,192 636,192" fill="none" stroke="#1e6045" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="624" y="128" text-anchor="middle" font-size="12" fill="#1e6045" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">I<tspan dy="3.5" font-size="9.5">G</tspan><tspan dy="-3.5">&#8203;</tspan> = 0 ⇒ V<tspan dy="3.5" font-size="9.5">GS</tspan><tspan dy="-3.5">&#8203;</tspan> = V<tspan dy="3.5" font-size="9.5">DS</tspan><tspan dy="-3.5">&#8203;</tspan></text><circle cx="676" cy="192" r="28" fill="none" stroke="#9b2c2c" stroke-width="1.3" opacity="0.45"/><polyline points="636,192 661,192" fill="none" stroke="#9b2c2c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="661,173 661,211" fill="none" stroke="#9b2c2c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="670,168 670,180" fill="none" stroke="#9b2c2c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="670,186 670,198" fill="none" stroke="#9b2c2c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="670,204 670,216" fill="none" stroke="#9b2c2c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="670,172 694,172 694,148" fill="none" stroke="#9b2c2c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="670,212 694,212 694,236" fill="none" stroke="#9b2c2c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="694,192 670,192" fill="none" stroke="#9b2c2c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polygon points="671,192 679.227,187.25 679.227,196.75" fill="#9b2c2c"/><polyline points="694,192 694,212" fill="none" stroke="#9b2c2c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="694" cy="212" r="3" fill="#9b2c2c"/><text x="708" y="190" text-anchor="start" font-size="12.5" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">E-MOSFET</text><text x="708" y="206" text-anchor="start" font-size="11.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">(kesikli kanal)</text><polyline points="694,236 694,294" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M694,294 L694,303 M680,303 L708,303 M685,308 L703,308 M690,313 L698,313" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round"/><text x="650" y="318" text-anchor="middle" font-size="12.5" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">Yalnızca V<tspan dy="3.5" font-size="9.5">GS</tspan><tspan dy="-3.5">&#8203;</tspan> &gt; V<tspan dy="3.5" font-size="9.5">GS(th)</tspan><tspan dy="-3.5">&#8203;</tspan> iken iletir!</text></svg>
+          <figcaption><strong>Şekil 7.</strong> n-kanal D-MOSFET (dolu kanal çizgisi, self-bias) ile n-kanal E-MOSFET (kesikli kanal çizgisi, drain-feedback kutuplama) karşılaştırması.</figcaption>
+        </figure>
+
+        <div class="hand-list-wrap">
+          <div class="hand-list-title">JFET · D-MOSFET · E-MOSFET Hızlı Karşılaştırma Tablosu</div>
+          <div style="overflow-x:auto;">
+            <table style="width:100%; border-collapse:collapse; font-size:15.5px; margin-top:6px;">
+              <thead>
+                <tr style="background:#eef3fa; border-bottom:2px solid #1e4e8c;">
+                  <th style="padding:6px 8px; text-align:left;">Eleman</th>
+                  <th style="padding:6px 8px; text-align:left;">Kanal Çizgisi</th>
+                  <th style="padding:6px 8px; text-align:left;">Transfer Denklemi</th>
+                  <th style="padding:6px 8px; text-align:left;">Çalışma Bölgesi (n-kanal)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom:1px solid #d7e0ee;">
+                  <td style="padding:6px 8px;"><strong>JFET</strong></td>
+                  <td style="padding:6px 8px;">Dolu (ok doğrudan geçitte)</td>
+                  <td style="padding:6px 8px;">$I_D = I_{DSS}\left(1 - \dfrac{V_{GS}}{V_P}\right)^2$</td>
+                  <td style="padding:6px 8px;">Yalnızca $V_P \le V_{GS} \le 0$ ($I_D \le I_{DSS}$)</td>
+                </tr>
+                <tr style="border-bottom:1px solid #d7e0ee;">
+                  <td style="padding:6px 8px;"><strong>D-MOSFET</strong></td>
+                  <td style="padding:6px 8px;"><strong>Dolu (solid)</strong> + yalıtkan</td>
+                  <td style="padding:6px 8px;">$I_D = I_{DSS}\left(1 - \dfrac{V_{GS}}{V_P}\right)^2$</td>
+                  <td style="padding:6px 8px;">Hem $V_{GS} &lt; 0$ hem <strong>$V_{GS} &gt; 0$</strong> ($I_D &gt; I_{DSS}$!)</td>
+                </tr>
+                <tr>
+                  <td style="padding:6px 8px;"><strong>E-MOSFET</strong></td>
+                  <td style="padding:6px 8px;"><strong>Kesikli (broken)</strong> + yalıtkan</td>
+                  <td style="padding:6px 8px;">$I_D = k\left(V_{GS} - V_{GS(\text{th})}\right)^2$</td>
+                  <td style="padding:6px 8px;">Yalnızca $V_{GS} \ge V_{GS(\text{th})}$ (altında $I_D = 0$)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="circuit-grid">
+          <figure class="circuit-figure" style="margin:0;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 280" width="450" height="280" style="width:100%;height:auto;max-width:450px"><polyline points="95.9298,242 95.9298,32" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="191.719,242 191.719,32" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="287.509,242 287.509,32" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="351.368,242 351.368,32" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="64,242 428,242" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="64,196.348 428,196.348" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="64,150.696 428,150.696" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="64,79.6304 428,79.6304" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="64,242 428,242" fill="none" stroke="#12284c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><polygon points="428,242 421.072,246 421.072,238" fill="#12284c"/><polyline points="287.509,242 287.509,32" fill="none" stroke="#12284c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><polygon points="287.509,32 291.509,38.9282 283.509,38.9282" fill="#12284c"/><polyline points="95.9298,238.5 95.9298,245.5" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="95.9298" y="260" text-anchor="middle" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">-3V</text><polyline points="191.719,238.5 191.719,245.5" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="191.719" y="260" text-anchor="middle" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">-1.5</text><polyline points="287.509,238.5 287.509,245.5" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="287.509" y="260" text-anchor="middle" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">0</text><polyline points="351.368,238.5 351.368,245.5" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="351.368" y="260" text-anchor="middle" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">+1V</text><polyline points="284.009,242 291.009,242" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="280.509" y="246" text-anchor="end" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">0</text><polyline points="284.009,196.348 291.009,196.348" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="280.509" y="200.348" text-anchor="end" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">3</text><polyline points="284.009,150.696 291.009,150.696" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="280.509" y="154.696" text-anchor="end" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">I<tspan dy="3.5" font-size="9.5">DSS</tspan><tspan dy="-3.5">&#8203;</tspan>=6</text><polyline points="284.009,79.6304 291.009,79.6304" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="280.509" y="83.6304" text-anchor="end" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">10.7</text><polyline points="95.9298,242 100.4,241.95 104.87,241.801 109.34,241.553 113.811,241.205 118.281,240.757 122.751,240.21 127.221,239.564 131.691,238.819 136.161,237.973 140.632,237.029 145.102,235.985 149.572,234.842 154.042,233.599 158.512,232.257 162.982,230.815 167.453,229.274 171.923,227.634 176.393,225.894 180.863,224.055 185.333,222.116 189.804,220.078 194.274,217.94 198.744,215.703 203.214,213.367 207.684,210.931 212.154,208.396 216.625,205.761 221.095,203.027 225.565,200.194 230.035,197.261 234.505,194.229 238.975,191.097 243.446,187.866 247.916,184.535 252.386,181.105 256.856,177.576 261.326,173.947 265.796,170.219 270.267,166.391 274.737,162.464 279.207,158.437 283.677,154.311 288.147,150.086 292.618,145.761 297.088,141.337 301.558,136.813 306.028,132.19 310.498,127.468 314.968,122.646 319.439,117.725 323.909,112.704 328.379,107.584 332.849,102.364 337.319,97.0452 341.789,91.6268 346.26,86.109 350.73,80.4917 355.2,74.7751 359.67,68.959 364.14,63.0435" fill="none" stroke="#1e4e8c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="351.368" cy="79.6304" r="5.5" fill="#fff099" stroke="#9b2c2c" stroke-width="2"/><text x="428" y="272" text-anchor="end" font-size="13.5" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">V<tspan dy="3.5" font-size="10">GS</tspan><tspan dy="-3.5">&#8203;</tspan> (V)</text><text x="297.509" y="36" text-anchor="start" font-size="13.5" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">I<tspan dy="3.5" font-size="10">D</tspan><tspan dy="-3.5">&#8203;</tspan> (mA)</text><text x="351.368" y="67.6304" text-anchor="middle" font-size="12.2" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">I<tspan dy="3.5" font-size="9.5">D</tspan><tspan dy="-3.5">&#8203;</tspan> &gt; I<tspan dy="3.5" font-size="9.5">DSS</tspan><tspan dy="-3.5">&#8203;</tspan></text><text x="115.088" y="199.391" text-anchor="start" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">Azaltma</text><text x="303.474" y="199.391" text-anchor="start" font-size="12.5" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">Çoğaltma</text><text x="238" y="16" text-anchor="middle" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">D-MOSFET Transfer Eğrisi (Ex 7.7)</text></svg>
+            <figcaption><strong>Şekil 8a.</strong> D-MOSFET'te $V_{GS}&gt;0$ iken $I_D &gt; I_{DSS}$ olur.</figcaption>
+          </figure>
+          <figure class="circuit-figure" style="margin:0;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 280" width="450" height="280" style="width:100%;height:auto;max-width:450px"><polyline points="50,242 50,32" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="137.231,242 137.231,32" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="224.462,242 224.462,32" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="311.692,242 311.692,32" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="398.923,242 398.923,32" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="50,242 428,242" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="50,183.667 428,183.667" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="50,125.333 428,125.333" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="50,67 428,67" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="50,242 428,242" fill="none" stroke="#12284c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><polygon points="428,242 421.072,246 421.072,238" fill="#12284c"/><polyline points="50,242 50,32" fill="none" stroke="#12284c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><polygon points="50,32 54,38.9282 46,38.9282" fill="#12284c"/><polyline points="50,238.5 50,245.5" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="50" y="260" text-anchor="middle" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">0</text><polyline points="137.231,238.5 137.231,245.5" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="137.231" y="260" text-anchor="middle" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">V<tspan dy="3.5" font-size="9.5">T</tspan><tspan dy="-3.5">&#8203;</tspan>=3</text><polyline points="224.462,238.5 224.462,245.5" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="224.462" y="260" text-anchor="middle" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">6</text><polyline points="311.692,238.5 311.692,245.5" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="311.692" y="260" text-anchor="middle" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">9</text><polyline points="398.923,238.5 398.923,245.5" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="398.923" y="260" text-anchor="middle" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">12V</text><polyline points="46.5,242 53.5,242" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="43" y="246" text-anchor="end" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">0</text><polyline points="46.5,183.667 53.5,183.667" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="43" y="187.667" text-anchor="end" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">2</text><polyline points="46.5,125.333 53.5,125.333" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="43" y="129.333" text-anchor="end" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">4</text><polyline points="46.5,67 53.5,67" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="43" y="71" text-anchor="end" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">6 mA</text><polyline points="137.231,242 140.371,241.918 143.511,241.673 146.652,241.265 149.792,240.694 152.932,239.959 156.073,239.061 159.213,237.999 162.353,236.775 165.494,235.387 168.634,233.835 171.774,232.121 174.914,230.243 178.055,228.201 181.195,225.997 184.335,223.629 187.476,221.098 190.616,218.404 193.756,215.546 196.897,212.525 200.037,209.341 203.177,205.993 206.318,202.482 209.458,198.808 212.598,194.971 215.738,190.97 218.879,186.806 222.019,182.479 225.159,177.988 228.3,173.334 231.44,168.517 234.58,163.536 237.721,158.392 240.861,153.085 244.001,147.615 247.142,141.981 250.282,136.184 253.422,130.224 256.562,124.1 259.703,117.813 262.843,111.363 265.983,104.75 269.124,97.9729 272.264,91.0328 275.404,83.9295 278.545,76.6628 281.685,69.2328 284.825,61.6396 287.966,53.883 291.106,45.9632 294.246,37.88" fill="none" stroke="#9b2c2c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="50,67 398.923,242" fill="none" stroke="#1e6045" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7,4"/><circle cx="236.441" cy="160.508" r="5.5" fill="#fff099" stroke="#9b2c2c" stroke-width="2"/><text x="244.441" y="150.508" text-anchor="start" font-size="13.5" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">Q(6.41V, 2.79mA)</text><text x="428" y="272" text-anchor="end" font-size="13.5" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">V<tspan dy="3.5" font-size="10">GS</tspan><tspan dy="-3.5">&#8203;</tspan> = V<tspan dy="3.5" font-size="10">DS</tspan><tspan dy="-3.5">&#8203;</tspan> (V)</text><text x="60" y="36" text-anchor="start" font-size="13.5" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">I<tspan dy="3.5" font-size="10">D</tspan><tspan dy="-3.5">&#8203;</tspan> (mA)</text><text x="84.8923" y="84.5" text-anchor="start" font-size="12.5" fill="#1e6045" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">V<tspan dy="3.5" font-size="9.5">GS</tspan><tspan dy="-3.5">&#8203;</tspan>=12−I<tspan dy="3.5" font-size="9.5">D</tspan><tspan dy="-3.5">&#8203;</tspan>(2k)</text><text x="238" y="16" text-anchor="middle" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">E-MOSFET Transfer Eğrisi (Ex 7.11)</text></svg>
+            <figcaption><strong>Şekil 8b.</strong> E-MOSFET $V_T$ eşiğinden sonra iletime geçer.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="margin-col">
+        <aside class="margin-note margin-note--warning">
+          <span class="margin-note-kind">Sınav Tuzağı!</span>
+          <div class="margin-note-label">s. 23 Klasik Sorusu</div>
+          <p><code>elektronik_soru_1.pdf</code> s. 23'te verilen grafik $V_{GS} = +0.35\text{ V}$'ta kesiyordu. Bir n-kanal <strong>JFET pozitif $V_{GS}$'te çalışmaz</strong> — dolayısıyla o eğri kesinlikle bir <strong>D-MOSFET</strong>'e aittir!</p>
+        </aside>
+        <aside class="margin-note margin-note--tip" style="margin-top:12px;">
+          <span class="margin-note-kind">Formül</span>
+          <div class="margin-note-label">$k$ Sabiti</div>
+          <p>E-MOSFET'te $k = \dfrac{I_{D(\text{on})}}{\left(V_{GS(\text{on})} - V_{GS(\text{th})}\right)^2}$ ile bulunur; birimi $\text{A/V}^2$ veya $\text{mA/V}^2$'dir.</p>
+        </aside>
+      </div>
+    </div>
+
+    <div class="note-row question-row">
+      <div class="main-col">
+        <article class="question-card">
+          <div class="question-header">
+            <span class="question-badge">Soru 8</span>
+            <span class="timestamp-tag">hafta11.pdf s. 76–77 (Ex 7.7 — D-MOSFET Gerilim Bölücülü)</span>
+          </div>
+          <div class="question-statement">
+            $I_{DSS} = 6\text{ mA}$, $V_P = -3\text{ V}$, $V_{DD} = 18\text{ V}$, $R_1 = 110\text{ M}\Omega$, $R_2 = 10\text{ M}\Omega$, $R_D = 1.8\text{ k}\Omega$ ve $R_S = 750\,\Omega$ olan D-MOSFET devresinde $V_{GS} = +1\text{ V}$ için $I_D$ değerini ve $Q$-noktasını ($I_{DQ}, V_{GSQ}$) bulunuz.
+          </div>
+          <div class="solution-block">
+            <div class="solution-title">Çözüm</div>
+            <ol class="solution-steps">
+              <li><div>Çoğaltma bölgesinde ($V_{GS} = +1\text{ V}$) Shockley denklemi aynen geçerlidir:</div><div class="step-latex">$$I_D = 6\left(1 - \frac{+1}{-3}\right)^2 = 6\left(\frac{4}{3}\right)^2 = 10.67\text{ mA} \quad (&gt; I_{DSS}!)$$</div></li>
+              <li><div>Geçit gerilimi $V_G$ ve kutuplama doğrusu:</div><div class="step-latex">$$V_G = \frac{10\text{ M}}{10\text{ M} + 110\text{ M}}\,(18) = 1.5\text{ V} \implies V_{GS} = 1.5 - I_D\,(0.75\text{ k}\Omega)$$</div></li>
+              <li><div>Shockley eğrisi ile doğrunun kesişimi:</div><div class="step-latex">$$I_{DQ} = 3.12\text{ mA},\qquad V_{GSQ} = -0.84\text{ V}$$</div></li>
+            </ol>
+          </div>
+          <div class="answer-highlight">
+            <span class="answer-label">Sonuç:</span>
+            <span class="answer-math">\[I_D\big|_{V_{GS}=+1\text{V}} = 10.67\text{ mA},\qquad I_{DQ} = 3.12\text{ mA},\qquad V_{GSQ} = -0.84\text{ V}\]</span>
+          </div>
+          <p class="question-takeaway">★ D-MOSFET'in JFET'ten tek matematiksel farkı, $V_{GS}$'in <strong>pozitif</strong> değerler de alabilmesidir.</p>
+        </article>
+      </div>
+      <div class="margin-col"></div>
+    </div>
+
+    <div class="note-row question-row">
+      <div class="main-col">
+        <article class="question-card">
+          <div class="question-header">
+            <span class="question-badge">Soru 9</span>
+            <span class="timestamp-tag">hafta11.pdf s. 83–84 (Ex 7.11 — E-MOSFET Feedback Bias)</span>
+          </div>
+          <div class="question-statement">
+            Şekil 7(b)'deki E-MOSFET drain-feedback devresinde $I_{D(\text{on})} = 6\text{ mA}$, $V_{GS(\text{on})} = 8\text{ V}$, $V_{GS(\text{th})} = 3\text{ V}$, $V_{DD} = 12\text{ V}$, $R_D = 2\text{ k}\Omega$ ve $R_G = 10\text{ M}\Omega$'dur. $k$ sabitini ve $Q$-noktasını ($I_{DQ}, V_{GSQ}, V_{DSQ}$) hesaplayınız.
+          </div>
+          <div class="solution-block">
+            <div class="solution-title">Çözüm</div>
+            <ol class="solution-steps">
+              <li><div>E-MOSFET orantı sabiti $k$:</div><div class="step-latex">$$k = \frac{I_{D(\text{on})}}{\left(V_{GS(\text{on})} - V_{GS(\text{th})}\right)^2} = \frac{6\text{ mA}}{(8 - 3)^2} = 0.24\text{ mA/V}^2$$</div></li>
+              <li><div>$I_G = 0 \implies V_{RG} = 0$ olduğundan $V_{GS} = V_{DS}$ olur ve yük doğrusu:</div><div class="step-latex">$$V_{GS} = V_{DS} = V_{DD} - I_D R_D = 12 - I_D\,(2\text{ k}\Omega)$$</div></li>
+              <li><div>Transfer eğrisi $I_D = 0.24(V_{GS}-3)^2$ ile doğrunun kesişimi (Şekil 8b):</div><div class="step-latex">$$I_{DQ} = 2.79\text{ mA},\qquad V_{GSQ} = V_{DSQ} = 6.41\text{ V}$$</div></li>
+            </ol>
+          </div>
+          <div class="answer-highlight">
+            <span class="answer-label">Sonuç:</span>
+            <span class="answer-math">\[k = 0.24\text{ mA/V}^2,\qquad I_{DQ} = 2.79\text{ mA},\qquad V_{GSQ} = V_{DSQ} = 6.41\text{ V}\]</span>
+          </div>
+          <p class="question-takeaway">★ Drain-feedback devresinde $R_G$'den akım geçmediği için $R_G$'nin değeri DC $Q$-noktasını <strong>hiç etkilemez</strong>.</p>
+        </article>
+      </div>
+      <div class="margin-col"></div>
+    </div>
+
+    <div class="note-row question-row">
+      <div class="main-col">
+        <article class="question-card">
+          <div class="question-header">
+            <span class="question-badge">Soru 12</span>
+            <span class="timestamp-tag">ELEKTRONİK 2.pdf s. 23 (D-MOSFET Self-Bias — Düzeltilmiş Çözüm)</span>
+          </div>
+          <figure class="circuit-figure" style="margin:8px 0 10px;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 275" width="420" height="275" style="width:100%;height:auto;max-width:420px">
+              <rect x="0" y="0" width="420" height="275" rx="6" fill="#ffffff"/>
+              <text x="210" y="20" text-anchor="middle" font-size="13.5" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">n-Kanal D-MOSFET Self-Bias — DC Devre</text>
+              <line x1="175" y1="40" x2="265" y2="40" stroke="#9b2c2c" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="220" cy="40" r="3.5" fill="#9b2c2c"/>
+              <text x="220" y="33" text-anchor="middle" font-size="13" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">+V<tspan dy="3" font-size="9.5">DD</tspan><tspan dy="-3"> = 20 V</tspan></text>
+              <line x1="220" y1="40" x2="220" y2="54" stroke="#12284c" stroke-width="2"/>
+              <g transform="translate(220,54) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 10,0 14,7 22,-7 30,7 38,-7 46,7 50,0 60,0"/></g>
+              <text x="239" y="88" text-anchor="start" font-size="12.5" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3" font-size="9.5">D</tspan><tspan dy="-3"> = 6.2 kΩ</tspan></text>
+              <line x1="220" y1="114" x2="220" y2="132" stroke="#12284c" stroke-width="2"/>
+              <circle cx="202" cy="152" r="26" fill="none" stroke="#1e4e8c" stroke-width="1.3" opacity="0.45"/>
+              <line x1="187" y1="133" x2="187" y2="171" stroke="#1e4e8c" stroke-width="2.6" stroke-linecap="round"/>
+              <line x1="196" y1="128" x2="196" y2="176" stroke="#1e4e8c" stroke-width="4" stroke-linecap="round"/>
+              <polyline points="196,132 220,132" fill="none" stroke="#1e4e8c" stroke-width="2"/>
+              <polyline points="196,172 220,172 220,188" fill="none" stroke="#1e4e8c" stroke-width="2"/>
+              <line x1="220" y1="152" x2="196" y2="152" stroke="#1e4e8c" stroke-width="2"/>
+              <polygon points="197,152 205,147.5 205,156.5" fill="#1e4e8c"/>
+              <line x1="220" y1="152" x2="220" y2="172" stroke="#1e4e8c" stroke-width="2"/>
+              <circle cx="220" cy="172" r="2.8" fill="#1e4e8c"/>
+              <text x="236" y="146" text-anchor="start" font-size="12" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">D-MOSFET</text>
+              <text x="236" y="162" text-anchor="start" font-size="11.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">I<tspan dy="2.5" font-size="9">DSS</tspan><tspan dy="-2.5"> = 8 mA</tspan></text>
+              <text x="236" y="177" text-anchor="start" font-size="11.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">V<tspan dy="2.5" font-size="9">P</tspan><tspan dy="-2.5"> = −8 V</tspan></text>
+              <line x1="187" y1="152" x2="128" y2="152" stroke="#12284c" stroke-width="2"/>
+              <text x="157" y="143" text-anchor="middle" font-size="11.5" fill="#1e6045" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">I<tspan dy="2.5" font-size="9">G</tspan><tspan dy="-2.5"> = 0</tspan></text>
+              <g transform="translate(128,152) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 10,0 14,6 22,-6 30,6 38,-6 46,6 50,0 60,0"/></g>
+              <text x="112" y="186" text-anchor="end" font-size="12" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3" font-size="9.5">G</tspan><tspan dy="-3"> = 1 MΩ</tspan></text>
+              <line x1="128" y1="212" x2="128" y2="252" stroke="#12284c" stroke-width="2"/>
+              <path d="M128,252 L128,258 M114,258 L142,258 M119,263 L137,263 M124,268 L132,268" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round"/>
+              <g transform="translate(220,188) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 8,0 12,6 20,-6 28,6 36,-6 44,6 48,0 56,0"/></g>
+              <text x="239" y="220" text-anchor="start" font-size="12.5" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3" font-size="9.5">S</tspan><tspan dy="-3"> = 2.4 kΩ</tspan></text>
+              <line x1="220" y1="244" x2="220" y2="252" stroke="#12284c" stroke-width="2"/>
+              <path d="M220,252 L220,258 M206,258 L234,258 M211,263 L229,263 M216,268 L224,268" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </figure>
+          <div class="question-statement">
+            Şekildeki n-kanal tüketim tipi (D-MOSFET) self-bias devresinde $V_{DD} = 20\text{ V}$, $R_D = 6.2\text{ k}\Omega$, $R_S = 2.4\text{ k}\Omega$, $R_G = 1\text{ M}\Omega$, $I_{DSS} = 8\text{ mA}$ ve $V_P = -8\text{ V}$ verilmiştir. $V_{GSQ}, I_{DQ}$ ve $V_{DS}$ değerlerini hesaplayınız ve çalışma bölgesini doğrulayınız.
+          </div>
+          <div class="solution-block">
+            <div class="solution-title">Çözüm</div>
+            <ol class="solution-steps">
+              <li><div>$I_G = 0 \implies V_G = 0\text{ V}$ olduğundan kutuplama denklemi:</div><div class="step-latex">$$V_{GS} = -I_D R_S = -2400\,I_D$$</div></li>
+              <li><div>Shockley denkleminde yerine konup sadeleştirildiğinde:</div><div class="step-latex">$$I_D = \frac{8}{1000}\left(1 - \frac{-2400\,I_D}{-8}\right)^2 = \frac{8}{1000}\cdot\frac{(8 - 2400\,I_D)^2}{64} = \frac{(8 - 2400\,I_D)^2}{8000}$$</div><div class="step-latex">$$5\,760\,000\,I_D^2 - 46\,400\,I_D + 64 = 0 \iff 720\,I_D^2 - 5.8\,I_D + 0.008 = 0$$</div></li>
+              <li><div>İkinci derece denklemin kökleri ($V_{GS} &gt; V_P = -8\text{ V}$ koşulu ile):</div><div class="step-latex">$$I_{D1} = 1.767\text{ mA}\;(\text{geçerli}),\qquad I_{D2} = 6.289\text{ mA}\;(V_{GS2} = -15.09\text{ V} &lt; V_P,\;\text{geçersiz})$$</div></li>
+              <li><div>$V_{GSQ}$, düğüm gerilimleri ve $V_{DS}$:</div><div class="step-latex">$$V_{GSQ} = -2400(1.767\text{ mA}) = -4.240\text{ V},\quad V_S = 4.240\text{ V},\quad V_D = 20 - (6.2)(1.767) = 9.046\text{ V}$$</div><div class="step-latex">$$V_{DS} = V_D - V_S = 9.046 - 4.240 = 4.805\text{ V}$$</div></li>
+              <li><div><strong>Doyma bölgesi kontrolü:</strong> $V_{DS} = 4.805\text{ V} \ge V_{GSQ} - V_P = -4.240 - (-8) = 3.760\text{ V}$ olduğundan cihaz <strong>doyma (saturation) bölgesindedir</strong>.</div></li>
+            </ol>
+          </div>
+          <div class="answer-highlight">
+            <span class="answer-label">Sonuç:</span>
+            <span class="answer-math">\[I_{DQ} = 1.767\text{ mA},\qquad V_{GSQ} = -4.240\text{ V},\qquad V_{DS} = 4.805\text{ V}\;\text{(Doyma)}\]</span>
+          </div>
+          <p class="question-takeaway">⚠ <strong>El Yazısı PDF Düzeltmesi (s. 23):</strong> Orijinal notta <em>iki</em> cebirsel hata vardır: (1) $8/64 = 1/8$ yerine $1/16$ yazılıp $2000\,I_D$ alınmıştır, (2) $(2400)^2 = 5\,760\,000$ yerine bir sıfır eksikle $576\,000$ yazılmıştır. Bu nedenle PDF'deki $I_D = 1.62\text{ mA}$, $V_{GS} = -3.888\text{ V}$ sonucu hatalıdır ve $V_{DS}$ çözülmeden bırakılmıştır. Yukarıdaki $I_{DQ} = 1.767\text{ mA}$ değeri doğrudan Shockley denkleminde yerine konarak ($8(1-4.240/8)^2 = 1.767\text{ mA}$) doğrulanmıştır.</p>
+        </article>
+      </div>
+      <div class="margin-col"></div>
+    </div>
+
+    <div class="note-row question-row">
+      <div class="main-col">
+        <article class="question-card">
+          <div class="question-header">
+            <span class="question-badge">Soru 13</span>
+            <span class="timestamp-tag">ELEKTRONİK 2.pdf s. 24 (D-MOSFET V<sub>GS</sub> = 0 Özel Durumu)</span>
+          </div>
+          <figure class="circuit-figure" style="margin:8px 0 10px;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 250" width="420" height="250" style="width:100%;height:auto;max-width:420px">
+              <rect x="0" y="0" width="420" height="250" rx="6" fill="#ffffff"/>
+              <text x="210" y="20" text-anchor="middle" font-size="13.5" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">n-Kanal D-MOSFET (V<tspan dy="3" font-size="10">GS</tspan><tspan dy="-3"> = 0 V Kutup.)</tspan></text>
+              <line x1="175" y1="40" x2="265" y2="40" stroke="#9b2c2c" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="220" cy="40" r="3.5" fill="#9b2c2c"/>
+              <text x="220" y="33" text-anchor="middle" font-size="13" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">+V<tspan dy="3" font-size="9.5">DD</tspan><tspan dy="-3"> = 20 V</tspan></text>
+              <line x1="220" y1="40" x2="220" y2="54" stroke="#12284c" stroke-width="2"/>
+              <g transform="translate(220,54) rotate(90)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="0,0 10,0 14,7 22,-7 30,7 38,-7 46,7 50,0 60,0"/></g>
+              <text x="239" y="88" text-anchor="start" font-size="12.5" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">R<tspan dy="3" font-size="9.5">D</tspan><tspan dy="-3"> = 1.5 kΩ</tspan></text>
+              <line x1="220" y1="114" x2="220" y2="132" stroke="#12284c" stroke-width="2"/>
+              <circle cx="202" cy="152" r="26" fill="none" stroke="#1e4e8c" stroke-width="1.3" opacity="0.45"/>
+              <line x1="187" y1="133" x2="187" y2="171" stroke="#1e4e8c" stroke-width="2.6" stroke-linecap="round"/>
+              <line x1="196" y1="128" x2="196" y2="176" stroke="#1e4e8c" stroke-width="4" stroke-linecap="round"/>
+              <polyline points="196,132 220,132" fill="none" stroke="#1e4e8c" stroke-width="2"/>
+              <polyline points="196,172 220,172 220,214" fill="none" stroke="#1e4e8c" stroke-width="2"/>
+              <line x1="220" y1="152" x2="196" y2="152" stroke="#1e4e8c" stroke-width="2"/>
+              <polygon points="197,152 205,147.5 205,156.5" fill="#1e4e8c"/>
+              <line x1="220" y1="152" x2="220" y2="172" stroke="#1e4e8c" stroke-width="2"/>
+              <circle cx="220" cy="172" r="2.8" fill="#1e4e8c"/>
+              <polyline points="187,152 135,152 135,204 220,204" fill="none" stroke="#1e6045" stroke-width="2.2"/>
+              <circle cx="220" cy="204" r="3.2" fill="#1e6045"/>
+              <text x="155" y="143" text-anchor="middle" font-size="11.5" fill="#1e6045" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">V<tspan dy="2.5" font-size="9">GS</tspan><tspan dy="-2.5"> = 0 V</tspan></text>
+              <text x="236" y="146" text-anchor="start" font-size="12" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">D-MOSFET</text>
+              <text x="236" y="162" text-anchor="start" font-size="11.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">I<tspan dy="2.5" font-size="9">DSS</tspan><tspan dy="-2.5"> = 10 mA</tspan></text>
+              <text x="236" y="177" text-anchor="start" font-size="11.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">V<tspan dy="2.5" font-size="9">P</tspan><tspan dy="-2.5"> = −4 V</tspan></text>
+              <path d="M220,214 L220,224 M206,224 L234,224 M211,229 L229,229 M216,234 L224,234" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </figure>
+          <div class="question-statement">
+            Şekildeki n-kanal D-MOSFET devresinde geçit ve kaynak uçları doğrudan kısa devre edilip toprağa bağlanmıştır. $V_{DD} = 20\text{ V}$, $R_D = 1.5\text{ k}\Omega$, $I_{DSS} = 10\text{ mA}$ ve $V_P = -4\text{ V}$ olduğuna göre $V_{DS}$ değerini bulunuz.
+          </div>
+          <div class="solution-block">
+            <div class="solution-title">Çözüm</div>
+            <ol class="solution-steps">
+              <li><div>$G$ ve $S$ uçları aynı düğümde olduğundan $V_{GS} = 0\text{ V}$ olur ve Shockley denkleminden doğrudan:</div><div class="step-latex">$$I_D = I_{DSS}\left(1 - \frac{0}{-4}\right)^2 = I_{DSS} = 10\text{ mA}$$</div></li>
+              <li><div>Çıkış gözü KVL'sinden $V_{DS}$:</div><div class="step-latex">$$20\text{ V} - (1.5\text{ k}\Omega)(10\text{ mA}) - V_{DS} = 0 \implies V_{DS} = 20 - 15 = 5\text{ V}$$</div></li>
+            </ol>
+          </div>
+          <div class="answer-highlight">
+            <span class="answer-label">Sonuç:</span>
+            <span class="answer-math">\[V_{GSQ} = 0\text{ V},\qquad I_{DQ} = 10\text{ mA},\qquad V_{DS} = 5\text{ V}\;\text{(Doyma)}\]</span>
+          </div>
+          <p class="question-takeaway">★ Doyma kontrolü: $V_{DS} = 5\text{ V} \ge V_{GSQ} - V_P = 4\text{ V}$. <strong>Not düzeltmesi (s. 24 alt):</strong> Sayfa altındaki BJT hibrid-$\pi$ notunda $g_m v_\pi = \beta r_e$ yazımı hatalıdır; doğrusu $g_m v_\pi = \beta i_b$ ve $r_\pi = \beta r_e$'dir.</p>
+        </article>
+      </div>
+      <div class="margin-col"></div>
+    </div>
+  </section>
+
+  <!-- ÖZET & FORMÜL KARTI -->
+  <section class="summary-section">
+    <h2 class="summary-title">Fasikül 02 Özeti ve Hızlı Formül Kartı</h2>
+    <ul class="hand-list">
+      <li>Kaskadda her sonraki katın $Z_i$'si önceki katın yüküdür; toplam kazanç çarpılarak ($A_{vT}=A_{v1}A_{v2}$) bulunur.</li>
+      <li>Tam h-parametre modelinde Boylestad ($I_o$ porta doğru) ile hocanın notu ($I_L$ yüke doğru) yalnızca $A_I$ işaretinde ayrılır.</li>
+      <li>Darlington yüksek $\beta_D = \beta_1\beta_2$ ve çok yüksek $Z_i$ sağlar; Akım Aynası referans akımı kopyalar ($I_O\approx I_X$).</li>
+      <li>Tüm FET'lerde $I_G = 0\text{ A}$'dır. D-MOSFET <strong>dolu kanal çizgili</strong> (her iki $V_{GS}$ işaretinde çalışır), E-MOSFET <strong>kesikli kanal çizgili</strong>dir ($V_{GS}>V_{GS(\text{th})}$).</li>
+    </ul>
+    <div class="formula-sheet-grid">
+      <div class="formula-mini-card">
+        <div class="formula-mini-name">Kaskad Sistem Kazancı</div>
+        <div>$$A_{vs} = \frac{Z_{i1}}{Z_{i1}+R_S}\cdot A_{v1}\cdot A_{v2}$$</div>
+      </div>
+      <div class="formula-mini-card">
+        <div class="formula-mini-name">Tam h-Parametre (Hoca Notu)</div>
+        <div>$$A_I = \frac{-h_f}{1+h_o Z_L},\quad R_i = h_i + h_r A_I Z_L$$</div>
+      </div>
+      <div class="formula-mini-card">
+        <div class="formula-mini-name">Çıkış Admittansı ($Y_o$)</div>
+        <div>$$Y_o = \frac{1}{R_o} = h_o - \frac{h_f h_r}{R_s + h_i}$$</div>
+      </div>
+      <div class="formula-mini-card">
+        <div class="formula-mini-name">Darlington Empedansı</div>
+        <div>$$\beta_D = \beta_1\beta_2,\quad Z_i = R_B \parallel (\beta_D R_E)$$</div>
+      </div>
+      <div class="formula-mini-card">
+        <div class="formula-mini-name">Shockley (JFET / D-MOSFET)</div>
+        <div>$$I_D = I_{DSS}\left(1 - \frac{V_{GS}}{V_P}\right)^2$$</div>
+      </div>
+      <div class="formula-mini-card">
+        <div class="formula-mini-name">E-MOSFET Karesel Yasa</div>
+        <div>$$I_D = k\left(V_{GS} - V_{GS(\text{th})}\right)^2$$</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="sheet-footer">
+    <span>Elektronik 1 — Fasikül 02</span>
+    <span>5 konu · 9 çözümlü soru · 8 inline SVG şema &amp; grafik</span>
+  </footer>
+</main>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    if (typeof renderMathInElement === "function") {
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "\\[", right: "\\]", display: true },
+          { left: "$", right: "$", display: false },
+          { left: "\\(", right: "\\)", display: false }
+        ],
+        throwOnError: false,
+        strict: false
+      });
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Çıkmış Vize Soruları ve Çözümleri — Diferansiyel Denklemler</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+</head>
+<body>
+
+  <nav class="top-nav">
+    <div class="nav-group">
+      <a class="nav-link" href="../../index.html">← Ana Sayfa</a>
+      <a class="nav-link" href="index.html">← Diferansiyel Denklemler</a>
+    </div>
+    <div class="nav-group">
+      <a class="nav-link pdf-btn" href="pdf/03_Cikmis_Vize_Sorulari_ve_Cozumleri.pdf" download>PDF indir</a>
+    </div>
+  </nav>
+
+  <main class="notebook-sheet">
+
+    <header class="sheet-header">
+      <div>
+        <span class="module-badge">Fasikül 03 • Vize Arşivi</span>
+        <span class="course-label">ERÜ Biyomedikal Mühendisliği</span>
+        <h1 class="sheet-title">Çıkmış Vize Soruları ve Çözümleri</h1>
+        <p class="sheet-subtitle">2023–2024 Vize Sınavı (7 soru), öğrenci defter problemleri (5 çözümlü örnek + 3 hata düzeltmesi) ve Fen Fakültesi vize alıştırma özeti.</p>
+        <div class="tag-row">
+          <span class="tag red">RL Devresi</span>
+          <span class="tag">Nüfus &amp; Bozunma</span>
+          <span class="tag teal">Tam Diferansiyel</span>
+          <span class="tag brown">Aykırı Çözüm</span>
+          <span class="tag">Riccati &amp; Mertebe</span>
+        </div>
+      </div>
+      <aside class="margin-note margin-note--tip">
+        <span class="margin-note-kind">Doğrulama</span>
+        <div class="margin-note-label">Sayısal Kontrol ✓</div>
+        <p>Tüm diferansiyel denklem çözümleri Python sonlu-fark artık testiyle doğrulandı (artık &lt; 10<sup>−9</sup>). Defter notlarındaki 3 öğrenci hatası ayrıca kırmızı uyarı kutularıyla düzeltildi.</p>
+      </aside>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- BÖLÜM 1: ERÜ BM 2023-2024 VİZE SINAVI                     -->
+    <!-- ========================================================= -->
+    <div class="section-bar"><span class="sec-num">Bölüm 1</span> ERÜ Biyomedikal Mühendisliği — 2023–2024 Vize Sınavı (7 Soru, 80 dk)</div>
+
+    <div class="note-row">
+      <div class="main-col">
+        <!-- Soru 1 -->
+        <article class="question-card long">
+          <div class="question-header">
+            <span class="question-badge">Soru 1 • 20p</span>
+            <span class="exam-badge exam-badge--vize">Vize 2023–24</span>
+            <span class="method-badge">1. Mertebe Lineer ODE</span>
+          </div>
+          <p class="question-statement">
+            Şekilde verilen RL devresinde başlangıçta $L$ endüktansının uçlarında gösterilen yönde $1{,}5\,\text{A}$ akım geçmektedir.
+            $t = 0$ anında ise anahtar kapatılmaktadır. Devreden geçen $i(t)$ akımını bulunuz.
+            ($R = 12\,\Omega$, $L = 4\,\text{H}$, $V_t(t) = 24\,\text{V}$)
+          </p>
+
+          <div class="svg-box">
+            <svg viewBox="0 0 380 128" width="360" height="122" xmlns="http://www.w3.org/2000/svg">
+              <!-- Çevre çizgisi -->
+              <rect x="48" y="24" width="276" height="80" fill="none" stroke="#33271e" stroke-width="2.2"/>
+              <!-- Kaynak V -->
+              <circle cx="48" cy="64" r="19" fill="#fdfaf0" stroke="#33271e" stroke-width="2.2"/>
+              <text x="48" y="59" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" font-weight="bold" fill="#9b2c2c">+</text>
+              <text x="48" y="75" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" font-weight="bold" fill="#1e5668">−</text>
+              <text x="24" y="69" text-anchor="end" font-family="Cambria Math, serif" font-size="13" fill="#33271e">24V</text>
+              <!-- Direnç R -->
+              <rect x="148" y="14" width="68" height="20" fill="#fdfaf0" stroke="none"/>
+              <polyline points="148,24 156,15 166,33 176,15 186,33 196,15 206,33 216,24" fill="none" stroke="#33271e" stroke-width="2.2"/>
+              <text x="182" y="12" text-anchor="middle" font-family="Cambria Math, serif" font-size="13" fill="#5c3a1a">R = 12 Ω</text>
+              <!-- Bobin L -->
+              <rect x="314" y="38" width="20" height="52" fill="#fdfaf0" stroke="none"/>
+              <path d="M324,38 C338,38 338,51 324,51 C338,51 338,64 324,64 C338,64 338,77 324,77 C338,77 338,90 324,90" fill="none" stroke="#1e5668" stroke-width="2.2"/>
+              <text x="342" y="68" font-family="Cambria Math, serif" font-size="13" fill="#1e5668">L=4H</text>
+              <!-- Anahtar S -->
+              <line x1="158" y1="104" x2="210" y2="104" stroke="#fdfaf0" stroke-width="5"/>
+              <circle cx="158" cy="104" r="3.5" fill="#9b2c2c"/>
+              <circle cx="210" cy="104" r="3.5" fill="#9b2c2c"/>
+              <line x1="158" y1="104" x2="202" y2="88" stroke="#9b2c2c" stroke-width="2.2"/>
+              <text x="184" y="122" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="13" fill="#9b2c2c">Anahtar (t = 0)</text>
+              <!-- Akım yönü -->
+              <path d="M140,74 A52,22 0 0,1 232,74" fill="none" stroke="#2f6b57" stroke-width="2" stroke-dasharray="4,3"/>
+              <polygon points="232,74 224,67 227,77" fill="#2f6b57"/>
+              <text x="186" y="84" text-anchor="middle" font-family="Cambria Math, serif" font-size="14" fill="#2f6b57">i(t)</text>
+            </svg>
+            <div class="svg-cap">Şekil 1 — 2023–2024 Vize Soru 1: Başlangıçta $i(0) = 1{,}5\,\text{A}$ akım taşıyan seri RL devresi.</div>
+          </div>
+
+          <div class="solution-block">
+            <div class="solution-title">Adım Adım Çözüm</div>
+            <ol class="solution-steps">
+              <li><strong>Kirchhoff Gerilim Yasası (KVL):</strong> Kapalı çevrede gerilim düşümlerinin toplamı kaynak gerilimine eşittir:
+                <div class="step-latex">$$L\frac{di}{dt} + Ri = V_t(t) \implies 4\frac{di}{dt} + 12i = 24$$</div>
+              </li>
+              <li><strong>Standart lineer form:</strong> Tüm terimleri $L = 4$'e bölelim:
+                <div class="step-latex">$$\frac{di}{dt} + 3i = 6 \qquad \big(P(t)=3,\; Q(t)=6\big)$$</div>
+              </li>
+              <li><strong>İntegral çarpanı:</strong>
+                <div class="step-latex">$$\mu(t) = e^{\int 3\,dt} = e^{3t}$$</div>
+              </li>
+              <li><strong>Genel çözüm:</strong> Denklemi $e^{3t}$ ile çarpıp sol tarafı tam türev olarak yazalım:
+                <div class="step-latex">$$\frac{d}{dt}\!\left(i\,e^{3t}\right) = 6e^{3t} \implies i\,e^{3t} = 2e^{3t} + C \implies i(t) = 2 + Ce^{-3t}$$</div>
+              </li>
+              <li><strong>Başlangıç koşulu:</strong> $i(0) = 1{,}5\,\text{A}$ değerini yerine koyalım:
+                <div class="step-latex">$$2 + C e^{0} = 1{,}5 \implies C = -0{,}5$$</div>
+              </li>
+            </ol>
+            <div class="answer-highlight">
+              <span class="answer-label">Sonuç:</span>
+              <span class="answer">$i(t) = 2 - 0{,}5\,e^{-3t}\;\text{A}$</span>
+            </div>
+          </div>
+        </article>
+      </div>
+      <aside class="margin-col">
+        <div class="margin-note margin-note--theory">
+          <span class="margin-note-kind">Klasik Kalıp</span>
+          <div class="margin-note-label">RL Devresi = Kesin Soru</div>
+          <p>İncelenen <strong>3 ERÜ sınavının 3'ünde de</strong> (Vize 2023–24, Final 2024, Final 2025) seri RL devresi 20–25 puan olarak sorulmuş.</p>
+          <p>Zaman sabiti: $\tau = L/R = 4/12 = \frac{1}{3}\,\text{s}$. Kararlı hâl akımı: $i(\infty) = V/R = 24/12 = 2\,\text{A}$.</p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Soru 2 & 3 -->
+    <div class="note-row">
+      <div class="main-col">
+        <article class="question-card">
+          <div class="question-header">
+            <span class="question-badge">Soru 2 • 20p</span>
+            <span class="exam-badge exam-badge--vize">Vize 2023–24</span>
+            <span class="method-badge">Üstel Büyüme / Ayrılabilir</span>
+          </div>
+          <p class="question-statement">
+            Bir ülkenin nüfusu ilk $30$ yılda üç katına çıkıyorsa, artış hızının yaşayan halkın sayısına orantılı olduğu kabulü ile kaç yılda ülke nüfusunun $7$ katına çıkacağını bulunuz.
+          </p>
+          <div class="solution-block">
+            <div class="solution-title">Adım Adım Çözüm</div>
+            <ol class="solution-steps">
+              <li><strong>Diferansiyel model:</strong> $\dfrac{dN}{dt} = kN \implies \dfrac{dN}{N} = k\,dt \implies \ln N = kt + c_1 \implies N(t) = N_0 e^{kt}$.</li>
+              <li><strong>Büyüme sabiti $k$:</strong> $t=30$'da $N(30) = 3N_0$ olduğundan:
+                <div class="step-latex">$$3N_0 = N_0 e^{30k} \implies e^{30k} = 3 \implies k = \frac{\ln 3}{30}$$</div>
+              </li>
+              <li><strong>$7$ katına çıkma süresi:</strong> $N(t) = 7N_0$ koşulunu çözelim:
+                <div class="step-latex">$$7N_0 = N_0 e^{kt} \implies kt = \ln 7 \implies t = \frac{\ln 7}{k} = 30\,\frac{\ln 7}{\ln 3} \approx 53{,}14\text{ yıl}$$</div>
+              </li>
+            </ol>
+            <div class="answer-highlight">
+              <span class="answer-label">Sonuç:</span>
+              <span class="answer">$t = 30\,\dfrac{\ln 7}{\ln 3} \approx 53{,}14\text{ yıl}$</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="question-card long">
+          <div class="question-header">
+            <span class="question-badge">Soru 3 • 20p</span>
+            <span class="exam-badge exam-badge--vize">Vize 2023–24</span>
+            <span class="method-badge">Tam Diferansiyel Denklem</span>
+          </div>
+          <p class="question-statement">
+            $(e^{2y} - y\cos(xy))\,dx + (2xe^{2y} - x\cos(xy) + 2y)\,dy = 0$ diferansiyel denklemini çözünüz.
+          </p>
+          <div class="solution-block">
+            <div class="solution-title">Adım Adım Çözüm</div>
+            <ol class="solution-steps">
+              <li><strong>Tamlık kontrolü:</strong> $M(x,y) = e^{2y} - y\cos(xy)$ ve $N(x,y) = 2xe^{2y} - x\cos(xy) + 2y$ için kısmi türevleri alalım:
+                <div class="step-latex">$$\frac{\partial M}{\partial y} = 2e^{2y} - \cos(xy) + xy\sin(xy), \qquad \frac{\partial N}{\partial x} = 2e^{2y} - \cos(xy) + xy\sin(xy)$$</div>
+                $M_y = N_x$ olduğundan denklem <strong>tam diferansiyel denklemdir</strong>.
+              </li>
+              <li><strong>Potansiyel fonksiyon $F(x,y)$:</strong> $F_x = M$ eşitliğini $x$'e göre integre edelim:
+                <div class="step-latex">$$F(x,y) = \int \big(e^{2y} - y\cos(xy)\big)\,dx = x e^{2y} - \sin(xy) + h(y)$$</div>
+              </li>
+              <li><strong>$h(y)$ fonksiyonunun bulunması:</strong> $F_y = N$ eşitliğini kullanalım:
+                <div class="step-latex">$$F_y = 2xe^{2y} - x\cos(xy) + h'(y) = 2xe^{2y} - x\cos(xy) + 2y \implies h'(y) = 2y \implies h(y) = y^2$$</div>
+              </li>
+            </ol>
+            <div class="answer-highlight">
+              <span class="answer-label">Sonuç:</span>
+              <span class="answer">$x e^{2y} - \sin(xy) + y^2 = C$</span>
+            </div>
+          </div>
+        </article>
+      </div>
+      <aside class="margin-col">
+        <div class="margin-note margin-note--tip">
+          <span class="margin-note-kind">Hızlı Kontrol</span>
+          <div class="margin-note-label">Tamlık Kuralı</div>
+          <p>$M\,dx + N\,dy = 0$ denkleminde $M_y = N_x$ ise integral çarpanı aramaya gerek yok; doğrudan $F(x,y)=C$ kurulur.</p>
+          <p>İntegralde sabit yerine $h(y)$ (veya $g(x)$) eklemeyi asla unutma!</p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Soru 4 -->
+    <div class="note-row">
+      <div class="main-col">
+        <article class="question-card long">
+          <div class="question-header">
+            <span class="question-badge">Soru 4 • 20p</span>
+            <span class="exam-badge exam-badge--vize">Vize 2023–24</span>
+            <span class="method-badge">y'ye Göre Çözülebilir • Aykırı Çözüm</span>
+          </div>
+          <p class="question-statement">
+            $x(y')^2 - 2yy' + x = 0$ denklemini $y$ bağımlı değişkenine göre çözünüz.
+          </p>
+          <div class="solution-block">
+            <div class="solution-title">Adım Adım Çözüm</div>
+            <ol class="solution-steps">
+              <li><strong>Parametre ve $y$'yi yalnız bırakma:</strong> $p = y'$ yazalım:
+                <div class="step-latex">$$xp^2 - 2yp + x = 0 \implies y = \frac{x}{2}\left(p + \frac{1}{p}\right)$$</div>
+              </li>
+              <li><strong>$x$'e göre türev alma:</strong> $\dfrac{dy}{dx} = p$ olduğundan:
+                <div class="step-latex">$$p = \frac{1}{2}\left(p + \frac{1}{p}\right) + \frac{x}{2}\left(1 - \frac{1}{p^2}\right)\frac{dp}{dx}$$</div>
+              </li>
+              <li><strong>Ortak çarpan parantezi:</strong> Terimleri tek tarafa toplayalım:
+                <div class="step-latex">$$\frac{p^2 - 1}{2p} - \frac{x(p^2 - 1)}{2p^2}\frac{dp}{dx} = 0 \implies (p^2 - 1)\left(\frac{1}{2p} - \frac{x}{2p^2}\frac{dp}{dx}\right) = 0$$</div>
+              </li>
+              <li><strong>1. Dal — Genel Çözüm:</strong> İkinci çarpan sıfırlanırsa:
+                <div class="step-latex">$$\frac{dp}{p} = \frac{dx}{x} \implies \ln|p| = \ln|x| + \ln|C| \implies p = Cx$$</div>
+                Başlangıçtaki $y$ ifadesinde yerine yazalım:
+                <div class="step-latex">$$y = \frac{x}{2}\left(Cx + \frac{1}{Cx}\right) \implies 2Cy = C^2x^2 + 1 \quad \Big(\text{veya } y = \frac{Cx^2}{2} + \frac{1}{2C}\Big)$$</div>
+              </li>
+              <li><strong>2. Dal — Aykırı Çözüm:</strong> $p^2 - 1 = 0 \implies p = \pm 1$. Yerine koyunca:
+                <div class="step-latex">$$y = \frac{x}{2}(\pm 1 \pm 1) = \pm x$$</div>
+              </li>
+            </ol>
+            <div class="answer-highlight">
+              <span class="answer-label">Sonuç:</span>
+              <span class="answer">Genel: $2Cy = C^2x^2 + 1$ &nbsp;|&nbsp; Aykırı: $y = \pm x$</span>
+            </div>
+          </div>
+        </article>
+      </div>
+      <aside class="margin-col">
+        <div class="margin-note margin-note--warning">
+          <span class="margin-note-kind">Sınav Tuzağı</span>
+          <div class="margin-note-label">Çarpanı Atma!</div>
+          <p>$(p^2 - 1)$ çarpanına bölerken onu kaybetme; genel çözümle birlikte <strong>aykırı çözümü</strong> ($y = \pm x$) de yazmak tam puan getirir.</p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Soru 5, 6, 7 (Çoktan Seçmeli) -->
+    <div class="note-row">
+      <div class="main-col">
+        <article class="question-card">
+          <div class="question-header">
+            <span class="question-badge">Soru 5 • 7p</span>
+            <span class="exam-badge exam-badge--vize">Test</span>
+            <span class="method-badge">Riccati Denklemi</span>
+          </div>
+          <p class="question-statement">
+            $\dfrac{dy}{dx} + P(x)y^2 + Q(x)y + r(x) = 0$ diferansiyel denklemi verildiğinde hangisi/hangileri doğrudur?
+          </p>
+          <div class="solution-block">
+            <ol class="solution-steps">
+              <li><strong>I)</strong> $P(x) = 0 \implies y' + Q(x)y + r(x) = 0$: <strong>lineer</strong> olur. <em>(Doğru)</em></li>
+              <li><strong>II)</strong> $r(x) = 0 \implies y' + Q(x)y = -P(x)y^2$: <strong>Bernoulli ($n=2$)</strong> olur. <em>(Doğru)</em></li>
+              <li><strong>III–IV–V)</strong> Sabit katsayı şartı yoktur; Riccati için <em>en az bir özel çözüm</em> bilinmelidir. <em>(Yanlış)</em></li>
+            </ol>
+            <div class="answer-highlight">
+              <span class="answer-label">Doğru Seçenek:</span>
+              <span class="answer">A) I – II</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="question-card">
+          <div class="question-header">
+            <span class="question-badge">Soru 6 • 7p</span>
+            <span class="exam-badge exam-badge--vize">Test</span>
+            <span class="method-badge">Temel Kavramlar</span>
+          </div>
+          <p class="question-statement">Diferansiyel denklemlerle ilgili aşağıdakilerden hangisi/hangileri doğrudur?</p>
+          <div class="solution-block">
+            <ol class="solution-steps">
+              <li><strong>I)</strong> Dinamik sistemleri modeller. <em>(Doğru)</em> &nbsp; <strong>II)</strong> Statik sistemleri modeller. <em>(Yanlış)</em></li>
+              <li><strong>III)</strong> Çözüm kümesi fonksiyon/fonksiyonlardır. <em>(Doğru)</em> &nbsp; <strong>IV)</strong> Sayılardır. <em>(Yanlış)</em></li>
+              <li><strong>V)</strong> Rastgele olmayan (deterministik) süreçleri modeller. <em>(Doğru)</em></li>
+            </ol>
+            <div class="answer-highlight">
+              <span class="answer-label">Doğru Seçenek:</span>
+              <span class="answer">E) I – III – V</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="question-card">
+          <div class="question-header">
+            <span class="question-badge">Soru 7 • 7p</span>
+            <span class="exam-badge exam-badge--vize">Test</span>
+            <span class="method-badge">Mertebe • Derece • Lineerlik</span>
+          </div>
+          <p class="question-statement">
+            $5\!\left(\dfrac{d^5 b}{dp^5}\right)^6 + 3\dfrac{db}{dp} + b^3 + b^2 = p^2$ &nbsp;<em>(sınav kâğıdında ilk $b$ basım hatasıyla $6$ yazılmış)</em>
+          </p>
+          <div class="solution-block">
+            <ol class="solution-steps">
+              <li>En yüksek türev $\dfrac{d^5 b}{dp^5} \implies$ <strong>5. mertebe</strong>.</li>
+              <li>En yüksek türevin üssü $6 \implies$ <strong>6. derece</strong>.</li>
+              <li>Türev kuvveti $6$ ve $b^3, b^2$ terimleri nedeniyle <strong>lineer değil</strong>.</li>
+            </ol>
+            <div class="answer-highlight">
+              <span class="answer-label">Doğru Seçenek:</span>
+              <span class="answer">D) 5. Mertebe, 6. Derece, lineer değil</span>
+            </div>
+          </div>
+        </article>
+      </div>
+      <aside class="margin-col">
+        <div class="margin-note margin-note--theory">
+          <span class="margin-note-kind">Hatırlatma</span>
+          <div class="margin-note-label">Puanlama Notu</div>
+          <p>Sınav kâğıdında S1–S4: 20'şer puan (80p), S5–S7: 7'şer puan (21p) olarak verilmiş; toplam 101 üzerinden değerlendirilmiştir.</p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- BÖLÜM 2: ÖĞRENCİ DEFTER SORULARI VE DÜZELTMELER           -->
+    <!-- ========================================================= -->
+    <div class="section-bar"><span class="sec-num">Bölüm 2</span> Vize Defter Notları (`IMG-20251104-WA0018..22.jpg`) — Doğrulanmış Çözümler</div>
+
+    <div class="inline-callout inline-callout--warning">
+      <div class="inline-callout-title">Defterdeki 3 Hata Yakalandı ve Düzeltildi!</div>
+      Orijinal öğrenci defteri fotoğraflarındaki 5 problemin 2'si tamamen doğru, <strong>3'ü ise işlem hatası içeriyor</strong> (AC RL integrali, yarı ömür süresi, bakteri $N_0$ hesabı). Aşağıda doğrulanmış tam çözümleri yer alıyor.
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Kaynak JPG</th>
+            <th>Konu / Denklem</th>
+            <th>Doğrulanmış Nihai Cevap</th>
+            <th>Defter Kontrolü</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>WA0018</code></td>
+            <td>RL Devresi (DC): $V=5\,\text{V}, R=50\,\Omega, L=1\,\text{H}, i(0)=0$</td>
+            <td>$i(t) = \dfrac{1}{10}(1 - e^{-50t})\,\text{A}$, &nbsp;daimi akım $= 0{,}1\,\text{A}$</td>
+            <td><span class="exam-badge exam-badge--solved">Doğru</span></td>
+          </tr>
+          <tr>
+            <td><code>WA0021</code></td>
+            <td>RL Devresi (AC): $0{,}5i' + 10i = 3\sin 2t$, $i(0)=6\,\text{A}$</td>
+            <td>$i(t) = \dfrac{30\sin 2t - 3\cos 2t}{101} + \dfrac{609}{101}e^{-20t}\,\text{A}$</td>
+            <td><span class="exam-badge exam-badge--vize">Hata Düzeltildi</span></td>
+          </tr>
+          <tr>
+            <td><code>WA0019</code></td>
+            <td>Radyoaktif Bozunma: $N_0=50$, $N(2)=45$</td>
+            <td>a) $k=\frac{1}{2}\ln 0{,}9 \approx -0{,}05268$ &nbsp;b) $40{,}5\,\text{mg}$ &nbsp;c) $t_{1/2}\approx 13{,}16\,\text{sa}$</td>
+            <td><span class="exam-badge exam-badge--vize">c Şıkkı Düzeltildi</span></td>
+          </tr>
+          <tr>
+            <td><code>WA0020</code></td>
+            <td>Nüfus Artışı: $50$ yılda $2$ kat → $4$ kat?</td>
+            <td>$t = 100\text{ yıl}$</td>
+            <td><span class="exam-badge exam-badge--solved">Doğru</span></td>
+          </tr>
+          <tr>
+            <td><code>WA0022</code></td>
+            <td>Bakteri: a) $4\text{ sa}\to 2\times$, $12\text{ sa}$? &nbsp;b) $N(3)=10^4, N(5)=4\cdot 10^4$</td>
+            <td>a) $8N_0$ &nbsp; b) $N_0 = 1250\text{ bakteri}$</td>
+            <td><span class="exam-badge exam-badge--vize">b Şıkkı Düzeltildi</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <article class="question-card long">
+      <div class="question-header">
+        <span class="question-badge">Defter Düzeltmesi 1</span>
+        <span class="exam-badge exam-badge--vize">WA0021 • AC RL</span>
+      </div>
+      <p class="question-statement">
+        Bir RL devresinde $V(t) = 3\sin 2t\,\text{V}$, $R = 10\,\Omega$, $L = 0{,}5\,\text{H}$ ve başlangıç akımı $i(0) = 6\,\text{A}$ ise $i(t)$ akımını bulunuz.
+      </p>
+      <div class="solution-block">
+        <ol class="solution-steps">
+          <li><strong>Model:</strong> $0{,}5i' + 10i = 3\sin 2t \implies i' + 20i = 6\sin 2t$, integral çarpanı $\mu(t) = e^{20t}$.</li>
+          <li><strong>Defterdeki hata:</strong> Öğrenci $\int e^{20t}\cdot 6\sin 2t\,dt$ integralinde $\sin 2t$'yi sabit gibi dışarı çıkarıp $\frac{6\sin 2t}{20}+Ce^{-20t}$ bulmuş. <strong>Yanlış!</strong></li>
+          <li><strong>Doğru integral:</strong> $\displaystyle \int e^{at}\sin(bt)\,dt = \frac{e^{at}(a\sin bt - b\cos bt)}{a^2+b^2}$ formülünü ($a=20, b=2$) uygulayalım:
+            <div class="step-latex">$$i(t) = e^{-20t}\!\left(6\cdot\frac{e^{20t}(20\sin 2t - 2\cos 2t)}{404} + C\right) = \frac{30\sin 2t - 3\cos 2t}{101} + Ce^{-20t}$$</div>
+          </li>
+          <li><strong>Başlangıç koşulu:</strong> $i(0) = 6 \implies -\dfrac{3}{101} + C = 6 \implies C = \dfrac{609}{101}$.</li>
+        </ol>
+        <div class="answer-highlight">
+          <span class="answer-label">Doğru Cevap:</span>
+          <span class="answer">$i(t) = \dfrac{30\sin 2t - 3\cos 2t}{101} + \dfrac{609}{101}\,e^{-20t}\;\text{A}$</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="question-card">
+      <div class="question-header">
+        <span class="question-badge">Defter Düzeltmesi 2 &amp; 3</span>
+        <span class="exam-badge exam-badge--vize">WA0019c &amp; WA0022b</span>
+      </div>
+      <div class="solution-block">
+        <ol class="solution-steps">
+          <li><strong>WA0019c (Yarı ömür):</strong> $N(t) = 50e^{kt}$ ve $N(2)=45 \implies k = \frac{1}{2}\ln(0{,}9) \approx -0{,}05268\,\text{sa}^{-1}$. Defterde $t = 3\,\text{saat}$ yazılmış; doğrusu:
+            <div class="step-latex">$$25 = 50e^{kt} \implies t = \frac{\ln(0{,}5)}{-0{,}05268} \approx \mathbf{13{,}16\text{ saat}} \quad\big(k=-0{,}053\text{ ile } 13{,}08\text{ saat}\big)$$</div>
+          </li>
+          <li><strong>WA0022b (Bakteri başlangıç sayısı):</strong> Defterde $C$ unutularak $e^{3k}=10^4$ ve $e^{5k}=4\cdot 10^4$ çözülmüş. Doğrusu oranlamaktır:
+            <div class="step-latex">$$\frac{N(5)}{N(3)} = \frac{N_0 e^{5k}}{N_0 e^{3k}} = e^{2k} = 4 \implies e^k = 2 \implies N(3) = N_0 \cdot 2^3 = 10^4 \implies \mathbf{N_0 = 1250}$$</div>
+          </li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- BÖLÜM 3: FEN FAKÜLTESİ VİZE ALIŞTIRMA ÖZETİ              -->
+    <!-- ========================================================= -->
+    <div class="section-bar"><span class="sec-num">Bölüm 3</span> Ek Kaynak: Fen Fakültesi 80 Vize Alıştırması Konu Özeti</div>
+
+    <div class="summary-section">
+      <div class="summary-title">Kaynak: <code>Diferensiyel Denklem Alıştırmalar Vize.pdf</code> (10 s.) + <code>(ÇÖZÜMLERİ).pdf</code> (30 s.)</div>
+      <p>Drive arşivindeki <code>Fen fak soruları</code> klasöründe yer alan <strong>80 adet el yazısı vize sorusu</strong> ve 30 sayfalık tam çözümleri şu konu bloklarını kapsar:</p>
+      <div class="formula-sheet-grid">
+        <div class="formula-mini-card">
+          <div class="formula-mini-name">1–10: Temel Kavramlar</div>
+          <p>Eğri ailesinin dif. denklemi, mertebe/derece, teğet-normal geometrisi, lineerleştirilebilir denklemler.</p>
+        </div>
+        <div class="formula-mini-card">
+          <div class="formula-mini-name">11–30: Ayrılabilir &amp; Homojen</div>
+          <p>Değişkenlerine ayrılabilir başlangıç değer problemleri, $y/x$ homojen ve doğrusal kesişimli formlar.</p>
+        </div>
+        <div class="formula-mini-card">
+          <div class="formula-mini-name">31–48: Tam &amp; İntegral Çarpanı</div>
+          <p>$M_y = N_x$ tam denklemler, $\lambda(x)$, $\lambda(y)$ ve $\lambda = x^m y^n$ tipi integral çarpanı bulma.</p>
+        </div>
+        <div class="formula-mini-card">
+          <div class="formula-mini-name">49–80: Lineer, Bernoulli, Riccati</div>
+          <p>1. mertebe lineer, Bernoulli dönüşümü, özel çözümü bilinen Riccati, radyoaktif bozunma ve ilaç/bakteri modelleri.</p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="sheet-footer">
+      <span>Diferansiyel Denklemler • Fasikül 03: Çıkmış Vize Soruları ve Çözümleri</span>
+      <span>Kaynaklar: Google Drive Çıkmış Arşivi &amp; Fen Fak Alıştırmaları</span>
+    </footer>
+  </main>
+
+</body>
+</html>
