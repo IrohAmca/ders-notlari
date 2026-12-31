@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Sinyaller ve Sistemler, Elektronik 1 ve Diferansiyel Denklemler ders notları, HTML fasiküller ve indirilebilir PDF çalışma paketleri.">
+  <meta name="description" content="Sinyaller ve Sistemler, Elektronik 1, Diferansiyel Denklemler ve Biyomedikal Enstrümantasyon ders notları, HTML fasiküller ve indirilebilir PDF çalışma paketleri.">
   <title>Ders Notları Portalı — Çalışma Defteri</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,9 +19,9 @@
         indirilebilir PDF çalışma paketleri tek sayfada.
       </p>
       <div class="cover-stats" id="cover-stats" aria-live="polite">
-        <span class="stat-chip"><strong>3</strong> Ders</span>
-        <span class="stat-chip"><strong>13</strong> HTML Not / Fasikül</span>
-        <span class="stat-chip"><strong>13</strong> Hazır PDF</span>
+        <span class="stat-chip"><strong>4</strong> Ders</span>
+        <span class="stat-chip"><strong>21</strong> HTML Not / Fasikül</span>
+        <span class="stat-chip"><strong>21</strong> Hazır PDF</span>
       </div>
     </header>
 
@@ -43,7 +43,7 @@
         <button type="button" id="search-clear" class="search-clear" aria-label="Aramayı temizle" hidden>×</button>
       </div>
       <div class="toolbar-meta">
-        <span id="result-count" aria-live="polite">3 ders · 13 içerik</span>
+        <span id="result-count" aria-live="polite">4 ders · 21 içerik</span>
         <button type="button" id="toggle-all" class="btn-ghost">Tüm Listeleri Aç</button>
       </div>
     </section>
@@ -86,6 +86,18 @@
             <a class="btn-open" href="courses/diferansiyel-denklemler/index.html">Ders Notlarını Aç →</a>
           </div>
         </article>
+        <article class="course-card course-card--brown">
+          <div class="course-card-top">
+            <span class="course-code">Konu &amp; Çıkmışlar</span>
+            <span class="course-badge">8 Fasikül</span>
+          </div>
+          <h2 class="course-title">Biyomedikal Enstrümantasyon</h2>
+          <p class="course-subtitle">Elektrot, dönüştürücü, kuvvetlendirici, EMG, EEG, EKG, pulse oksimetre, pacemaker ve çıkmış sorular.</p>
+          <div class="course-actions">
+            <span class="course-meta">8 fasikül · 8 PDF</span>
+            <a class="btn-open" href="courses/enstrumantasyon/index.html">Ders Notlarını Aç →</a>
+          </div>
+        </article>
       </noscript>
     </section>
 
@@ -96,7 +108,7 @@
 
     <footer class="sheet-footer">
       <span>Ders Notları Portalı · Statik HTML + PDF</span>
-      <span id="footer-updated">Son güncelleme: 2026-12-29</span>
+      <span id="footer-updated">Son güncelleme: 2026-12-31</span>
     </footer>
   </main>
 
@@ -104,7 +116,7 @@
 {
   "siteTitle": "Ders Notları Portalı",
   "siteSubtitle": "Defter düzeninde hazırlanmış HTML ders notları ve indirilebilir PDF çalışma paketleri.",
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-31",
   "sharedResources": [],
   "courses": [
     {
@@ -280,6 +292,98 @@
           "meta": "2024 & 2025 Final + Fen Fak MAT 221",
           "html": "courses/diferansiyel-denklemler/04_Cikmis_Final_Sorulari_ve_Cozumleri.html",
           "pdf": "courses/diferansiyel-denklemler/pdf/04_Cikmis_Final_Sorulari_ve_Cozumleri.pdf"
+        }
+      ]
+    },
+    {
+      "id": "enstrumantasyon",
+      "title": "Biyomedikal Enstrümantasyon",
+      "code": "Konu & Çıkmışlar",
+      "subtitle": "Ölçme sistemi, elektrotlar, dönüştürücüler, kuvvetlendiriciler, EMG, EEG, EKG, pulse oksimetre, pacemaker, spirometri; çıkmış soru cevapları ve ezber kâğıdı.",
+      "accent": "brown",
+      "badge": "8 Fasikül",
+      "stats": "6 konu anlatımı · 42 çıkmış soru · ezber kâğıdı",
+      "path": "courses/enstrumantasyon/index.html",
+      "resources": [],
+      "tags": [
+        "Elektrot & Dönüştürücü",
+        "Kuvvetlendirici & Filtre",
+        "EKG / EMG / EEG",
+        "Pulse Oksimetre & Pacemaker",
+        "Çıkmış Sorular"
+      ],
+      "items": [
+        {
+          "id": "01_Olcme_Sistemi_ve_Elektrotlar",
+          "label": "Fasikül 01",
+          "title": "Ölçme Sistemi ve Elektrotlar",
+          "description": "İnsan–enstrümantasyon sistemi, dönüştürücünün altı tasarım parametresi, örnekleme türleri, yarı-hücre potansiyeli, elektrot modeli ve elektrot çeşitleri.",
+          "meta": "Slayt 1–58",
+          "html": "courses/enstrumantasyon/01_Olcme_Sistemi_ve_Elektrotlar.html",
+          "pdf": "courses/enstrumantasyon/pdf/01_Olcme_Sistemi_ve_Elektrotlar.pdf"
+        },
+        {
+          "id": "02_Donusturuculer",
+          "label": "Fasikül 02",
+          "title": "Dönüştürücüler (Transdüserler)",
+          "description": "Aktif–pasif ayrımı, Wheatstone köprüsü, gerilme ölçer, sıcaklık, endüktif, kapasitif, quartz ve piezoelektrik dönüştürücüler.",
+          "meta": "Slayt 59–127",
+          "html": "courses/enstrumantasyon/02_Donusturuculer.html",
+          "pdf": "courses/enstrumantasyon/pdf/02_Donusturuculer.pdf"
+        },
+        {
+          "id": "03_Biyolojik_Isaretler_ve_Kuvvetlendiriciler",
+          "label": "Fasikül 03",
+          "title": "Biyolojik İşaretler, Kuvvetlendiriciler ve Filtreler",
+          "description": "Biyolojik işaretlerin genlik ve bantları, biyopotansiyel kuvvetlendirici özellikleri, op-amp, enstrümantasyon kuvvetlendiricisi ve filtre tasarımı.",
+          "meta": "Slayt 129–171",
+          "html": "courses/enstrumantasyon/03_Biyolojik_Isaretler_ve_Kuvvetlendiriciler.html",
+          "pdf": "courses/enstrumantasyon/pdf/03_Biyolojik_Isaretler_ve_Kuvvetlendiriciler.pdf"
+        },
+        {
+          "id": "04_Aksiyon_Potansiyeli_EMG_ve_EEG",
+          "label": "Fasikül 04",
+          "title": "Aksiyon Potansiyeli, EMG, ENG, EEG ve Uyku",
+          "description": "Nernst denklemi, aksiyon potansiyelinin evreleri, EMG–ENG farkı, beyin dalgaları, unipolar–bipolar kayıt, NREM ve REM.",
+          "meta": "Slayt 232–312",
+          "html": "courses/enstrumantasyon/04_Aksiyon_Potansiyeli_EMG_ve_EEG.html",
+          "pdf": "courses/enstrumantasyon/pdf/04_Aksiyon_Potansiyeli_EMG_ve_EEG.pdf"
+        },
+        {
+          "id": "05_EKG_Kalp_ve_Derivasyonlar",
+          "label": "Fasikül 05",
+          "title": "EKG: Kalp, Derivasyonlar ve Ölçüm Düzeni",
+          "description": "Kalbin iletim sistemi, EKG dalgası, Einthoven, unipolar ve artırılmış derivasyonlar, cihaz blokları, sağ bacak sürücüsü, arıza detektörü ve gürültüler.",
+          "meta": "Slayt 313–427",
+          "html": "courses/enstrumantasyon/05_EKG_Kalp_ve_Derivasyonlar.html",
+          "pdf": "courses/enstrumantasyon/pdf/05_EKG_Kalp_ve_Derivasyonlar.pdf"
+        },
+        {
+          "id": "06_Pulse_Oksimetre_Pacemaker_ve_Spirometri",
+          "label": "Fasikül 06",
+          "title": "Pulse Oksimetre, Pacemaker, ICD ve Spirometri",
+          "description": "İki dalga boyu ve Beer–Lambert, sensörler, pacemaker tipleri ve kodlaması, ICD, elektromanyetik girişim, akciğer volümleri ve akım–volüm halkası.",
+          "meta": "Slayt 172–230, 428–446",
+          "html": "courses/enstrumantasyon/06_Pulse_Oksimetre_Pacemaker_ve_Spirometri.html",
+          "pdf": "courses/enstrumantasyon/pdf/06_Pulse_Oksimetre_Pacemaker_ve_Spirometri.pdf"
+        },
+        {
+          "id": "07_Cikmis_Sorular_ve_Cevaplari",
+          "label": "Fasikül 07",
+          "title": "Çıkmış Sorular ve Cevapları",
+          "description": "Soru PDF’i ve fotoğraf setindeki tüm soruların şemalı, sınavda yazılacak uzunlukta cevapları; ayrıca olası sorular.",
+          "meta": "Soru PDF’i + fotoğraf seti",
+          "html": "courses/enstrumantasyon/07_Cikmis_Sorular_ve_Cevaplari.html",
+          "pdf": "courses/enstrumantasyon/pdf/07_Cikmis_Sorular_ve_Cevaplari.pdf"
+        },
+        {
+          "id": "08_Ezber_Kagidi_ve_Kendini_Test",
+          "label": "Fasikül 08",
+          "title": "Ezber Kâğıdı ve Kendini Test",
+          "description": "On anahtar fikir, tüm sayılar, karıştırılan çiftler, liste soruları, boşluk doldurma, doğru–yanlış ve kaynak hataları.",
+          "meta": "Son gün tekrarı",
+          "html": "courses/enstrumantasyon/08_Ezber_Kagidi_ve_Kendini_Test.html",
+          "pdf": "courses/enstrumantasyon/pdf/08_Ezber_Kagidi_ve_Kendini_Test.pdf"
         }
       ]
     }
