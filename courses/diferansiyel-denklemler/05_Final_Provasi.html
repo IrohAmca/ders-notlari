@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diferansiyel Denklemler — Final Provası</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <nav class="top-nav" aria-label="Gezinme">
+    <div class="nav-group">
+      <a class="nav-link" href="../../index.html">← Ana Sayfa</a>
+      <a class="nav-link" href="index.html">← Diferansiyel Denklemler</a>
+    </div>
+    <div class="nav-group">
+      <a class="nav-link pdf-btn" href="pdf/05_Final_Provasi.pdf" download>PDF indir</a>
+    </div>
+  </nav>
+
+<main class="notebook-sheet prova">
+<header class="sheet-header single-col"><div><span class="module-badge">Fasikül 05</span><span class="course-label">Diferansiyel Denklemler</span><h1 class="sheet-title">Final Provası</h1><p class="sheet-subtitle">Geçmiş finallerin kalıbında yazılmış iki deneme. Deneme A finalle aynı zorlukta, Deneme B bir tık zor.</p><div class="tag-row"><span class="tag teal">2 deneme</span><span class="tag teal">13 soru</span><span class="tag teal">Adım adım çözümlü</span></div></div></header>
+<nav class="side-box theory" aria-label="Bu sayfada" style="margin-bottom:18px"><span class="stitle">Bu sayfada</span><ul style="margin:4px 0;padding-left:22px;font-size:16.5px"><li><a href="#a" style="color:inherit">Deneme A: 2024 finali ayarında</a></li><li><a href="#b" style="color:inherit">Deneme B: bir tık zor</a></li><li><a href="#ca" style="color:inherit">Deneme A çözümleri</a></li><li><a href="#cb" style="color:inherit">Deneme B çözümleri</a></li></ul></nav>
+<div class="theorem-box"><span class="theorem-title">Nasıl kullanmalısın?</span>
+<ol class="solution-steps">
+<li>Süre tut: her deneme için 80 dakika.</li>
+<li>Çözümlere bakmadan bitir. Takıldığın soruda en azından yöntemin adını yaz.</li>
+<li>Kontrol ederken önce cevaba, sonra yanlış yaptığın adıma bak.</li>
+</ol>
+</div>
+<p>Bu sorular çıkmış soru değildir. 2024 ve 2025 finallerinin konu dağılımına bakılarak hazırlandı.</p>
+<div class="section-bar" id="a"><span class="sec-num">A</span>Deneme A · 80 dakika, 100 puan</div>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 1</span><span class="exam-badge exam-badge--final">25 puan</span></div>
+<p>Başlangıçta akım akmayan seri RL devresinde <span style="white-space:nowrap">$t = 0^+$'da</span> anahtar kapatılıyor. $R = 10\,\Omega$, $L = 2$ H, $V = 30$ V.</p>
+<p><strong>a)</strong> <span style="white-space:nowrap">$i(t)$'yi</span> Laplace dönüşümüyle bulunuz. <strong>b)</strong> $V_R(t)$ ve <span style="white-space:nowrap">$V_L(t)$'yi</span> bulunuz. <strong>c)</strong> İki gerilimin eşit olduğu anı bulunuz ve grafikleri çiziniz.</p>
+</article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 2</span><span class="exam-badge exam-badge--final">20 puan</span></div>
+<p>$e^{y}\,\dfrac{dy}{dx} + \dfrac2x\,e^{y} = 4x$ denkleminin genel çözümünü bulunuz. ($x > 0$)</p>
+</article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 3</span><span class="exam-badge exam-badge--final">15 puan</span></div>
+<p>$y'' - 4y' + 4y = t\,e^{2t}$, $\;y(0) = 1$, $\;y'(0) = 3$ problemini Laplace dönüşümüyle çözünüz.</p>
+</article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 4</span><span class="exam-badge exam-badge--final">20 puan</span></div>
+<p>$x^2y''' + 4xy'' + 2y' = 6x$ denkleminin genel çözümünü bulunuz. ($x > 0$)</p>
+</article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 5–8</span><span class="exam-badge exam-badge--final">4 × 5 puan</span></div>
+<p><strong>5.</strong> Hangisi ya da hangileri homojen diferansiyel denklem <strong>değildir</strong>? $\;$ I) $y' = \dfrac{x^2+y^2}{xy}$ $\;$ II) $y' = \dfrac yx + e^{y/x}$ $\;$ III) $y' = \dfrac{x + y^2}{x}$</p>
+<p><strong>6.</strong> Hangileri tam diferansiyeldir? $\;$ I) $(2xy+1)\,dx + (x^2+3y^2)\,dy = 0$ $\;$ II) $(ye^x+2x)\,dx + (e^x+\cos y)\,dy = 0$ $\;$ III) $(3x^2y+y)\,dx + (x^3+2x)\,dy = 0$</p>
+<p><strong>7.</strong> $(y''')^2 + x(y')^5 + \sin x = 0$ denkleminin mertebesi ve derecesi nedir, lineer midir?</p>
+<p><strong>8.</strong> Transfer fonksiyonu için hangileri doğrudur? $\;$ I) Uygulanan girişe göre değişir. $\;$ II) Başlangıç koşulları sıfır alınarak tanımlanır. $\;$ III) Bütün kutuplar sol yarı düzlemdeyse sistem kararlıdır. $\;$ IV) İki farklı sistemin transfer fonksiyonu aynı olamaz.</p>
+</article>
+
+<div class="section-bar" id="b"><span class="sec-num">B</span>Deneme B · 80 dakika, 100 puan</div>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 1</span><span class="exam-badge exam-badge--final">20 puan</span></div>
+<p>Seri RL devresinde $R = 6\,\Omega$, $L = 2$ H, $i(0) = 1$ A. Kaynak sabit değil: $V(t) = 12e^{-2t}$ V.</p>
+<p><strong>a)</strong> <span style="white-space:nowrap">$i(t)$'yi</span> Laplace dönüşümüyle bulunuz. <strong>b)</strong> Akımın en büyük değerini ve bu değere ulaştığı anı bulunuz.</p>
+</article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 2</span><span class="exam-badge exam-badge--final">20 puan</span></div>
+<p>$xy'' + y' - \dfrac{4y}{x} = x + \dfrac{\sin(\ln x)}{x}$ denkleminin genel çözümünü bulunuz. ($x > 0$)</p>
+</article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 3</span><span class="exam-badge exam-badge--final">25 puan</span></div>
+<p>$(y')^3 + 2y^2 = xyy'$ denklemi veriliyor.</p>
+<p><strong>a)</strong> Denklemi $x$ değişkenine göre çözünüz; genel ve aykırı çözümü bulunuz. <strong>b)</strong> $(3, 1)$ noktasından geçen <strong>bütün</strong> çözümleri bulunuz.</p>
+</article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 4</span><span class="exam-badge exam-badge--final">20 puan</span></div>
+<p>$xy' + y = x^2y^2\ln x$, $\;y(1) = \dfrac12$ problemini çözünüz.</p>
+</article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 5</span><span class="exam-badge exam-badge--final">15 puan</span></div>
+<p>Seri RLC devresinde $R = 3\,\Omega$, $L = 1$ H, $C = \dfrac12$ F; başlangıç değerleri sıfır. Çıkış kondansatör gerilimi.</p>
+<p><strong>a)</strong> $T(s) = \dfrac{V_C(s)}{V_g(s)}$'yi ve kutuplarını bulunuz, kararlılığı yorumlayınız. <strong>b)</strong> Girişe birim basamak uygulanırsa $v_C(t)$ ne olur? Doğal ve zorlanmış kısmı gösteriniz.</p>
+</article>
+
+<div class="section-bar page-break" id="ca"><span class="sec-num">A</span>Deneme A çözümleri</div>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 1</span><span class="method-badge">RL devresi, Laplace</span></div>
+<div class="solution-block">
+<ol class="solution-steps">
+<li><strong>a)</strong> Çevre denklemi $2i' + 10i = 30$. 2'ye böl: $i' + 5i = 15$. Laplace al ($i(0) = 0$):
+$$(s+5)\,I(s) = \frac{15}{s} \quad\Rightarrow\quad I(s) = \frac{15}{s(s+5)} = \frac3s - \frac{3}{s+5}$$
+$i(t) = 3(1 - e^{-5t})$ A.</li>
+<li><strong>b)</strong> $V_R = 10i = 30(1 - e^{-5t})$ V. Bobine kalan: $V_L = 30 - V_R = 30e^{-5t}$ V.</li>
+<li><strong>c)</strong> Eşitlik için $1 - e^{-5t} = e^{-5t}$, yani $e^{-5t} = \dfrac12$ ve $t = \dfrac{\ln 2}{5} \approx 0{,}139$ s. Bu anda ikisi de 15 V.</li>
+</ol>
+<div class="svg-box" style="text-align:center"><svg role="img" aria-label="V_R sıfırdan 30 V'a yükselir, V_L 30 V'tan sıfıra iner." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 220" width="430" height="220" style="width:100%;height:auto;max-width:430px"><polyline points="100.863,182 100.863,18" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="222.571,182 222.571,18" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="391.143,182 391.143,18" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="54,107.455 408,107.455" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="54,32.9091 408,32.9091" fill="none" stroke="#dce6f2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="54,182 408,182" fill="none" stroke="#12284c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><polygon points="408,182 401.072,186 401.072,178" fill="#12284c"/><polyline points="54,182 54,18" fill="none" stroke="#12284c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><polygon points="54,18 58,24.9282 50,24.9282" fill="#12284c"/><polyline points="100.863,178.5 100.863,185.5" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="100.863" y="200" text-anchor="middle" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">0,139</text><polyline points="222.571,178.5 222.571,185.5" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="222.571" y="200" text-anchor="middle" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">0,5</text><polyline points="391.143,178.5 391.143,185.5" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="391.143" y="200" text-anchor="middle" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">1</text><polyline points="50.5,107.455 57.5,107.455" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="47" y="111.455" text-anchor="end" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">15</text><polyline points="50.5,32.9091 57.5,32.9091" fill="none" stroke="#12284c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="47" y="36.9091" text-anchor="end" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">30</text><polyline points="54,182 58.2676,172.856 62.5353,164.273 66.8029,156.217 71.0705,148.654 75.3382,141.556 79.6058,134.892 83.8734,128.638 88.141,122.767 92.4087,117.256 96.6763,112.083 100.944,107.227 105.212,102.669 109.479,98.3908 113.747,94.3749 118.014,90.6052 122.282,87.0667 126.55,83.7452 130.817,80.6274 135.085,77.7009 139.353,74.9538 143.62,72.3752 147.888,69.9548 152.156,67.6827 156.423,65.5501 160.691,63.5482 164.958,61.6691 169.226,59.9053 173.494,58.2496 177.761,56.6955 182.029,55.2367 186.297,53.8673 190.564,52.5819 194.832,51.3754 199.099,50.2429 203.367,49.1798 207.635,48.1819 211.902,47.2452 216.17,46.366 220.438,45.5407 224.705,44.766 228.973,44.0388 233.241,43.3562 237.508,42.7155 241.776,42.1141 246.043,41.5495 250.311,41.0196 254.579,40.5222 258.846,40.0553 263.114,39.617 267.382,39.2056 271.649,38.8195 275.917,38.457 280.184,38.1167 284.452,37.7973 288.72,37.4975 292.987,37.2161 297.255,36.952 301.523,36.704 305.79,36.4713 310.058,36.2528 314.325,36.0478 318.593,35.8553 322.861,35.6746 327.128,35.505 331.396,35.3458 335.664,35.1963 339.931,35.056 344.199,34.9244 348.467,34.8008 352.734,34.6848 357.002,34.5759 361.269,34.4736 365.537,34.3777 369.805,34.2876 374.072,34.2031 378.34,34.1237 382.608,34.0492 386.875,33.9793 391.143,33.9137" fill="none" stroke="#1e6045" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="54,32.9091 58.2676,42.0528 62.5353,50.6358 66.8029,58.6923 71.0705,66.2547 75.3382,73.3534 79.6058,80.0167 83.8734,86.2713 88.141,92.1423 92.4087,97.6533 96.6763,102.826 100.944,107.682 105.212,112.24 109.479,116.518 113.747,120.534 118.014,124.304 122.282,127.842 126.55,131.164 130.817,134.282 135.085,137.208 139.353,139.955 143.62,142.534 147.888,144.954 152.156,147.226 156.423,149.359 160.691,151.361 164.958,153.24 169.226,155.004 173.494,156.659 177.761,158.214 182.029,159.672 186.297,161.042 190.564,162.327 194.832,163.534 199.099,164.666 203.367,165.729 207.635,166.727 211.902,167.664 216.17,168.543 220.438,169.368 224.705,170.143 228.973,170.87 233.241,171.553 237.508,172.194 241.776,172.795 246.043,173.36 250.311,173.889 254.579,174.387 258.846,174.854 263.114,175.292 267.382,175.703 271.649,176.09 275.917,176.452 280.184,176.792 284.452,177.112 288.72,177.412 292.987,177.693 297.255,177.957 301.523,178.205 305.79,178.438 310.058,178.656 314.325,178.861 318.593,179.054 322.861,179.235 327.128,179.404 331.396,179.563 335.664,179.713 339.931,179.853 344.199,179.985 348.467,180.108 352.734,180.224 357.002,180.333 361.269,180.435 365.537,180.531 369.805,180.621 374.072,180.706 378.34,180.785 382.608,180.86 386.875,180.93 391.143,180.995" fill="none" stroke="#9b2c2c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="330" y="42" text-anchor="start" font-size="13" fill="#1e6045" font-family="'Patrick Hand','Segoe Print',sans-serif">V<tspan dy="3.5" font-size="9.5">R</tspan><tspan dy="-3.5">&#8203;</tspan></text><text x="330" y="160" text-anchor="start" font-size="13" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif">V<tspan dy="3.5" font-size="9.5">L</tspan><tspan dy="-3.5">&#8203;</tspan></text><text x="408" y="212" text-anchor="end" font-size="13.5" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">t (s)</text><text x="64" y="22" text-anchor="start" font-size="13.5" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">V</text></svg><div class="svg-cap">$V_R$ sıfırdan 30 V'a yükselir, $V_L$ 30 V'tan sıfıra iner.</div></div>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$i = 3(1-e^{-5t})$ A, $\;V_R = 30(1-e^{-5t})$ V, $\;V_L = 30e^{-5t}$ V</span></div>
+</div></article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 2</span><span class="method-badge">Değişken değiştirme</span></div>
+<div class="solution-block">
+<p><strong>İpucu:</strong> $e^y\,y'$, <span style="white-space:nowrap">$e^y$'nin</span> türevidir. 2024'teki $\cos y$ sorusuyla aynı fikir.</p>
+<ol class="solution-steps">
+<li>$u = e^y$ de, $u' = e^yy'$. Denklem $u' + \dfrac2xu = 4x$ olur.</li>
+<li>İntegral çarpanı $\mu = e^{\int\frac2xdx} = x^2$. Çarp: $(x^2u)' = 4x^3$.</li>
+<li>İntegral al: $x^2u = x^4 + C$.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$e^y = x^2 + \dfrac{C}{x^2}$, yani $y = \ln\!\left(x^2 + \dfrac{C}{x^2}\right)$</span></div>
+</div></article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 3</span><span class="method-badge">Laplace, kaydırma</span></div>
+<div class="solution-block">
+<ol class="solution-steps">
+<li>Laplace al. $\mathcal{L}\{te^{2t}\} = \dfrac{1}{(s-2)^2}$:
+$$(s^2Y - s - 3) - 4(sY - 1) + 4Y = \frac{1}{(s-2)^2}$$</li>
+<li>Topla. $s^2 - 4s + 4 = (s-2)^2$ ve sağa geçenler $s + 3 - 4 = s - 1$:
+$$(s-2)^2\,Y = (s-1) + \frac{1}{(s-2)^2}$$</li>
+<li><span style="white-space:nowrap">$s - 1$'i</span> $(s-2) + 1$ diye yaz. Böylece her terim $(s-2)$ cinsinden olur:
+$$Y = \frac{1}{s-2} + \frac{1}{(s-2)^2} + \frac{1}{(s-2)^4}$$</li>
+<li>Ters Laplace. Son terim için $\dfrac{3!}{(s-2)^4} \to t^3e^{2t}$, bizde üstte 1 var, 6'ya böl.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$y(t) = \left(1 + t + \dfrac{t^3}{6}\right)e^{2t}$</span></div>
+</div>
+<div class="inline-callout inline-callout--tip"><div class="inline-callout-title">Burada takılırsan</div>
+<p>En sık hata 3. adımda olur: $\dfrac{s-1}{(s-2)^2}$ doğrudan tabloda yoktur. Payı paydadaki <span style="white-space:nowrap">$(s-2)$'ye</span> benzetmek gerekir.</p>
+</div>
+</article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 4</span><span class="method-badge">Mertebe indirme, Cauchy–Euler</span></div>
+<div class="solution-block">
+<ol class="solution-steps">
+<li>$y$ yok, $z = y'$ de: $x^2z'' + 4xz' + 2z = 6x$.</li>
+<li>$z = x^m$: $m(m-1) + 4m + 2 = (m+1)(m+2) = 0$. $\;z_h = \dfrac{c_1}{x} + \dfrac{c_2}{x^2}$.</li>
+<li>$z_p = Ax$: $4A + 2A = 6$, yani $A = 1$.</li>
+<li>İntegral al: $y = \displaystyle\int\left(\frac{c_1}{x} + \frac{c_2}{x^2} + x\right)dx$.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$y = C_1\ln x + \dfrac{C_2}{x} + \dfrac{x^2}{2} + C_3$</span></div>
+</div></article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 5–8</span><span class="method-badge">Test</span></div>
+<div class="solution-block">
+<div class="table-wrap"><table class="hand-table"><thead><tr><th>Soru</th><th>Cevap</th><th>Neden?</th></tr></thead><tbody><tr><td>5</td><td>Yalnız III</td><td>I ve II, $\dfrac yx$ cinsinden yazılabilir. III'te $\dfrac{y^2}{x}$ kalır.</td></tr>
+<tr><td>6</td><td>I ve II</td><td>I: ikisi de $2x$. II: ikisi de $e^x$. III: $3x^2+1 \ne 3x^2+2$.</td></tr>
+<tr><td>7</td><td>3. mertebe, 2. derece, lineer değil</td><td>En yüksek türev $y'''$, onun üssü 2. <span style="white-space:nowrap">$y'$'nün</span> 5. kuvveti dereceyi etkilemez; dereceye yalnız en yüksek türevin üssü bakar.</td></tr>
+<tr><td>8</td><td>II ve III</td><td>Transfer fonksiyonu girişe bağlı değildir; farklı sistemlerinki aynı olabilir.</td></tr>
+</tbody></table></div>
+</div></article>
+
+<div class="section-bar" id="cb"><span class="sec-num">B</span>Deneme B çözümleri</div>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 1</span><span class="method-badge">Değişken kaynaklı RL</span></div>
+<div class="solution-block">
+<ol class="solution-steps">
+<li><strong>a)</strong> $2i' + 6i = 12e^{-2t}$, yani $i' + 3i = 6e^{-2t}$. Laplace al, <span style="white-space:nowrap">$i(0) = 1$'i</span> unutma:
+$$(s+3)\,I - 1 = \frac{6}{s+2} \quad\Rightarrow\quad I = \frac{6}{(s+2)(s+3)} + \frac{1}{s+3}$$</li>
+<li>Basit kesir: $\dfrac{6}{(s+2)(s+3)} = \dfrac{6}{s+2} - \dfrac{6}{s+3}$. Topla: $I = \dfrac{6}{s+2} - \dfrac{5}{s+3}$.</li>
+<li><strong>b)</strong> En büyük değerde $i' = 0$: $-12e^{-2t} + 15e^{-3t} = 0$, yani $e^{t} = \dfrac{15}{12} = \dfrac54$.</li>
+<li>$t = \ln\dfrac54 \approx 0{,}223$ s. Yerine koy: $i = 6\cdot\dfrac{16}{25} - 5\cdot\dfrac{64}{125} = 3{,}84 - 2{,}56$.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$i(t) = 6e^{-2t} - 5e^{-3t}$ A, $\;i_{\max} = 1{,}28$ A</span></div>
+<p>Kontrol: $i(0) = 1$ ✓. Kaynak söndüğü için bu kez daimi akım yoktur, $i \to 0$. ✓</p>
+</div></article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 2</span><span class="method-badge">Cauchy–Euler, ortak terimli</span></div>
+<div class="solution-block">
+<ol class="solution-steps">
+<li>$x$ ile çarp: $x^2y'' + xy' - 4y = x^2 + \sin(\ln x)$.</li>
+<li>$x = e^t$: $\;(\ddot y - \dot y) + \dot y - 4y = e^{2t} + \sin t$, yani $\ddot y - 4y = e^{2t} + \sin t$.</li>
+<li>$r = \pm2$: $\;y_h = c_1e^{2t} + c_2e^{-2t}$.</li>
+<li><strong>$e^{2t}$ zaten <span style="white-space:nowrap">$y_h$'de</span> var.</strong> Tahmini $t$ ile çarp: $y_p = Ate^{2t}$. $\ddot y_p = (4At + 4A)e^{2t}$, yerine koyunca $4A = 1$.</li>
+<li>$\sin t$ için $y_p = B\sin t$: $-B - 4B = 1$, yani $B = -\dfrac15$.</li>
+<li><span style="white-space:nowrap">$x$'e</span> dön: $e^{2t} = x^2$, $t = \ln x$.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$y = c_1x^2 + \dfrac{c_2}{x^2} + \dfrac{x^2\ln x}{4} - \dfrac{\sin(\ln x)}{5}$</span></div>
+</div>
+<div class="inline-callout inline-callout--tip"><div class="inline-callout-title">2025 sorusundan farkı</div>
+<p>Orada sağ taraf $y_h$ ile çakışmıyordu. Burada çakışıyor; $t$ ile çarpma adımı atlanırsa $0 = 1$ gibi imkânsız bir eşitlik çıkar.</p>
+</div>
+</article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 3</span><span class="method-badge">x'e göre çözme, aykırı çözüm</span></div>
+<div class="solution-block">
+<ol class="solution-steps">
+<li><strong>a)</strong> $p = y'$ ile <span style="white-space:nowrap">$x$'i</span> yalnız bırak (<span style="white-space:nowrap">$yp$'ye</span> böl): $\;x = \dfrac{p^2}{y} + \dfrac{2y}{p}$.</li>
+<li><span style="white-space:nowrap">$y$'ye</span> göre türev al. Sol taraf $\dfrac1p$:
+$$\frac1p = \frac{2p}{y}\frac{dp}{dy} - \frac{p^2}{y^2} + \frac2p - \frac{2y}{p^2}\frac{dp}{dy}$$</li>
+<li>Topla. <span style="white-space:nowrap">$\dfrac{dp}{dy}$'li</span> terimler $\dfrac{2(p^3-y^2)}{p^2y}$, kalanlar $-\dfrac{p^3-y^2}{py^2}$ verir:
+$$(p^3 - y^2)\left(\frac{2}{p^2y}\frac{dp}{dy} - \frac{1}{py^2}\right) = 0$$</li>
+<li><strong>Genel:</strong> $\dfrac{dp}{p} = \dfrac{dy}{2y}$, yani $p^2 = Cy$. 1. adımda yerine koy: $x - C = \dfrac{2y}{p}$. Kare al: $(x-C)^2 = \dfrac{4y^2}{Cy} = \dfrac{4y}{C}$.</li>
+<li><strong>Aykırı:</strong> $p^3 = y^2$. O zaman $\dfrac{p^2}{y} = \dfrac{p^3}{yp} = \dfrac yp$ ve $x = \dfrac{3y}{p}$. $p = \dfrac{3y}{x}$'i <span style="white-space:nowrap">$p^3 = y^2$'ye</span> koy: $y = \dfrac{x^3}{27}$.</li>
+<li><strong>b)</strong> Genel çözümde $x = 3$, $y = 1$: $\;C(3-C)^2 = 4$, yani $C^3 - 6C^2 + 9C - 4 = (C-1)^2(C-4) = 0$. $\;C = 1$ veya $C = 4$.</li>
+<li>Aykırı çözümü de dene: $\dfrac{3^3}{27} = 1$. O da bu noktadan geçiyor.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">Genel: $4y = C(x-C)^2$, aykırı: $y = \dfrac{x^3}{27}$. <span style="white-space:nowrap">$(3,1)$'den</span> geçenler: $y = \dfrac{(x-1)^2}{4}$, $\;y = (x-4)^2$, $\;y = \dfrac{x^3}{27}$</span></div>
+</div></article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 4</span><span class="method-badge">Bernoulli, n = 2</span></div>
+<div class="solution-block">
+<ol class="solution-steps">
+<li><span style="white-space:nowrap">$x$'e</span> böl: $y' + \dfrac yx = xy^2\ln x$. Sağda $y^2$ var: Bernoulli, $u = y^{-1}$.</li>
+<li><span style="white-space:nowrap">$y^2$'ye</span> böl. $u' = -y^{-2}y'$ olduğundan $-u' + \dfrac ux = x\ln x$, yani $u' - \dfrac ux = -x\ln x$.</li>
+<li>$\mu = e^{-\int\frac{dx}{x}} = \dfrac1x$. Çarp: $\left(\dfrac ux\right)' = -\ln x$.</li>
+<li>$\int\ln x\,dx = x\ln x - x$ (kısmi integrasyon). O hâlde $\dfrac ux = x - x\ln x + C$ ve $u = x^2 - x^2\ln x + Cx$.</li>
+<li>$y(1) = \dfrac12$ için $u(1) = 2$: $\;1 - 0 + C = 2$, yani $C = 1$.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$y = \dfrac{1}{x + x^2 - x^2\ln x}$</span></div>
+</div></article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 5</span><span class="method-badge">Transfer fonksiyonu</span></div>
+<div class="solution-block">
+<ol class="solution-steps">
+<li><strong>a)</strong> Seri RLC için $T(s) = \dfrac{1/LC}{s^2 + \frac RLs + \frac{1}{LC}} = \dfrac{2}{s^2 + 3s + 2} = \dfrac{2}{(s+1)(s+2)}$.</li>
+<li>Kutuplar $-1$ ve $-2$. İkisi de solda: <strong>kararlı</strong>. Reel oldukları için salınım yok.</li>
+<li><strong>b)</strong> $V_C(s) = \dfrac1s\,T(s)$. Basit kesirler:
+$$\frac{2}{s(s+1)(s+2)} = \frac1s - \frac{2}{s+1} + \frac{1}{s+2}$$</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$v_C(t) = \underbrace{1}_{\text{zorlanmış}}\;\underbrace{-\,2e^{-t} + e^{-2t}}_{\text{doğal}}$ V</span></div>
+<p>Kontrol: $v_C(0) = 1 - 2 + 1 = 0$ ✓.</p>
+</div></article>
+<footer class="sheet-footer"><span>Diferansiyel Denklemler · Fasikül 05</span><span>Özgün prova soruları</span></footer>
+
+  </main>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+</body>
+</html>

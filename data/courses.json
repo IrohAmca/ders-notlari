@@ -1,7 +1,7 @@
 {
   "siteTitle": "Ders Notları Portalı",
   "siteSubtitle": "Defter düzeninde hazırlanmış HTML ders notları ve indirilebilir PDF çalışma paketleri.",
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-01",
   "sharedResources": [],
   "courses": [
     {
@@ -11,14 +11,15 @@
       "subtitle": "8–13. haftaların ders anlatımları, sağ kenarda sezgisel mini notlar, adım adım çözümlü sorular ve formül özetleri.",
       "accent": "navy",
       "badge": "6 Hafta",
-      "stats": "6 hafta · 28 konu · 24 soru",
+      "stats": "6 hafta · 28 konu · 24 soru · final provası",
       "path": "courses/sinyaller/index.html",
       "resources": [],
       "tags": [
         "LTI Sistemler",
         "Konvolüsyon",
         "Fourier Serisi",
-        "CTFT"
+        "CTFT",
+        "Final Provası"
       ],
       "items": [
         {
@@ -74,6 +75,15 @@
           "meta": "5 konu · 5 soru",
           "html": "courses/sinyaller/hafta-13.html",
           "pdf": "courses/sinyaller/pdf/hafta-13.pdf"
+        },
+        {
+          "id": "final-provasi",
+          "label": "Prova",
+          "title": "Final Provası",
+          "description": "Derste çözülen sorular temel alınarak yazılmış iki özgün deneme: konvolüsyon, LTI sistemler, Fourier serisi ve dönüşümü. Çözümleriyle.",
+          "meta": "2 deneme · 12 soru",
+          "html": "courses/sinyaller/final-provasi.html",
+          "pdf": "courses/sinyaller/pdf/final-provasi.pdf"
         }
       ]
     },
@@ -83,8 +93,8 @@
       "code": "Konu & Çözümler",
       "subtitle": "Diyot, Zener, BJT AC analizi, h-parametreleri, kaskad yükselteçler, FET ve çıkmış sınav soru çözümleri.",
       "accent": "brown",
-      "badge": "3 Fasikül",
-      "stats": "2 konu anlatımı · 1 soru çözümü",
+      "badge": "4 Fasikül",
+      "stats": "2 konu anlatımı · 1 soru çözümü · final provası",
       "path": "courses/elektronik-1/index.html",
       "resources": [],
       "tags": [
@@ -92,7 +102,8 @@
         "BJT AC Analizi",
         "h-Parametre",
         "Kaskad & FET",
-        "Çıkmış Sorular"
+        "Çıkmış Sorular",
+        "Final Provası"
       ],
       "items": [
         {
@@ -121,6 +132,15 @@
           "meta": "Çözümlü sorular",
           "html": "courses/elektronik-1/03_Cikmis_Final_ve_Vize_Sorulari_Cozumleri.html",
           "pdf": "courses/elektronik-1/pdf/03_Cikmis_Final_ve_Vize_Sorulari_Cozumleri.pdf"
+        },
+        {
+          "id": "04_Final_Provasi",
+          "label": "Fasikül 04",
+          "title": "Final Provası",
+          "description": "2015 ve 2024 finallerinin kalıbında iki özgün deneme: diyot, BJT, JFET ve iki katlı yükselteç. Devre şemaları ve çözümleriyle.",
+          "meta": "2 deneme · 8 soru",
+          "html": "courses/elektronik-1/04_Final_Provasi.html",
+          "pdf": "courses/elektronik-1/pdf/04_Final_Provasi.pdf"
         }
       ]
     },
@@ -130,8 +150,8 @@
       "code": "Konu & Çözümler",
       "subtitle": "Yüksek mertebe, BKK, Legendre, Laplace dönüşümleri, devre çözümleri, transfer fonksiyonu, akciğer RC modeli ve çıkmış vize/final çözümleri.",
       "accent": "navy",
-      "badge": "4 Fasikül",
-      "stats": "2 konu anlatımı · 2 sınav çözümü",
+      "badge": "5 Fasikül",
+      "stats": "2 konu anlatımı · 2 sınav çözümü · final provası",
       "path": "courses/diferansiyel-denklemler/index.html",
       "resources": [],
       "tags": [
@@ -139,7 +159,8 @@
         "Legendre",
         "Laplace & Devreler",
         "Transfer Fonksiyonu",
-        "Çıkmış Vize & Final"
+        "Çıkmış Vize & Final",
+        "Final Provası"
       ],
       "items": [
         {
@@ -177,6 +198,15 @@
           "meta": "2024 & 2025 Final + Fen Fak MAT 221",
           "html": "courses/diferansiyel-denklemler/04_Cikmis_Final_Sorulari_ve_Cozumleri.html",
           "pdf": "courses/diferansiyel-denklemler/pdf/04_Cikmis_Final_Sorulari_ve_Cozumleri.pdf"
+        },
+        {
+          "id": "05_Final_Provasi",
+          "label": "Fasikül 05",
+          "title": "Final Provası",
+          "description": "Geçmiş finallerin kalıbında yazılmış iki özgün deneme: biri finalle aynı zorlukta, biri bir tık zor. Çözümleri adım adım.",
+          "meta": "2 deneme · 13 soru",
+          "html": "courses/diferansiyel-denklemler/05_Final_Provasi.html",
+          "pdf": "courses/diferansiyel-denklemler/pdf/05_Final_Provasi.pdf"
         }
       ]
     },
