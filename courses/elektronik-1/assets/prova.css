@@ -467,3 +467,22 @@
   .prova .sheet-footer { display: none; }
   .prova .solution-block .svg-box svg { max-height: 200px; }
 }
+
+/* Konu anlatımı sayfaları (aynı kutular + kenar notlu düzen) */
+.ders .side-box { font-size: 16.5px; margin: 10px 0; }
+.ders .note-row { grid-template-columns: minmax(0, 1fr) var(--margin-col-width); }
+.ders .svg-box { text-align: center; }
+.ders .svg-box svg { max-width: 100%; height: auto; }
+/* gizli MathML kopyasi sayfayi genisletmesin */
+.ders .katex { position: relative; }
+.ders .figrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 10px; align-items: start; }
+.ders .figrow .svg-box { margin: 6px 0; }
+.ders .answer-highlight { overflow-x: auto; }
+.ders code { font-size: .9em; padding: 0 4px; background: rgba(18, 40, 76, .07); border-radius: 4px; }
+@media screen and (max-width: 860px) { .ders .note-row { grid-template-columns: minmax(0, 1fr); } }
+@media print {
+  .ders .side-box, .ders .formula-box, .ders .theorem-box, .ders .margin-note { break-inside: avoid; }
+    .ders .question-card > .svg-box svg, .ders .figrow svg { max-height: 190px; }
+  .ders .question-card { break-inside: auto; }
+  .ders .topic-heading-wrap, .ders .question-statement { break-after: avoid; }
+}

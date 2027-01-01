@@ -25,8 +25,8 @@
         {
           "id": "hafta-08",
           "label": "Hafta 8",
-          "title": "LZD (LTI) Sistemler ve Ayrık Zamanlı Konvolüsyon",
-          "description": "Dirak ayrışımı, impuls yanıtı, süperpozisyonla çıkış hesabı ve grafiksel konvolüsyon yöntemi.",
+          "title": "LTI Sistemler ve Ayrık Zamanlı Konvolüsyon",
+          "description": "Bir dürtüye verilen cevaptan her girişe verilecek cevabı bulma: impuls yanıtı ve konvolüsyon toplamı.",
           "meta": "4 konu · 5 soru",
           "html": "courses/sinyaller/hafta-08.html",
           "pdf": "courses/sinyaller/pdf/hafta-08.pdf"
@@ -34,17 +34,17 @@
         {
           "id": "hafta-09",
           "label": "Hafta 9",
-          "title": "Sürekli Zamanlı Konvolüsyon ve LTI Sistemlerin Özellikleri",
-          "description": "Grafiksel konvolüsyon integrali, çakışma durumları, dürtü özelliği ve paralel bağlantıda eşdeğer impuls yanıtı.",
-          "meta": "3 konu · 2 soru",
+          "title": "Sürekli Zamanlı Konvolüsyon",
+          "description": "Konvolüsyon integrali, çakışma sınırlarını bulma ve LTI sistemlerin özellikleri.",
+          "meta": "3 konu · 1 soru + ödev",
           "html": "courses/sinyaller/hafta-09.html",
           "pdf": "courses/sinyaller/pdf/hafta-09.pdf"
         },
         {
           "id": "hafta-10",
           "label": "Hafta 10",
-          "title": "LTI Sistemlerin Özellikleri ve Bağlantı Yapıları",
-          "description": "Konvolüsyonun yer değişme, dağılma ve birleşme özellikleri; paralel ve seri bağlantılar ile dürtü fonksiyonu (Dirac) özelliği.",
+          "title": "LTI Sistemlerin Bağlanması",
+          "description": "Paralel ve seri bağlı sistemleri tek sisteme indirme, iki sonsuz işaretin konvolüsyonu.",
           "meta": "5 konu · 4 soru",
           "html": "courses/sinyaller/hafta-10.html",
           "pdf": "courses/sinyaller/pdf/hafta-10.pdf"
@@ -52,8 +52,8 @@
         {
           "id": "hafta-11",
           "label": "Hafta 11",
-          "title": "Periyodik Sinyallerin Fourier Serisi Gösterimi",
-          "description": "Dikgen fonksiyonlar, vektör analojisi, kompleks üstel Fourier serisi, kare dalganın katsayıları, spektrum çizimi ve MATLAB doğrulaması.",
+          "title": "Fourier Serisi",
+          "description": "Periyodik işareti salınımların toplamı olarak yazma: Fourier katsayıları, kare dalga ve spektrum.",
           "meta": "4 konu · 2 soru",
           "html": "courses/sinyaller/hafta-11.html",
           "pdf": "courses/sinyaller/pdf/hafta-11.pdf"
@@ -61,17 +61,17 @@
         {
           "id": "hafta-12",
           "label": "Hafta 12",
-          "title": "Fourier Serileri: Dirichlet Şartları ve Özellikler",
-          "description": "Doğrusallık, zaman kaydırma, türev/integral özellikleri, tarak fonksiyonu ve harmonik spektrumu.",
-          "meta": "7 konu · 6 soru",
+          "title": "Fourier Serisinin Özellikleri",
+          "description": "İntegral almadan katsayı bulma: toplama, kaydırma, türev ve integral özellikleri.",
+          "meta": "7 konu · 6 soru + ödev",
           "html": "courses/sinyaller/hafta-12.html",
           "pdf": "courses/sinyaller/pdf/hafta-12.pdf"
         },
         {
           "id": "hafta-13",
           "label": "Hafta 13",
-          "title": "Sürekli Zamanlı Fourier Dönüşümü (CTFT)",
-          "description": "Periyodikten periyodik olmayana geçiş, analiz/sentez denklemleri, yakınsama şartları ve temel dönüşüm çiftleri.",
+          "title": "Fourier Dönüşümü",
+          "description": "Periyodik olmayan işaretlerin frekansları: seriden dönüşüme geçiş ve beş temel dönüşüm.",
           "meta": "5 konu · 5 soru",
           "html": "courses/sinyaller/hafta-13.html",
           "pdf": "courses/sinyaller/pdf/hafta-13.pdf"
@@ -109,7 +109,7 @@
         {
           "id": "01_Konu_Anlatimi_Diyot_Zener_ve_BJT_AC",
           "label": "Fasikül 01",
-          "title": "Diyot, Zener ve BJT AC Analizi",
+          "title": "Diyot, Zener ve BJT",
           "description": "Diyot devreleri, Zener regülatör analizi ve BJT küçük sinyal AC eşdeğer devre konu anlatımı.",
           "meta": "Konu anlatımı",
           "html": "courses/elektronik-1/01_Konu_Anlatimi_Diyot_Zener_ve_BJT_AC.html",
@@ -127,7 +127,7 @@
         {
           "id": "03_Cikmis_Final_ve_Vize_Sorulari_Cozumleri",
           "label": "Fasikül 03",
-          "title": "Çıkmış Final ve Vize Soruları Çözümleri",
+          "title": "Çıkmış Final ve Vize Soruları",
           "description": "Geçmiş final ve vize sorularının adım adım çözümleri, devre şemaları ve kontrol notları.",
           "meta": "Çözümlü sorular",
           "html": "courses/elektronik-1/03_Cikmis_Final_ve_Vize_Sorulari_Cozumleri.html",
