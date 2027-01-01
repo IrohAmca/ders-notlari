@@ -25,345 +25,439 @@
   </nav>
 
   <main class="notebook-sheet">
-    <header class="cover">
-      <span class="module-badge">Fasikül 01</span>
-      <span class="course-label">Diferansiyel Denklemler</span>
-      <h1>Yüksek Mertebe, BKK, Legendre ve Vize Çözümleri</h1>
-      <p class="sub">Video 17, 18, 19 ve 22 ders kayıtlarının adım adım defter notu; tüm örnekler, ödev çözümleri, 11 vize sorusu ve tahta/dil sürçmesi düzeltmeleri.</p>
-      <div class="tag-row">
-        <span class="tag teal">Video 17 · Homojen (3 Kök)</span>
-        <span class="tag teal">Video 18–19 · Belirsiz Katsayılar</span>
-        <span class="tag brown">Video 22 · Legendre</span>
-        <span class="tag">11 Vize Sorusu</span>
-      </div>
-    </header>
+<header class="sheet-header single-col"><div><span class="module-badge">Fasikül 01</span><span class="course-label">Diferansiyel Denklemler</span><h1 class="sheet-title">Yüksek Mertebe, BKK, Legendre ve Vize Çözümleri</h1><p class="sheet-subtitle">Her konu aynı sırayla ilerliyor: önce işin mantığı, sonra izlenecek adımlar, sonra hocanın çözdüğü örnekler.</p><div class="tag-row"><span class="tag teal">Sabit katsayılı denklemler</span><span class="tag teal">Belirsiz katsayılar</span><span class="tag brown">Legendre</span><span class="tag ">11 vize sorusu</span></div></div></header>
+<nav class="side-box theory" aria-label="Bu sayfada" style="margin-bottom:18px"><span class="stitle">Bu sayfada</span><ol style="margin:4px 0;padding-left:22px;font-size:16.5px"><li><a href="#homojen" style="color:inherit">Sağ tarafı sıfır olan denklemler (Video 17)</a></li><li><a href="#bkk" style="color:inherit">Sağ tarafı sıfır olmayan denklemler: belirsiz katsayılar (Video 18–19)</a></li><li><a href="#legendre" style="color:inherit">Legendre denklemleri (Video 22)</a></li><li><a href="#vize" style="color:inherit">Hocanın derste çözdüğü 11 vize sorusu (Video 22)</a></li></ol></nav>
 
-    <!-- =================================================================== -->
-    <!-- BÖLÜM 1: VİDEO 17                                                   -->
-    <!-- =================================================================== -->
-    <div class="section-bar"><span class="sec-num">01</span>Video 17 (62:57) — Yüksek Mertebeden Sabit Katsayılı Lineer Homojen Denklemler</div>
+<div class="section-bar" id="homojen"><span class="sec-num">01</span>Sağ tarafı sıfır olan (homojen) denklemler</div>
+<div class="note-row"><div class="main-col">
+<div class="side-box intuition" style="font-size:16.5px;margin:10px 0"><span class="stitle">Önce fikir</span>
+<p>$y'' - 4y' + 3y = 0$ gibi bir denklem bize şunu söylüyor: <span style="white-space:nowrap">$y$'yi</span>, <span style="white-space:nowrap">$y'$'nü</span> ve <span style="white-space:nowrap">$y''$'nü</span> belli sayılarla çarpıp toplayınca sonuç hep sıfır olmalı. Bunun olabilmesi için <span style="white-space:nowrap">$y$'nin</span> türevi kendisine benzemeli. Türevi alınınca biçimi değişmeyen fonksiyon ise <span style="white-space:nowrap">$e^{mx}$'tir</span>; türevi yalnızca $m$ katına çıkar.</p>
+<p>Bu yüzden $y = e^{mx}$ deneriz. Yerine koyunca $(m^2 - 4m + 3)e^{mx} = 0$ kalır. $e^{mx}$ hiçbir zaman sıfır olmadığı için parantezin içi sıfır olmalıdır. Böylece türevli bir denklem, köklerini bulacağımız sıradan bir polinoma dönüşür. Bu polinoma <strong>karakteristik denklem</strong> denir.</p>
+</div>
 
-    <div class="card long">
-      <div class="col-main">
-        <h3>Teori: Operatör, Wronski ve 3 Kök Durumu</h3>
-        <p>Türev operatörü $D = \dfrac{d}{dx}$ olmak üzere $n$. mertebeden sabit katsayılı lineer diferansiyel denklem:</p>
-        <div class="eq-block">
-          $$L(D)y = \left(a_n D^n + a_{n-1} D^{n-1} + \dots + a_1 D + a_0\right)y = Q(x)$$
-        </div>
-        <ul>
-          <li>$Q(x) = 0$ ise denklem <strong>homojen</strong>, $Q(x) \ne 0$ ise <strong>homojen olmayan</strong>dır.</li>
-          <li><strong>Wronski determinantı</strong> $W(y_1, y_2, \dots, y_n)$: Çözümlerin lineer bağımsızlığını test eder. $W = 0 \implies$ lineer bağımlı; $W \ne 0 \implies$ lineer bağımsız.</li>
-        </ul>
+<div class="theorem-box"><span class="theorem-title">Nasıl çözülür?</span>
+<ol class="solution-steps">
+<li>Her türevin yerine aynı dereceden $m$ yaz: $y'' \to m^2$, $\;y' \to m$, $\;y \to 1$.</li>
+<li>Çıkan polinomun köklerini bul.</li>
+<li>Köklerin türüne göre aşağıdaki tablodan çözümü yaz.</li>
+<li>Soruda $y(0)$, $y'(0)$ gibi değerler verilmişse sabitleri bunlarla bul.</li>
+</ol>
+</div>
+<div class="table-wrap"><table class="hand-table"><thead><tr><th>Kökler nasıl?</th><th>Çözüme ne yazılır?</th><th>Neden?</th></tr></thead><tbody><tr><td><strong>Hepsi farklı ve reel</strong> $m_1, m_2, \dots$</td><td>$C_1e^{m_1x} + C_2e^{m_2x} + \dots$</td><td>Her kök ayrı bir çözüm verir; hepsi toplanır.</td></tr>
+<tr><td><strong>Aynı kök $k$ kez tekrar ediyor</strong></td><td>$(C_1 + C_2x + \dots + C_kx^{k-1})\,e^{mx}$</td><td><span style="white-space:nowrap">$e^{mx}$'i</span> $k$ kez yazmak yeni bir şey katmaz. Her tekrarı $x$ ile çarparak farklı bir çözüm elde ederiz.</td></tr>
+<tr><td><strong>Karmaşık</strong> $a \pm ib$</td><td>$e^{ax}(C_1\cos bx + C_2\sin bx)$</td><td>Reel kısım $a$ üstele, sanal kısım $b$ sinüs ve kosinüsün içine gider.</td></tr>
+</tbody></table></div>
+<p>Karmaşık kök çifti de $k$ kez tekrar ediyorsa iki kural birleşir: hem <span style="white-space:nowrap">$\cos bx$'in</span> hem <span style="white-space:nowrap">$\sin bx$'in</span> önüne $(C_1 + C_2x + \dots + C_kx^{k-1})$ biçiminde, sabitleri ayrı birer polinom gelir.</p>
+</div><aside class="margin-col">
+<div class="margin-note margin-note--tip"><div class="margin-note-label">Kaç sabit olmalı?</div>
+<p>Denklem kaçıncı mertebeden (en yüksek türev kaçıncıysa) ise çözümde o kadar $C$ bulunur. 3. mertebe denklemde 3 tane $C$ yoksa bir kökü unutmuşsundur.</p>
+</div>
+<div class="margin-note margin-note--warning"><div class="margin-note-label">Başlangıç mı, sınır mı?</div>
+<p>Hoca bu ayrımı sık soruyor.</p>
+<p>Bütün koşullar <strong>aynı noktada</strong> verilmişse: <strong>başlangıç değer problemi</strong>. Noktanın $0$ olması gerekmez.</p>
+<p>Koşullar <strong>farklı noktalarda</strong> verilmişse: <strong>sınır değer problemi</strong>.</p>
+</div>
+</aside></div>
 
-        <div class="theorem-box">
-          <span class="theorem-title">Karakteristik Denklem $L(m) = 0$ için 3 Kök Durumu</span>
-          <ol>
-            <li><strong>Farklı reel kökler ($m_1, m_2, \dots, m_n$):</strong>
-              $$y(x) = C_1 e^{m_1 x} + C_2 e^{m_2 x} + \dots + C_n e^{m_n x}$$
-            </li>
-            <li><strong>Katlı reel kök ($m$ kökü $k$ katlıysa):</strong>
-              $$y_{\text{katlı}}(x) = (C_1 + C_2 x + C_3 x^2 + \dots + C_k x^{k-1}) e^{mx}$$
-            </li>
-            <li><strong>Karmaşık eşlenik kökler ($a \pm ib$):</strong>
-              <ul>
-                <li>Tekil çift: $y(x) = e^{ax}(C_1\cos bx + C_2\sin bx)$</li>
-                <li>$k$ katlı çift: $e^{ax}\bigl[(C_1 + C_2 x + \dots + C_k x^{k-1})\cos bx + (C_{k+1} + \dots + C_{2k} x^{k-1})\sin bx\bigr]$</li>
-              </ul>
-            </li>
-          </ol>
-        </div>
-      </div>
-      <div class="col-side">
-        <div class="margin-note margin-note--warning">
-          <span class="margin-note-kind">Sınav Tuzağı</span>
-          <div class="margin-note-label">Başlangıç Değer vs Sınır Değer</div>
-          <p>Verilen koşullar (fonksiyon ve türevleri) <strong>tek bir $x_0$ noktasında</strong> verilmişse <strong>Başlangıç Değer Problemi</strong>dir ($x_0$'ın $0$ olması şart değildir!). Farklı $x$ noktalarında verilmişse <strong>Sınır Değer Problemi</strong> olur.</p>
-        </div>
-        <div class="side-box theory">
-          <span class="stitle">Hızlı Kontrol</span>
-          <p>$n$. mertebe bir homojen denklemin genel çözümünde her zaman tam $n$ tane keyfi sabit ($C_1, \dots, C_n$) bulunur.</p>
-        </div>
-      </div>
-    </div>
+<div class="note-row"><div class="main-col">
+<div class="topic-heading-wrap" style="margin-top:20px"><h2 class="topic-title">İki kavram: operatör ve Wronski</h2></div>
+<p><strong>$D$ operatörü</strong>, “türevini al” demenin kısa yazımıdır: $D = \dfrac{d}{dx}$. Örneğin $(D^2 - 4D + 13)y = 0$ ile $y'' - 4y' + 13y = 0$ aynı denklemdir. Genel yazımı şöyledir:</p>
+<div class="eq-block">$$L(D)\,y = (a_nD^n + a_{n-1}D^{n-1} + \dots + a_1D + a_0)\,y = Q(x)$$</div>
+<p>Sağ taraf $Q(x) = 0$ ise denklem <strong>homojen</strong>, değilse <strong>homojen olmayan</strong> denklemdir.</p>
+<p><strong>Wronski determinantı</strong> ($W$), elimizdeki çözümlerin gerçekten birbirinden farklı olup olmadığını test eder. Biri diğerlerinin toplamı ya da katı olarak yazılabiliyorsa o çözüm yeni bilgi taşımaz; buna <strong>lineer bağımlılık</strong> denir.</p>
+<ul class="solution-steps">
+<li>$W \ne 0$ ise çözümler lineer <strong>bağımsız</strong>dır, hepsi kullanılır.</li>
+<li>$W = 0$ ise derste kullandığımız kurala göre çözümler lineer <strong>bağımlı</strong>dır.</li>
+</ul>
+</div><aside class="margin-col">
+<div class="margin-note margin-note--theory"><div class="margin-note-label">W nasıl kurulur?</div>
+<p>İlk satıra fonksiyonları, altına birinci türevlerini, onun altına ikinci türevlerini yaz ve determinantı al. Örneği bu sayfadaki 11. vize sorusunda.</p>
+</div>
+</aside></div>
 
-    <div class="card single">
-      <h3>Video 17 — Çözümlü Örnekler (7 Adet)</h3>
+<div class="topic-heading-wrap" style="margin-top:20px"><h2 class="topic-title">Örnekler: farklı reel kökler</h2></div>
+<article class="question-card"><div class="question-header"><span class="question-badge">Örnek 1</span><span class="method-badge">Farklı reel kökler</span></div>
+<p class="question-statement">$y'' - 4y' + 3y = 0$</p>
+<div class="solution-block">
+<ol class="solution-steps">
+<li>Türevlerin yerine $m$ yaz: $m^2 - 4m + 3 = 0$.</li>
+<li>Çarpanlarına ayır: $(m-3)(m-1) = 0$. Kökler $m_1 = 3$ ve $m_2 = 1$.</li>
+<li>Kökler farklı ve reel, her biri için bir üstel yaz.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$y(x) = C_1e^{3x} + C_2e^{x}$</span></div>
+</div></article>
 
-      <h4>Örnek 1 (Durum 1 — Farklı reel kökler)</h4>
-      <div class="eq-block">
-        $$y'' - 4y' + 3y = 0 \implies m^2 - 4m + 3 = (m-3)(m-1) = 0 \implies m_1 = 3,\; m_2 = 1$$
-      </div>
-      <p><span class="hl">Çözüm:</span> $y(x) = C_1 e^{3x} + C_2 e^x$</p>
+<article class="question-card"><div class="question-header"><span class="question-badge">Örnek 2</span><span class="method-badge">Başlangıç değerleri verilmiş</span></div>
+<p class="question-statement">$y'' - y' - 12y = 0,\quad y(0) = 3,\; y'(0) = 5$</p>
+<div class="solution-block">
+<ol class="solution-steps">
+<li><strong>Kökler:</strong> $m^2 - m - 12 = (m-4)(m+3) = 0$, yani $m_1 = 4$ ve $m_2 = -3$.</li>
+<li><strong>Genel çözüm:</strong> $y(x) = C_1e^{4x} + C_2e^{-3x}$.</li>
+<li><strong>Türevini al</strong>, çünkü $y'(0)$ da verilmiş: $y'(x) = 4C_1e^{4x} - 3C_2e^{-3x}$.</li>
+<li><strong>$x = 0$ koy.</strong> $e^0 = 1$ olduğundan üsteller kaybolur:
+$$C_1 + C_2 = 3, \qquad 4C_1 - 3C_2 = 5$$</li>
+<li><strong>İki denklemi çöz.</strong> Birinciyi 3 ile çarpıp ikinciye ekle: $7C_1 = 14$. Buradan $C_1 = 2$ ve $C_2 = 1$.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$y(x) = 2e^{4x} + e^{-3x}$</span></div>
+<p>Kontrol: $y(0) = 2 + 1 = 3$ ve $y'(0) = 8 - 3 = 5$. ✓</p>
+</div></article>
 
-      <h4>Örnek 2 (Durum 1 — Başlangıç değer problemi)</h4>
-      <p><strong>Soru:</strong> $y'' - y' - 12y = 0,\quad y(0)=3,\; y'(0)=5$</p>
-      <ol>
-        <li>Karakteristik denklem: $m^2 - m - 12 = (m-4)(m+3) = 0 \implies m_1 = 4,\; m_2 = -3$.</li>
-        <li>Genel çözüm: $y(x) = C_1 e^{4x} + C_2 e^{-3x}$, türevi: $y'(x) = 4C_1 e^{4x} - 3C_2 e^{-3x}$.</li>
-        <li>Başlangıç koşulları: $C_1 + C_2 = 3$ ve $4C_1 - 3C_2 = 5 \implies C_1 = 2,\; C_2 = 1$.</li>
-      </ol>
-      <p><span class="hl">Özel Çözüm:</span> $y(x) = 2e^{4x} + e^{-3x}$ &nbsp;<small>(Sağlama: $y(0)=2+1=3$, $y'(0)=8-3=5$ ✓)</small></p>
+<article class="question-card"><div class="question-header"><span class="question-badge">Örnek 7</span><span class="method-badge">Köklerden biri sıfır</span></div>
+<p class="question-statement">$y''' + y'' - 2y' = 0,\quad y(0) = 9,\; y'(0) = 0,\; y''(0) = 12$</p>
+<div class="solution-block">
+<ol class="solution-steps">
+<li><strong>Kökler:</strong> $m^3 + m^2 - 2m = m(m+2)(m-1) = 0$, yani $m_1 = 0$, $m_2 = -2$, $m_3 = 1$.</li>
+<li><strong>Genel çözüm:</strong> $m = 0$ kökü $C_1e^{0x} = C_1$ verir, yani yalnız bir sabit. Bu terimi yazmayı unutma.
+$$y(x) = C_1 + C_2e^{-2x} + C_3e^{x}$$</li>
+<li><strong>Türevler:</strong> $y' = -2C_2e^{-2x} + C_3e^x$ ve $y'' = 4C_2e^{-2x} + C_3e^x$.</li>
+<li><strong>$x = 0$ koy:</strong>
+$$C_1 + C_2 + C_3 = 9, \qquad -2C_2 + C_3 = 0, \qquad 4C_2 + C_3 = 12$$</li>
+<li><strong>Çöz.</strong> Üçüncüden ikinciyi çıkar: $6C_2 = 12$, yani $C_2 = 2$. İkinciden $C_3 = 4$, birinciden $C_1 = 3$.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$y(x) = 3 + 2e^{-2x} + 4e^{x}$</span></div>
+<p>Kontrol: $y(0) = 9$, $\;y'(0) = -4 + 4 = 0$, $\;y''(0) = 8 + 4 = 12$. ✓</p>
+</div></article>
 
-      <h4>Örnek 3 (Durum 2 — 3. mertebe, 2 katlı reel kök)</h4>
-      <div class="eq-block">
-        $$(D^3 - 4D^2 - 3D + 18)y = 0 \implies (m-3)^2(m+2) = 0 \implies m_{1,2} = 3,\; m_3 = -2$$
-      </div>
-      <p><span class="hl">Çözüm:</span> $y(x) = (C_1 + C_2 x)e^{3x} + C_3 e^{-2x}$</p>
+<div class="topic-heading-wrap" style="margin-top:20px"><h2 class="topic-title">Örnekler: tekrar eden kökler</h2></div>
+<article class="question-card"><div class="question-header"><span class="question-badge">Örnek 3</span><span class="method-badge">Kök 2 kez tekrar ediyor</span></div>
+<p class="question-statement">$(D^3 - 4D^2 - 3D + 18)\,y = 0$</p>
+<div class="solution-block">
+<ol class="solution-steps">
+<li><strong>Karakteristik denklem:</strong> $m^3 - 4m^2 - 3m + 18 = 0$.</li>
+<li><strong>Çarpanlara ayır:</strong> $m = 3$ denenince $27 - 36 - 9 + 18 = 0$ çıkar, demek ki $3$ bir köktür. <span style="white-space:nowrap">$(m-3)$'e</span> bölünce $m^2 - m - 6 = (m-3)(m+2)$ kalır. Sonuç: $(m-3)^2(m+2) = 0$.</li>
+<li>$m = 3$ iki kez, $m = -2$ bir kez geliyor. İki kez gelen kökün önüne $(C_1 + C_2x)$ yaz.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$y(x) = (C_1 + C_2x)\,e^{3x} + C_3e^{-2x}$</span></div>
+</div></article>
 
-      <h4>Örnek 4 (Durum 2 — 4. mertebe, 3 katlı reel kök)</h4>
-      <div class="eq-block">
-        $$(D^4 - 5D^3 + 6D^2 + 4D - 8)y = 0 \implies (m-2)^3(m+1) = 0 \implies m_{1,2,3} = 2,\; m_4 = -1$$
-      </div>
-      <p><span class="hl">Çözüm:</span> $y(x) = (C_1 + C_2 x + C_3 x^2)e^{2x} + C_4 e^{-x}$</p>
+<article class="question-card"><div class="question-header"><span class="question-badge">Örnek 4</span><span class="method-badge">Kök 3 kez tekrar ediyor</span></div>
+<p class="question-statement">$(D^4 - 5D^3 + 6D^2 + 4D - 8)\,y = 0$</p>
+<div class="solution-block">
+<ol class="solution-steps">
+<li><strong>Karakteristik denklem:</strong> $m^4 - 5m^3 + 6m^2 + 4m - 8 = (m-2)^3(m+1) = 0$.</li>
+<li>$m = 2$ üç kez, $m = -1$ bir kez geliyor. Üç kez gelen kökün önüne $(C_1 + C_2x + C_3x^2)$ yaz.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$y(x) = (C_1 + C_2x + C_3x^2)\,e^{2x} + C_4e^{-x}$</span></div>
+</div></article>
 
-      <h4>Örnek 5 (Durum 3 — Karmaşık eşlenik kökler)</h4>
-      <div class="eq-block">
-        $$(D^2 - 4D + 13)y = 0 \implies \Delta = 16 - 52 = -36 \implies m_{1,2} = \frac{4 \pm 6i}{2} = 2 \pm 3i$$
-      </div>
-      <p><span class="hl">Çözüm:</span> $a=2, b=3 \implies y(x) = e^{2x}(C_1\cos 3x + C_2\sin 3x)$</p>
+<div class="topic-heading-wrap" style="margin-top:20px"><h2 class="topic-title">Örnekler: karmaşık kökler</h2></div>
+<article class="question-card"><div class="question-header"><span class="question-badge">Örnek 5</span><span class="method-badge">Karmaşık kökler</span></div>
+<p class="question-statement">$(D^2 - 4D + 13)\,y = 0$</p>
+<div class="solution-block">
+<ol class="solution-steps">
+<li><strong>Diskriminant:</strong> $m^2 - 4m + 13 = 0$ için $\Delta = 16 - 52 = -36$. Negatif olduğuna göre kökler karmaşık.</li>
+<li><strong>Kökler:</strong> $m_{1,2} = \dfrac{4 \pm 6i}{2} = 2 \pm 3i$. Burada $a = 2$ (reel kısım), $b = 3$ (sanal kısım).</li>
+<li><span style="white-space:nowrap">$a$'yı</span> üstele, <span style="white-space:nowrap">$b$'yi</span> sinüs ve kosinüse yaz.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$y(x) = e^{2x}(C_1\cos 3x + C_2\sin 3x)$</span></div>
+</div></article>
 
-      <h4>Örnek 6 (Durum 3 — Karmaşık eşlenik kökler)</h4>
-      <div class="eq-block">
-        $$y'' + 4y' + 5y = 0 \implies \Delta = 16 - 20 = -4 \implies m_{1,2} = \frac{-4 \pm 2i}{2} = -2 \pm i$$
-      </div>
-      <p><span class="hl">Çözüm:</span> $a=-2, b=1 \implies y(x) = e^{-2x}(C_1\cos x + C_2\sin x)$</p>
+<article class="question-card"><div class="question-header"><span class="question-badge">Örnek 6</span><span class="method-badge">Karmaşık kökler</span></div>
+<p class="question-statement">$y'' + 4y' + 5y = 0$</p>
+<div class="solution-block">
+<ol class="solution-steps">
+<li>$m^2 + 4m + 5 = 0$ için $\Delta = 16 - 20 = -4$.</li>
+<li>$m_{1,2} = \dfrac{-4 \pm 2i}{2} = -2 \pm i$. Burada $a = -2$, $b = 1$.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$y(x) = e^{-2x}(C_1\cos x + C_2\sin x)$</span></div>
+</div></article>
 
-      <h4>Örnek 7 (Durum 1 — 3. mertebe BDP, $m=0$ köklü!)</h4>
-      <p><strong>Soru:</strong> $y''' + y'' - 2y' = 0,\quad y(0)=9,\; y'(0)=0,\; y''(0)=12$</p>
-      <ol>
-        <li>$m(m^2 + m - 2) = m(m+2)(m-1) = 0 \implies m_1 = 0,\; m_2 = -2,\; m_3 = 1$.</li>
-        <li>Genel çözüm: $y(x) = C_1 + C_2 e^{-2x} + C_3 e^x$.</li>
-        <li>Koşullar: $C_1+C_2+C_3=9$, $-2C_2+C_3=0$, $4C_2+C_3=12$.</li>
-        <li>Son iki denklemi çıkar: $6C_2 = 12 \implies C_2 = 2,\; C_3 = 4,\; C_1 = 3$.</li>
-      </ol>
-      <p><span class="hl">Özel Çözüm:</span> $y(x) = 3 + 2e^{-2x} + 4e^x$ &nbsp;<small>(Sağlama: $9,\; -4+4=0,\; 8+4=12$ ✓)</small></p>
+<div class="section-bar" id="bkk"><span class="sec-num">02</span>Sağ tarafı sıfır olmayan denklemler: belirsiz katsayılar</div>
+<div class="note-row"><div class="main-col">
+<div class="side-box intuition" style="font-size:16.5px;margin:10px 0"><span class="stitle">Önce fikir</span>
+<p>Sağ tarafta bir $Q(x)$ varsa çözüm iki parçanın toplamıdır:</p>
+<div class="eq-block">$$y(x) = y_h(x) + y_p(x)$$</div>
+<ul class="solution-steps">
+<li>$y_h$ (<strong>homojen çözüm</strong>): sağ tarafı sıfır sayıp 1. bölümdeki gibi bulduğun parça. Sabitler ($C_1, C_2$) burada durur.</li>
+<li>$y_p$ (<strong>özel çözüm</strong>): denklemde yerine koyunca tam olarak <span style="white-space:nowrap">$Q(x)$'i</span> veren herhangi bir fonksiyon.</li>
+</ul>
+<p><span style="white-space:nowrap">$y_p$'yi</span> nereden bulacağız? <span style="white-space:nowrap">$Q(x)$'e</span> bakarak tahmin ederiz. Sağ taraf $e^{2x}$ ise cevap büyük olasılıkla $A\,e^{2x}$ biçimindedir, çünkü <span style="white-space:nowrap">$e^{2x}$'in</span> türevleri hep $e^{2x}$ verir. Bilmediğimiz tek şey $A$ sayısıdır; yöntemin adı da bu “belirsiz katsayı”dan gelir.</p>
+</div>
 
-      <div class="inline-callout">
-        <div class="inline-callout-title">Homojen Olmayan Denklemlere Giriş (55:00–62:57)</div>
-        <p>$L(D)y = Q(x)$ ($Q(x)\ne 0$) için genel çözüm $y(x) = y_h(x) + y_p(x)$ şeklindedir. Videonun sonunda özel çözüm yöntemleri: (1) Belirsiz Katsayılar, (2) Parametrelerin Değişimi, (3) $L(D)$ Çarpanlara Ayırma, (4) $1/L(D)$ Basit Kesirler olarak sıralanmıştır.</p>
-      </div>
-    </div>
+<div class="theorem-box"><span class="theorem-title">Nasıl çözülür?</span>
+<ol class="solution-steps">
+<li>Sağ tarafı sıfır sayıp <span style="white-space:nowrap">$y_h$'yi</span> bul.</li>
+<li><span style="white-space:nowrap">$Q(x)$'in</span> her terimi için tablodan kümesini yaz. Bu kümeye <strong>BKK</strong> (belirsiz katsayılar kümesi) denir.</li>
+<li>Bir kümedeki terim <span style="white-space:nowrap">$y_h$'de</span> zaten varsa o kümenin <strong>tamamını</strong> $x$ ile çarp. Hâlâ ortak terim kalıyorsa bir daha çarp.</li>
+<li>Kümedeki her terimin önüne $A, B, C, \dots$ koyup topla. Bu senin $y_p$ tahminin.</li>
+<li><span style="white-space:nowrap">$y_p$'nin</span> türevlerini alıp denklemde yerine koy ve iki tarafı eşitleyip sayıları bul.</li>
+<li>$y = y_h + y_p$ yaz.</li>
+</ol>
+</div>
 
-    <!-- =================================================================== -->
-    <!-- BÖLÜM 2: VİDEO 18 & 19                                              -->
-    <!-- =================================================================== -->
-    <div class="section-bar"><span class="sec-num">02</span>Video 18 (37:46) &amp; Video 19 (20:14) — Belirsiz Katsayılar Yöntemi ve Parametrelerin Değişimi</div>
+<div class="topic-heading-wrap" style="margin-top:20px"><h2 class="topic-title">BKK tablosu</h2></div>
+<div class="table-wrap"><table class="hand-table"><thead><tr><th></th><th><span style="white-space:nowrap">$Q(x)$'te</span> bu varsa</th><th>Kümesi budur</th></tr></thead><tbody><tr><td>1</td><td>$x^n$</td><td>$\{x^n, x^{n-1}, \dots, x, 1\}$</td></tr>
+<tr><td>2</td><td>$e^{ax}$</td><td>$\{e^{ax}\}$</td></tr>
+<tr><td>3</td><td>$\sin(bx+c)$ veya $\cos(bx+c)$</td><td>$\{\sin(bx+c),\; \cos(bx+c)\}$, ikisi birden</td></tr>
+<tr><td>4</td><td>$x^n e^{ax}$</td><td>$\{x^ne^{ax}, x^{n-1}e^{ax}, \dots, e^{ax}\}$</td></tr>
+<tr><td>5</td><td>$x^n\sin bx$ veya $x^n\cos bx$</td><td>$\{x^n\sin bx,\; x^n\cos bx, \dots, \sin bx,\; \cos bx\}$</td></tr>
+</tbody></table></div>
+<p>Tablonun mantığı: kümede, o fonksiyonun <strong>türevini aldıkça karşına çıkan her şey</strong> var. <span style="white-space:nowrap">$x^2$'nin</span> türevleri $2x$ ve $2$ olduğu için kümede $x$ ve $1$ de bulunur. Sinüsün türevi kosinüs olduğu için ikisi birlikte yazılır.</p>
+</div><aside class="margin-col">
+<div class="margin-note margin-note--tip"><div class="margin-note-label">Neden x ile çarpıyoruz?</div>
+<p><span style="white-space:nowrap">$y_h$'deki</span> bir terimi denklemde yerine koyunca sonuç <strong>sıfır</strong> çıkar; $y_h$ zaten bunun için bulundu. Yani onunla <span style="white-space:nowrap">$Q(x)$'i</span> asla elde edemezsin. $x$ ile çarpmak tahmini değiştirir ve bu sorunu çözer.</p>
+</div>
+<div class="margin-note margin-note--theory"><div class="margin-note-label">Küçük küme silinir</div>
+<p>Bir kümenin bütün elemanları başka bir kümede de varsa küçük olanı sil. Örneğin $\{e^x\}$, <span style="white-space:nowrap">$\{xe^x, e^x\}$'in</span> içinde olduğundan ayrıca yazılmaz.</p>
+</div>
+<div class="margin-note margin-note--warning"><div class="margin-note-label">Her Q(x) için olmaz</div>
+<p>Yöntem yalnızca tablodaki fonksiyonlar ve bunların toplamı ya da çarpımıyla çalışır. Sağ tarafta $\tan x$, $\sec x$ veya $\ln x$ varsa kullanılamaz; o zaman parametrelerin değişimi gerekir.</p>
+</div>
+</aside></div>
 
-    <div class="card long">
-      <div class="col-main">
-        <h3>Belirsiz Katsayılar Kümesi (BKK) Tablosu — 5 Temel Durum</h3>
-        <p>Yalnızca $Q(x)$ ifadesi $x^n$, $e^{ax}$, $\sin(bx+c)$, $\cos(bx+c)$ veya bunların çarpım/lineer kombinasyonlarından oluştuğunda uygulanır ($\tan x, \sec x, \ln x$ gibi fonksiyonlarda <strong>uygulanmaz!</strong>).</p>
-        <table style="width:100%; border-collapse:collapse; margin:10px 0; font-size:15.5px;">
-          <thead>
-            <tr style="background:var(--brown-bg); border-bottom:2px solid var(--brown-dark);">
-              <th style="padding:6px 8px; text-align:left;">#</th>
-              <th style="padding:6px 8px; text-align:left;">$Q(x)$ Terimi</th>
-              <th style="padding:6px 8px; text-align:left;">BKK Kümesi</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr style="border-bottom:1px dashed var(--column-divider);"><td style="padding:5px 8px;">1</td><td style="padding:5px 8px;">$x^n$</td><td style="padding:5px 8px;">$\{x^n, x^{n-1}, \dots, x^2, x, 1\}$</td></tr>
-            <tr style="border-bottom:1px dashed var(--column-divider);"><td style="padding:5px 8px;">2</td><td style="padding:5px 8px;">$e^{ax}$ ($a\ne 0$)</td><td style="padding:5px 8px;">$\{e^{ax}\}$</td></tr>
-            <tr style="border-bottom:1px dashed var(--column-divider);"><td style="padding:5px 8px;">3</td><td style="padding:5px 8px;">$\sin(bx+c)$ veya $\cos(bx+c)$</td><td style="padding:5px 8px;">$\{\sin(bx+c), \cos(bx+c)\}$</td></tr>
-            <tr style="border-bottom:1px dashed var(--column-divider);"><td style="padding:5px 8px;">4</td><td style="padding:5px 8px;">$x^n e^{ax}$</td><td style="padding:5px 8px;">$\{x^n e^{ax}, x^{n-1}e^{ax}, \dots, xe^{ax}, e^{ax}\}$</td></tr>
-            <tr><td style="padding:5px 8px;">5</td><td style="padding:5px 8px;">$x^n\sin(bx)$ veya $x^n\cos(bx)$</td><td style="padding:5px 8px;">$\{x^n\sin bx, x^n\cos bx, \dots, \sin bx, \cos bx\}$</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="col-side">
-        <div class="margin-note margin-note--tip">
-          <span class="margin-note-kind">Altın Kural</span>
-          <div class="margin-note-label">Çakışma Kuralı ($x$ ile çarp!)</div>
-          <p>Oluşturduğun BKK kümesindeki herhangi bir terim homojen çözüm $y_h(x)$ içinde zaten varsa, <strong>o kümenin tamamını</strong> çakışma kalmayana kadar en küçük $x^k$ ($k=1,2,\dots$) ile çarp!</p>
-        </div>
-        <div class="side-box warn">
-          <span class="stitle">Alt Küme Eleme</span>
-          <p>Aynı türden iki küme oluşursa (örn. $S_2=\{e^x\}$ ve $S_3=\{xe^x, e^x\}$), küçük küme büyük kümenin alt kümesidir; iptal edilir.</p>
-        </div>
-      </div>
-    </div>
+<article class="question-card"><div class="question-header"><span class="question-badge">Örnek 1</span><span class="method-badge">Ortak terim yok</span></div>
+<p class="question-statement">$y'' - 6y' + 5y = 3e^{2x}$</p>
+<div class="solution-block">
+<ol class="solution-steps">
+<li><strong>Homojen çözüm:</strong> $m^2 - 6m + 5 = (m-5)(m-1) = 0$, yani $y_h = C_1e^{5x} + C_2e^{x}$.</li>
+<li><strong>Küme:</strong> $3e^{2x}$ için $\{e^{2x}\}$. <span style="white-space:nowrap">$y_h$'de</span> $e^{2x}$ yok, çarpmaya gerek kalmadı.</li>
+<li><strong>Tahmin:</strong> $y_p = Ae^{2x}$. Türevleri $y_p' = 2Ae^{2x}$ ve $y_p'' = 4Ae^{2x}$.</li>
+<li><strong>Yerine koy:</strong>
+$$4Ae^{2x} - 6(2Ae^{2x}) + 5Ae^{2x} = 3e^{2x}$$
+Sol tarafta $4A - 12A + 5A = -3A$ kalır. $-3A = 3$ eşitliğinden $A = -1$.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$y(x) = C_1e^{5x} + C_2e^{x} - e^{2x}$</span></div>
+</div></article>
 
-    <div class="card single">
-      <h3>Video 18 &amp; 19 — Çözümlü Örnekler ve Ödevler</h3>
+<article class="question-card"><div class="question-header"><span class="question-badge">Örnek 2</span><span class="method-badge">Ortak terim var, x ile çarpılıyor</span></div>
+<p class="question-statement">$y'' - 6y' + 5y = e^{x}$</p>
+<div class="solution-block">
+<ol class="solution-steps">
+<li><strong>Homojen çözüm:</strong> Sol taraf Örnek 1 ile aynı: $y_h = C_1e^{5x} + C_2e^{x}$.</li>
+<li><strong>Küme:</strong> $\{e^x\}$. Ama $e^x$ zaten <span style="white-space:nowrap">$y_h$'de</span> var. Kümeyi $x$ ile çarp: $\{xe^x\}$.</li>
+<li><strong>Tahmin:</strong> $y_p = Axe^x$. Çarpımın türevinden $y_p' = Axe^x + Ae^x$ ve $y_p'' = Axe^x + 2Ae^x$.</li>
+<li><strong>Yerine koy</strong> ve $xe^x$ ile $e^x$ terimlerini ayrı topla:
+$$\underbrace{(A - 6A + 5A)}_{0}\,xe^x + \underbrace{(2A - 6A)}_{-4A}\,e^x = e^x$$
+$xe^x$ terimlerinin sıfırlanması doğru yolda olduğunu gösterir. $-4A = 1$ eşitliğinden $A = -\dfrac14$.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$y(x) = C_1e^{5x} + C_2e^{x} - \dfrac14\,xe^{x}$</span></div>
+</div></article>
 
-      <h4>Örnek 1 (Video 18 — Standart, çakışma yok)</h4>
-      <p><strong>Soru:</strong> $y'' - 6y' + 5y = 3e^{2x}$</p>
-      <ol>
-        <li>Homojen: $m^2 - 6m + 5 = (m-5)(m-1)=0 \implies y_h = C_1 e^{5x} + C_2 e^x$.</li>
-        <li>$y_p = A e^{2x} \implies y_p' = 2Ae^{2x},\; y_p'' = 4Ae^{2x}$.</li>
-        <li>Yerine koy: $(4A - 12A + 5A)e^{2x} = 3e^{2x} \implies -3A = 3 \implies A = -1 \implies y_p = -e^{2x}$.</li>
-      </ol>
-      <p><span class="hl">Genel Çözüm:</span> $y(x) = C_1 e^{5x} + C_2 e^x - e^{2x}$</p>
-      <div class="inline-callout inline-callout--warning">
-        <div class="inline-callout-title">Tahta/Sözlü Düzeltme Notu (Video 18, 23:55)</div>
-        <p>Hoca sözlü toplama sırasında “4, 12, 5, 9; 9−3a” gibi küçük bir dil sürçmesi yaptı; doğru aritmetik $4A - 12A + 5A = -3A = 3 \implies A = -1$ şeklindedir. Videodaki final cevabı $y_p = -e^{2x}$ <strong>doğrudur</strong>.</p>
-      </div>
+<article class="question-card"><div class="question-header"><span class="question-badge">Örnek 3</span><span class="method-badge">Sağ tarafta iki ayrı terim</span></div>
+<p class="question-statement">$y'' - 2y' - 3y = 2e^{x} - 10\sin x$</p>
+<div class="solution-block">
+<ol class="solution-steps">
+<li><strong>Homojen çözüm:</strong> $m^2 - 2m - 3 = (m-3)(m+1) = 0$, yani $y_h = C_1e^{3x} + C_2e^{-x}$.</li>
+<li><strong>Kümeler:</strong> $2e^x$ için $\{e^x\}$, $-10\sin x$ için $\{\sin x, \cos x\}$. İkisi de $y_h$ ile çakışmıyor.</li>
+<li><strong>Tahmin ve türevleri:</strong>
+$$\begin{aligned} y_p &= Ae^x + B\sin x + C\cos x \\ y_p' &= Ae^x + B\cos x - C\sin x \\ y_p'' &= Ae^x - B\sin x - C\cos x \end{aligned}$$</li>
+<li><strong>Yerine koy</strong> ve aynı cins terimleri eşitle:
+$$\begin{aligned} e^x:&\quad A - 2A - 3A = 2 &&\Rightarrow\; -4A = 2 \\ \sin x:&\quad -B + 2C - 3B = -10 &&\Rightarrow\; -4B + 2C = -10 \\ \cos x:&\quad -C - 2B - 3C = 0 &&\Rightarrow\; B = -2C \end{aligned}$$
+Sağ tarafta $\cos x$ olmadığı için son satır sıfıra eşit.</li>
+<li><strong>Çöz:</strong> $A = -\dfrac12$. <span style="white-space:nowrap">$B = -2C$'yi</span> ikinci satıra koy: $8C + 2C = -10$, yani $C = -1$ ve $B = 2$.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$y(x) = C_1e^{3x} + C_2e^{-x} - \dfrac12e^{x} + 2\sin x - \cos x$</span></div>
+</div></article>
 
-      <h4>Örnek 2 (Video 18 — Homojen çözümle çakışma!)</h4>
-      <p><strong>Soru:</strong> $y'' - 6y' + 5y = e^x$</p>
-      <ol>
-        <li>Homojen: $y_h = C_1 e^{5x} + C_2 e^x$.</li>
-        <li>Çakışma: $\{e^x\}$ homojen çözümde bulunduğundan $x$ ile çarpılır $\implies y_p = A x e^x$.</li>
-        <li>$y_p' = Axe^x + Ae^x$, $y_p'' = Axe^x + 2Ae^x$.</li>
-        <li>Yerine koy: $(A - 6A + 5A)xe^x + (2A - 6A)e^x = e^x \implies -4A = 1 \implies A = -\frac{1}{4}$.</li>
-      </ol>
-      <p><span class="hl">Genel Çözüm:</span> $y(x) = C_1 e^{5x} + C_2 e^x - \frac{1}{4} x e^x$</p>
+<div class="topic-heading-wrap" style="margin-top:20px"><h2 class="topic-title">Hocanın bıraktığı ödevler</h2></div>
+<p>Önce kendin dene, sonra adımları karşılaştır.</p>
+<article class="question-card"><div class="question-header"><span class="question-badge">Ödev 1</span><span class="method-badge">Isınma sorusu</span></div>
+<p class="question-statement">$y'' + 4y = \sin 3x$</p>
+<div class="solution-block">
+<ol class="solution-steps">
+<li>$m^2 + 4 = 0$ için $m = \pm 2i$, yani $y_h = C_1\cos 2x + C_2\sin 2x$.</li>
+<li>Küme $\{\sin 3x, \cos 3x\}$. <span style="white-space:nowrap">$y_h$'de</span> $2x$ var, burada $3x$; aynı terim sayılmazlar, çakışma yok.</li>
+<li>Denklemde $y'$ olmadığı için kosinüsün katsayısı sıfır çıkar. $y_p = A\sin 3x$ koyunca $-9A + 4A = 1$, yani $A = -\dfrac15$.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$y(x) = C_1\cos 2x + C_2\sin 2x - \dfrac15\sin 3x$</span></div>
+</div></article>
 
-      <h4>Örnek 3 (Video 18 başlangıç → Video 19 çözüm — Lineer kombinasyon)</h4>
-      <p><strong>Soru:</strong> $y'' - 2y' - 3y = 2e^x - 10\sin x$</p>
-      <ol>
-        <li>Homojen: $m^2 - 2m - 3 = (m-3)(m+1)=0 \implies y_h = C_1 e^{3x} + C_2 e^{-x}$.</li>
-        <li>Deneme: $y_p = Ae^x + B\sin x + C\cos x$; $y_p' = Ae^x + B\cos x - C\sin x$; $y_p'' = Ae^x - B\sin x - C\cos x$.</li>
-        <li>Katsayı eşitlemesi:
-          <ul>
-            <li>$e^x$: $(A-2A-3A) = -4A = 2 \implies A = -\frac{1}{2}$</li>
-            <li>$\sin x$: $(-B+2C-3B) = -4B + 2C = -10$</li>
-            <li>$\cos x$: $(-C-2B-3C) = -2B - 4C = 0 \implies B = -2C$</li>
-          </ul>
-        </li>
-        <li>Çözüm: $8C + 2C = -10 \implies C = -1,\; B = 2$.</li>
-      </ol>
-      <p><span class="hl">Genel Çözüm:</span> $y(x) = C_1 e^{3x} + C_2 e^{-x} - \frac{1}{2}e^x + 2\sin x - \cos x$</p>
+<article class="question-card"><div class="question-header"><span class="question-badge">Ödev 2</span><span class="method-badge">Bütün kurallar bir arada</span></div>
+<p class="question-statement">$y'' - 3y' + 2y = 2x^2 + e^{x} + 2xe^{x} + 4e^{3x}$</p>
+<div class="solution-block">
+<ol class="solution-steps">
+<li><strong>Homojen çözüm:</strong> $(m-1)(m-2) = 0$, yani $y_h = C_1e^x + C_2e^{2x}$.</li>
+<li><strong>Her terimin kümesi:</strong>
+$$S_1 = \{x^2, x, 1\}, \quad S_2 = \{e^x\}, \quad S_3 = \{xe^x, e^x\}, \quad S_4 = \{e^{3x}\}$$</li>
+<li><strong>Küçük kümeyi sil:</strong> $S_2$, <span style="white-space:nowrap">$S_3$'ün</span> içinde olduğu için silinir.</li>
+<li><strong>Çakışmaya bak:</strong> <span style="white-space:nowrap">$S_3$'teki</span> $e^x$ terimi <span style="white-space:nowrap">$y_h$'de</span> var. <span style="white-space:nowrap">$S_3$'ün</span> tamamını $x$ ile çarp: $\{x^2e^x, xe^x\}$.</li>
+<li><strong>Tahmin:</strong>
+$$y_p = Ax^2 + Bx + C + Dx^2e^x + Exe^x + Fe^{3x}$$</li>
+<li><strong>Yerine koyup eşitle:</strong> $A = 1$, $B = 3$, $C = \dfrac72$, $D = -1$, $E = -3$, $F = 2$.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$y(x) = C_1e^x + C_2e^{2x} + x^2 + 3x + \dfrac72 - (x^2 + 3x)e^x + 2e^{3x}$</span></div>
+</div>
+<div class="inline-callout inline-callout--warning"><div class="inline-callout-title">Videoyu izliyorsan</div>
+<p>Tahtada <span style="white-space:nowrap">$y'$'nün</span> üssü unutulmuş, $-3y$ yazıyor. Doğrusu $-3y'$.</p>
+</div>
+</article>
 
-      <h4>Video 19 — Ödev Soruları (2 Adet)</h4>
-      <ul>
-        <li><strong>Örnek 4 (tahtada):</strong> $y'' + 4y = \sin 3x$ &nbsp;<small>(Doğrulama amaçlı hızlı çözüm: $y_h = C_1\cos 2x + C_2\sin 2x$, $y_p = -\frac{1}{5}\sin 3x$.)</small></li>
-        <li><strong>Örnek Ödev:</strong> $y'' - 3y' + 2y = 2x^2 + e^x + 2xe^x + 4e^{3x}$</li>
-      </ul>
-      <div class="inline-callout inline-callout--warning">
-        <div class="inline-callout-title">Tahta Düzeltme Notu (Video 19, Örnek Ödev)</div>
-        <p>Hoca tahtaya yazarken `-3y` yazdı (üslü çizgiyi unuttu); homojen çözümde $e^x$ kökü ($m=1$) olduğundan doğru denklem $y'' - 3y' + 2y$ biçimindedir. Kümeler: $S_1=\{x^2,x,1\}$, $S_2=\{e^x\}$ (iptal, $S_2\subset S_3$), $S_3=\{xe^x,e^x\} \xrightarrow{\times x} \{x^2e^x, xe^x\}$, $S_4=\{e^{3x}\}$.</p>
-      </div>
+<div class="topic-heading-wrap" style="margin-top:20px"><h2 class="topic-title">Parametrelerin değişimi (giriş)</h2></div>
+<p>Belirsiz katsayıların işe yaramadığı yerde, örneğin sağ tarafta $\tan x$ varken, bu yöntem kullanılır. Katsayıların sabit olması da gerekmez.</p>
+<p>Fikir şu: homojen çözüm $y_h = C_1y_1 + C_2y_2 + \dots$ elimizde. Buradaki <span style="white-space:nowrap">$C$'leri</span> artık sabit değil, <span style="white-space:nowrap">$x$'e</span> bağlı <strong>fonksiyon</strong> sayarız:</p>
+<div class="eq-block">$$y_p(x) = C_1(x)\,y_1(x) + C_2(x)\,y_2(x) + \dots + C_n(x)\,y_n(x)$$</div>
+<p>Wronski determinantı yardımıyla önce $C_1'(x), C_2'(x), \dots$ bulunur, sonra integralleri alınır. Çözülmüş örnekleri Fasikül 04'te, Fen Fakültesi finallerinde.</p>
+<div class="inline-callout inline-callout--tip"><div class="inline-callout-title">Hocanın saydığı özel çözüm yolları</div>
+<p>1) Belirsiz katsayılar, 2) Parametrelerin değişimi, 3) <span style="white-space:nowrap">$L(D)$'yi</span> çarpanlarına ayırma, 4) <span style="white-space:nowrap">$1/L(D)$'yi</span> basit kesirlere ayırma.</p>
+</div>
 
-      <h3>Parametrelerin Değişimi Metoduna Giriş (Video 19, son ~6 dk)</h3>
-      <p>Sabit katsayılı olması <strong>şart değildir</strong>. Homojen çözüm $y_h = C_1 y_1(x) + \dots + C_n y_n(x)$ bilindiğinde, sabitler yerine $x$'e bağlı fonksiyonlar $C_i(x)$ yazılır:</p>
-      <div class="eq-block">
-        $$y_p(x) = C_1(x)y_1(x) + C_2(x)y_2(x) + \dots + C_n(x)y_n(x)$$
-      </div>
-      <p>Wronski determinantı yardımıyla $C_i'(x)$ türevleri bulunur ve integral alınarak $y_p(x)$ elde edilir.</p>
-    </div>
+<div class="section-bar" id="legendre"><span class="sec-num">03</span>Legendre denklemleri</div>
+<div class="note-row"><div class="main-col">
+<div class="side-box intuition" style="font-size:16.5px;margin:10px 0"><span class="stitle">Önce fikir</span>
+<p>Şimdiye kadar katsayılar sayıydı. Legendre tipinde ise katsayılar <span style="white-space:nowrap">$x$'e</span> bağlıdır ve düzenli bir örüntü vardır: <span style="white-space:nowrap">$y''$'nün</span> önünde $(ax+b)^2$, <span style="white-space:nowrap">$y'$'nün</span> önünde $(ax+b)$, <span style="white-space:nowrap">$y$'nin</span> önünde sayı.</p>
+<div class="eq-block">$$a_n(ax+b)^n y^{(n)} + \dots + a_1(ax+b)\,y' + a_0\,y = Q(x)$$</div>
+<p>Bu örüntüyü gördüğünde $ax + b = e^t$ dersen bütün o parantezler kaybolur ve geriye <strong>sabit katsayılı</strong> bir denklem kalır. Onu da zaten çözebiliyoruz. Parantez yalnızca $x$ ise ($a=1$, $b=0$) denklemin adı <strong>Cauchy–Euler</strong> olur; yöntem aynıdır.</p>
+</div>
 
-    <!-- =================================================================== -->
-    <!-- BÖLÜM 3: VİDEO 22                                                   -->
-    <!-- =================================================================== -->
-    <div class="section-bar"><span class="sec-num">03</span>Video 22 (70:27) — Legendre Diferansiyel Denklemleri ve Vize Soruları Çözümü</div>
+<div class="formula-box formula-box--key"><span class="formula-label">Dönüşüm kuralları</span>
+<p>$D_1 = \dfrac{d}{dt}$, yani artık <span style="white-space:nowrap">$t$'ye</span> göre türev alıyoruz.</p>
+<div class="eq-block">$$\begin{aligned} (ax+b)\,y' &\;\to\; a\,D_1\,y \\ (ax+b)^2\,y'' &\;\to\; a^2\,D_1(D_1-1)\,y \\ (ax+b)^3\,y''' &\;\to\; a^3\,D_1(D_1-1)(D_1-2)\,y \end{aligned}$$</div>
+</div>
 
-    <div class="card long">
-      <div class="col-main">
-        <h3>Cauchy–Euler Hatırlatması &amp; Legendre Dönüşümü</h3>
-        <p><strong>Cauchy–Euler:</strong> $x = e^t$, $D_1 = \dfrac{d}{dt} \implies x^n D_x^n = D_1(D_1-1)\cdots(D_1-n+1)$.</p>
-        <p><strong>Legendre Tipi Denklem:</strong></p>
-        <div class="eq-block">
-          $$a_n(ax+b)^n y^{(n)} + \dots + a_1(ax+b)y' + a_0 y = Q(x)$$
-        </div>
-        <p>Dönüşüm: $ax+b = e^t \implies t = \ln(ax+b),\; x = \dfrac{e^t-b}{a}$ ve $D_1 = \dfrac{d}{dt}$:</p>
-        <div class="formula-box formula-box--key">
-          <span class="formula-label">Operatör Dönüşüm Kuralları</span>
-          $$\begin{aligned}
-          (ax+b)D_x &= a D_1 \\
-          (ax+b)^2 D_x^2 &= a^2 D_1(D_1-1) \\
-          (ax+b)^3 D_x^3 &= a^3 D_1(D_1-1)(D_1-2)
-          \end{aligned}$$
-        </div>
-      </div>
-      <div class="col-side">
-        <div class="margin-note margin-note--tip">
-          <span class="margin-note-kind">Hocanın Kısayolu</span>
-          <div class="margin-note-label">$1/F(D_1)$ Operatör Kuralı</div>
-          <p>Sağ tarafı parçala. Her $e^{at}$ teriminde $F(a)\ne 0$ ise $D_1\to a$ yaz; $F(a)=0$ ise $D_1 \to D_1 + a$ kaydırma yap ve $\frac{1}{D_1}$ yerine $t$'ye göre integral al.</p>
-        </div>
-      </div>
-    </div>
+<div class="theorem-box"><span class="theorem-title">Nasıl çözülür?</span>
+<ol class="solution-steps">
+<li>$ax+b = e^t$ yaz. Buradan $t = \ln(ax+b)$ ve $x = \dfrac{e^t - b}{a}$.</li>
+<li>Sol tarafı kurallarla, sağ tarafı $x$ yerine yazarak <span style="white-space:nowrap">$t$'li</span> hâle getir.</li>
+<li><span style="white-space:nowrap">$y_h(t)$'yi</span> karakteristik denklemle bul.</li>
+<li><span style="white-space:nowrap">$y_p(t)$'yi</span> hocanın $\dfrac{1}{F(D_1)}$ kısayoluyla bul.</li>
+<li>En sonda $e^t$ yerine $ax+b$, $\;t$ yerine $\ln(ax+b)$ yazarak <span style="white-space:nowrap">$x$'e</span> dön.</li>
+</ol>
+</div>
+</div><aside class="margin-col">
+<div class="margin-note margin-note--tip"><div class="margin-note-label">Hocanın kısayolu</div>
+<p>Denklem $F(D_1)\,y = e^{at}$ ise $y_p = \dfrac{e^{at}}{F(D_1)}$ yazılır. (<span style="white-space:nowrap">$\,e^{at}$'deki</span> $a$, <span style="white-space:nowrap">$ax+b$'deki</span> $a$ değil, üsteki sayıdır.)</p>
+<p><strong>$F(a) \ne 0$ ise:</strong> $D_1$ yerine $a$ yaz, bitti.</p>
+<p><strong>$F(a) = 0$ ise:</strong> <span style="white-space:nowrap">$e^{at}$'yi</span> dışarı al, kalan yerde $D_1$ yerine $D_1 + a$ yaz. Geriye kalan $\dfrac{1}{D_1}$, “<span style="white-space:nowrap">$t$'ye</span> göre integral al” demektir.</p>
+</div>
+<div class="margin-note margin-note--theory"><div class="margin-note-label">Sabit sayılar</div>
+<p>Sağ taraftaki düz bir sayıyı $e^{0\cdot t}$ ile çarpılmış düşün. O zaman kısayolda $D_1$ yerine $0$ yazarsın.</p>
+</div>
+</aside></div>
 
-    <div class="card single">
-      <h3>Video 22 — Legendre Çözümlü Örnekleri (3 Adet)</h3>
+<article class="question-card"><div class="question-header"><span class="question-badge">Legendre 1</span><span class="method-badge">Payda sıfırlanıyor</span></div>
+<p class="question-statement">$(x+2)^2y'' - (x+2)y' + y = 3x + 4$</p>
+<div class="solution-block">
+<ol class="solution-steps">
+<li><strong>Dönüşüm:</strong> $x + 2 = e^t$, yani $a = 1$ ve $x = e^t - 2$.
+$$[D_1(D_1-1) - D_1 + 1]\,y = 3(e^t - 2) + 4$$
+Sol taraf $D_1^2 - 2D_1 + 1 = (D_1-1)^2$, sağ taraf $3e^t - 2$ olur.</li>
+<li><strong>Homojen çözüm:</strong> $m = 1$ iki kez geliyor, yani $y_h = C_1e^t + C_2te^t$.</li>
+<li><strong>Özel çözüm, $3e^t$ parçası:</strong> $D_1 = 1$ paydayı sıfırlıyor. <span style="white-space:nowrap">$e^t$'yi</span> dışarı al, $D_1 \to D_1 + 1$ yaz:
+$$\frac{3e^t}{(D_1-1)^2} = 3e^t\cdot\frac{1}{D_1^2}(1) = 3e^t\cdot\frac{t^2}{2}$$
+$\dfrac{1}{D_1^2}$, <span style="white-space:nowrap">$1$'in</span> iki kez integralini almak demek: önce $t$, sonra $\dfrac{t^2}{2}$.</li>
+<li><strong>Özel çözüm, $-2$ parçası:</strong> $D_1 = 0$ yaz: $\dfrac{-2}{(0-1)^2} = -2$.</li>
+<li><strong><span style="white-space:nowrap">$x$'e</span> dön:</strong> $e^t = x+2$ ve $t = \ln(x+2)$.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$y(x) = C_1(x+2) + C_2(x+2)\ln(x+2) + \dfrac32(x+2)[\ln(x+2)]^2 - 2$</span></div>
+</div></article>
 
-      <h4>Legendre Örnek 1</h4>
-      <p><strong>Soru:</strong> $(x+2)^2 y'' - (x+2)y' + y = 3x + 4$</p>
-      <ol>
-        <li>$x+2 = e^t$ ($a=1, x = e^t - 2$). Dönüşüm: $[D_1(D_1-1)-D_1+1]y = 3(e^t-2)+4 \implies (D_1-1)^2 y = 3e^t - 2$.</li>
-        <li>Homojen: Çift katlı kök $m_{1,2}=1 \implies y_h(t) = C_1 e^t + C_2 t e^t$.</li>
-        <li>Özel: $y_p(t) = \dfrac{3e^t}{(D_1-1)^2} - \dfrac{2e^{0t}}{(D_1-1)^2} = \dfrac{3e^t}{D_1^2}(1) - \dfrac{2}{(-1)^2} = \dfrac{3}{2}t^2 e^t - 2$.</li>
-      </ol>
-      <p><span class="hl">$x$'e dönüş:</span> $y(x) = C_1(x+2) + C_2(x+2)\ln(x+2) + \dfrac{3}{2}(x+2)[\ln(x+2)]^2 - 2$</p>
+<article class="question-card"><div class="question-header"><span class="question-badge">Legendre 2</span><span class="method-badge">Payda sıfırlanmıyor</span></div>
+<p class="question-statement">$(2x+1)^2y'' - 2(2x+1)y' - 4y = 8(2x+1)^2$</p>
+<div class="solution-block">
+<ol class="solution-steps">
+<li><strong>Dönüşüm:</strong> $2x + 1 = e^t$, yani $a = 2$. Kurallardaki $a$ ve $a^2$ çarpanlarını unutma:
+$$[4D_1(D_1-1) - 2\cdot 2D_1 - 4]\,y = 8e^{2t}$$
+Düzenleyip 4'e böl: $(D_1^2 - 2D_1 - 1)\,y = 2e^{2t}$.</li>
+<li><strong>Homojen çözüm:</strong> $m = \dfrac{2 \pm \sqrt{8}}{2} = 1 \pm \sqrt2$, yani $y_h = C_1e^{(1+\sqrt2)t} + C_2e^{(1-\sqrt2)t}$.</li>
+<li><strong>Özel çözüm:</strong> $D_1$ yerine $2$ yaz: $4 - 4 - 1 = -1$, sıfır değil. $y_p = \dfrac{2e^{2t}}{-1} = -2e^{2t}$.</li>
+<li><strong><span style="white-space:nowrap">$x$'e</span> dön:</strong> $e^{2t} = (e^t)^2 = (2x+1)^2$.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$y(x) = C_1(2x+1)^{1+\sqrt2} + C_2(2x+1)^{1-\sqrt2} - 2(2x+1)^2$</span></div>
+</div>
+<div class="inline-callout inline-callout--warning"><div class="inline-callout-title">Videoyu izliyorsan</div>
+<p>Son satırda $-2e^{2t}$ yerine $-2e^t$ yazılmış, sonuç da $-2(2x+1)$ kalmış. Doğrusu kareli: $-2(2x+1)^2$.</p>
+</div>
+</article>
 
-      <h4>Legendre Örnek 2</h4>
-      <p><strong>Soru:</strong> $(2x+1)^2 y'' - 2(2x+1)y' - 4y = 8(2x+1)^2$</p>
-      <ol>
-        <li>$2x+1 = e^t$ ($a=2$). Dönüşüm: $[4D_1(D_1-1)-4D_1-4]y = 8e^{2t} \implies (D_1^2 - 2D_1 - 1)y = 2e^{2t}$.</li>
-        <li>Homojen: $m_{1,2} = 1 \pm \sqrt{2} \implies y_h(t) = C_1 e^{(1+\sqrt{2})t} + C_2 e^{(1-\sqrt{2})t}$.</li>
-        <li>Özel: $a=2$ paydayı sıfırlamaz ($4-4-1 = -1$) $\implies y_p(t) = \dfrac{2e^{2t}}{-1} = -2e^{2t}$.</li>
-      </ol>
-      <p><span class="hl">Doğrulanmış Çözüm:</span> $y(x) = C_1(2x+1)^{1+\sqrt{2}} + C_2(2x+1)^{1-\sqrt{2}} - 2(2x+1)^2$</p>
-      <div class="inline-callout inline-callout--warning">
-        <div class="inline-callout-title">Tahta Düzeltme Notu (Video 22, 22:00)</div>
-        <p>Hoca son satıra geçerken $-2e^{2t}$ yerine yanlışlıkla $-2e^t$ yazıp $x$'e dönerken $-2(2x+1)$ bıraktı. Doğru terim $-2(2x+1)^2$'dir.</p>
-      </div>
+<article class="question-card"><div class="question-header"><span class="question-badge">Legendre 3</span><span class="method-badge">Sağ taraf çarpanlara ayrılıyor</span></div>
+<p class="question-statement">$(3x+2)^2y'' + 3(3x+2)y' - 36y = 3x^2 + 4x + 1$</p>
+<div class="solution-block">
+<ol class="solution-steps">
+<li><strong>Dönüşüm:</strong> $3x + 2 = e^t$, yani $a = 3$ ve $x = \dfrac{e^t - 2}{3}$.</li>
+<li><strong>Sol taraf:</strong> $9D_1(D_1-1) + 9D_1 - 36 = 9D_1^2 - 36 = 9(D_1^2 - 4)$.</li>
+<li><strong>Sağ taraf:</strong> Çarpanlara ayırmak işi kısaltır. $3x^2 + 4x + 1 = (3x+1)(x+1)$. Burada $3x + 1 = e^t - 1$ ve $x + 1 = \dfrac{e^t + 1}{3}$, çarpımları $\dfrac{e^{2t} - 1}{3}$ olur.
+$$9(D_1^2 - 4)\,y = \frac{e^{2t}}{3} - \frac13$$</li>
+<li><strong>Homojen çözüm:</strong> $m^2 = 4$, yani $m = \pm 2$ ve $y_h = C_1e^{2t} + C_2e^{-2t}$.</li>
+<li><strong>$-\dfrac13$ parçası:</strong> $D_1 = 0$ yaz: $-\dfrac13\cdot\dfrac{1}{9(0-4)} = \dfrac{1}{108}$.</li>
+<li><strong>$\dfrac{e^{2t}}{3}$ parçası</strong> (hoca ödev bıraktı): $D_1 = 2$ paydayı sıfırlıyor. $D_1^2 - 4 = (D_1-2)(D_1+2)$ yaz ve kaydır:
+$$\frac{1}{27}\cdot\frac{e^{2t}}{(D_1-2)(D_1+2)} = \frac{e^{2t}}{27}\cdot\frac{1}{D_1\cdot 4}(1) = \frac{t\,e^{2t}}{108}$$</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$y(x) = C_1(3x+2)^2 + \dfrac{C_2}{(3x+2)^2} + \dfrac{(3x+2)^2\ln(3x+2)}{108} + \dfrac{1}{108}$</span></div>
+</div>
+<div class="inline-callout inline-callout--warning"><div class="inline-callout-title">Videoyu izliyorsan</div>
+<p>Tahtada bir ara $9D_1^2 - 4$ yazıyor; parantez unutulmuş. Doğrusu $9(D_1^2 - 4)$. Hocanın kullandığı $m = \pm 2$ kökleri doğrudur.</p>
+</div>
+</article>
 
-      <h4>Legendre Örnek 3</h4>
-      <p><strong>Soru:</strong> $(3x+2)^2 y'' + 3(3x+2)y' - 36y = 3x^2 + 4x + 1$</p>
-      <ol>
-        <li>$3x+2 = e^t$ ($a=3,\; x=\frac{e^t-2}{3}$).</li>
-        <li>Sol taraf: $[9D_1(D_1-1) + 9D_1 - 36]y = 9(D_1^2 - 4)y$.</li>
-        <li>Sağ taraf: $3x^2+4x+1 = (3x+1)(x+1) = (e^t-1)\cdot\frac{e^t+1}{3} = \frac{e^{2t}-1}{3}$.</li>
-        <li>Denklem: $9(D_1^2 - 4)y = \dfrac{e^{2t}-1}{3}$.</li>
-      </ol>
-      <div class="inline-callout inline-callout--warning">
-        <div class="inline-callout-title">Tahta Düzeltme Notu (Video 22, 28:59)</div>
-        <p>Hoca tahtada $9D_1^2 - 4 = 0$ yazıp sonra $9$'u atlayarak $m=\pm 2$ kullandı ve $y_h(x) = C_1(3x+2)^2 + C_2(3x+2)^{-2}$ yazdı. Gerçekte $[9D_1^2-36] = 9(D_1^2-4)$ olduğu için <strong>sol tarafta $9$ doğru</strong>dur ve kökler gerçekten $m = \pm 2$'dir! Yani $y_{p2} = -\frac{1}{3}\cdot\frac{1}{9(0-4)} = +\frac{1}{108}$; $y_{p1} = \frac{1}{27}\cdot\frac{e^{2t}}{D_1^2-4}$ ise $a=2$ köküyle çakıştığından öğrenciye ödev bırakıldı ($y_{p1} = \frac{te^{2t}}{108}$).</p>
-      </div>
+<article class="question-card"><div class="question-header"><span class="question-badge">Legendre 4</span><span class="method-badge">Üç parçalı sağ taraf</span></div>
+<p class="question-statement">$(2x-3)^2y'' - 6(2x-3)y' + 12y = 2x + 3 + \ln(2x-3)$</p>
+<div class="solution-block">
+<ol class="solution-steps">
+<li><strong>Dönüşüm:</strong> $2x - 3 = e^t$, yani $a = 2$. Sağ tarafta $2x + 3 = e^t + 6$ ve $\ln(2x-3) = t$ olur.
+$$4D_1(D_1-1) - 12D_1 + 12 = 4(D_1^2 - 4D_1 + 3) = 4(D_1-1)(D_1-3)$$
+$$4(D_1-1)(D_1-3)\,y = e^t + 6 + t$$</li>
+<li><strong>Homojen çözüm:</strong> $y_h = C_1e^t + C_2e^{3t}$.</li>
+<li><strong>$e^t$ parçası:</strong> $D_1 = 1$ yalnızca <span style="white-space:nowrap">$(D_1-1)$'i</span> sıfırlıyor. O çarpan $D_1$ olur, diğerine düz $1$ yazılır:
+$$\frac{e^t}{4\cdot D_1\cdot(1-3)} = -\frac{e^t}{8}\cdot\frac{1}{D_1}(1) = -\frac{te^t}{8}$$</li>
+<li><strong>$6$ parçası:</strong> $D_1 = 0$ yaz: $\dfrac{6}{4(-1)(-3)} = \dfrac12$.</li>
+<li><strong>$t$ parçası</strong> (hoca ödev bıraktı): $y = At + B$ dene. $4(D_1^2 - 4D_1 + 3)(At + B) = 12At + 12B - 16A$ ve bu <span style="white-space:nowrap">$t$'ye</span> eşit olmalı. $A = \dfrac{1}{12}$, $B = \dfrac19$.</li>
+<li><strong>Topla ve <span style="white-space:nowrap">$x$'e</span> dön.</strong> $\dfrac12 + \dfrac19 = \dfrac{11}{18}$.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$y(x) = C_1(2x-3) + C_2(2x-3)^3 - \dfrac{(2x-3)\ln(2x-3)}{8} + \dfrac{\ln(2x-3)}{12} + \dfrac{11}{18}$</span></div>
+</div></article>
 
-      <h4>Ek Legendre Örneği (Video 22, 35:20–45:30)</h4>
-      <p><strong>Dönüşüm:</strong> $2x-3 = e^t$ ($a=2$), denklem: $4(D_1-1)(D_1-3)y = e^t + 6 + t$.</p>
-      <ol>
-        <li>Homojen: $y_h(t) = C_1 e^t + C_2 e^{3t}$.</li>
-        <li>$y_{p1} = \dfrac{e^t}{4 D_1 (1-3)} = -\dfrac{t e^t}{8}$.</li>
-        <li>$y_{p2} = \dfrac{6}{4(-1)(-3)} = \dfrac{1}{2}$.</li>
-        <li>$y_{p3}$ (ödev olarak bırakıldı, doğrulanan sonuç): $\dfrac{t}{12} + \dfrac{1}{9}$.</li>
-      </ol>
-      <p><span class="hl">$x$'e dönüş:</span> $y(x) = C_1(2x-3) + C_2(2x-3)^3 - \dfrac{(2x-3)\ln(2x-3)}{8} + \dfrac{1}{2} + \dfrac{\ln(2x-3)}{12} + \dfrac{1}{9}$</p>
-    </div>
+<div class="section-bar" id="vize"><span class="sec-num">04</span>Hocanın derste çözdüğü 11 vize sorusu</div>
+<p>Hoca vizede 15 konu başlığı olduğunu, herkese benzer zorlukta sorular geldiğini söylüyor. Bazı soruların sayıları değişik iki hâli var.</p>
+<div class="topic-heading-wrap" style="margin-top:20px"><h2 class="topic-title">Bilgi soruları</h2></div>
+<div class="table-wrap"><table class="hand-table"><thead><tr><th>Soru</th><th>Cevap</th><th>Akılda kalsın</th></tr></thead><tbody><tr><td><strong>1.</strong> Seri RLC devresinin denklemi</td><td>Lineer, <strong>2. mertebe</strong></td><td>Mertebe, enerji depolayan eleman sayısıdır. Burada iki tane var: $L$ ve $C$.</td></tr>
+<tr><td><strong>2.</strong> RL devresinin denklemi</td><td>Lineer, <strong>1. mertebe</strong></td><td>Enerji depolayan tek eleman $L$. Direnç enerji depolamaz.</td></tr>
+<tr><td><strong>3.</strong> Diferansiyel denklemlerin genel özellikleri</td><td>Dinamik sistemleri modeller. Çözümü fonksiyondur. Rastgele olmayan (deterministik) süreçleri anlatır. <strong>Üç</strong> tür çözümü olabilir: genel, özel, aykırı.</td><td>“Statik”, “çözümü sayıdır” ve “iki tür çözüm” diyen şıklar yanlıştır. Aykırı çözüm, genel çözümde <span style="white-space:nowrap">$C$'ye</span> hangi sayıyı versen çıkmayan çözümdür.</td></tr>
+<tr><td><strong>4.</strong> Clairaut denklemi</td><td>$y = xp + f(p)$, $\;p = y'$</td><td><span style="white-space:nowrap">$x$'in</span> yanında yalnız $p$ durur.</td></tr>
+<tr><td><strong>5.</strong> Bernoulli denklemi</td><td>$y' + P(x)y = Q(x)y^n$</td><td>$n = 0$ ise lineer, $n = 1$ ise değişkenlerine ayrılabilir.</td></tr>
+<tr><td><strong>7.</strong> Lineer olanı tanıma</td><td>$y' + \dfrac{y}{x} = \sin x$ ve $y' + x^{-1}y = 2\sin x$ lineerdir ($x \ne 0$)</td><td>$y$ ve $y'$ birinci kuvvette ve birbiriyle çarpılmıyor. <span style="white-space:nowrap">$x$'in</span> nasıl göründüğü lineerliği bozmaz.</td></tr>
+<tr><td><strong>8.</strong> Homojen fonksiyon testi</td><td>$f(tx, ty) = t^nf(x,y)$ oluyorsa homojen</td><td>$x$ yerine $tx$, $y$ yerine $ty$ yaz; $t$ tek başına dışarı çıkabiliyor mu diye bak.</td></tr>
+</tbody></table></div>
+<div class="topic-heading-wrap" style="margin-top:20px"><h2 class="topic-title">İşlem soruları</h2></div>
+<article class="question-card"><div class="question-header"><span class="question-badge">Vize 6</span><span class="method-badge">Tam diferansiyel mi?</span></div>
+<p class="question-statement">İki denklem de tam diferansiyel mi? $\;$ <strong>a)</strong> $(x + \sin y)\,dx + (x\cos y - 2y)\,dy = 0$ $\;$ <strong>b)</strong> $(y\cos x + \cos y)\,dx + (\sin x - x\sin y)\,dy = 0$</p>
+<div class="solution-block">
+<p><span style="white-space:nowrap">$dx$'in</span> yanındakine $M$, <span style="white-space:nowrap">$dy$'nin</span> yanındakine $N$ de. <span style="white-space:nowrap">$M$'nin</span> <span style="white-space:nowrap">$y$'ye</span> göre türevi ile <span style="white-space:nowrap">$N$'nin</span> <span style="white-space:nowrap">$x$'e</span> göre türevi eşitse denklem tamdır.</p>
+<ul class="solution-steps">
+<li><strong>a)</strong> $M_y = \cos y$ ve $N_x = \cos y$. Eşit, <strong>tam diferansiyel</strong>.</li>
+<li><strong>b)</strong> $M_y = \cos x - \sin y$ ve $N_x = \cos x - \sin y$. Eşit, <strong>tam diferansiyel</strong>.</li>
+</ul>
+</div>
+<div class="inline-callout inline-callout--warning"><div class="inline-callout-title">Videoyu izliyorsan</div>
+<p>b'de <span style="white-space:nowrap">$M$'nin</span> içindeki $\cos y$ tahtaya yazılmamış, ama türev alınırken kullanılmış. Doğru soru yukarıdaki gibi.</p>
+</div>
+</article>
 
-    <div class="card single">
-      <h3>Video 22 (45:40–70:27) — Videoda Çözülen 11 Vize Sınav Sorusu</h3>
-      <ol>
-        <li><span class="exam-badge exam-badge--vize">Vize 1</span> <strong>Seri RLC devresi:</strong> Lineerdir, <strong>2. mertebedendir</strong> (2 enerji depolama elemanı: $L, C$).</li>
-        <li><span class="exam-badge exam-badge--vize">Vize 2</span> <strong>RL devresi:</strong> Lineerdir, <strong>1. mertebedendir</strong> (1 enerji depolama elemanı: $L$).</li>
-        <li><span class="exam-badge exam-badge--vize">Vize 3</span> <strong>Diferansiyel denklemlerin genel özellikleri:</strong>
-          <ul>
-            <li>Dinamik sistemleri modeller (statik değil).</li>
-            <li>Çözüm kümesi fonksiyon(lar)dır (sayı değil).</li>
-            <li>Deterministik (rastgele olmayan) süreçleri modeller.</li>
-            <li>Genel, özel ve <strong>aykırı (zarf)</strong> olmak üzere <strong>3</strong> tip çözüm olabilir.</li>
-          </ul>
-        </li>
-        <li><span class="exam-badge exam-badge--vize">Vize 4</span> <strong>Clairaut denklemi:</strong> Formu $y = xp + f(p)$ ($p=y'$).</li>
-        <li><span class="exam-badge exam-badge--vize">Vize 5</span> <strong>Bernoulli denklemi:</strong> Formu $y' + P(x)y = Q(x)y^n$ ($n=0 \to$ lineer, $n=1 \to$ değişkenlerine ayrılabilir).</li>
-        <li><span class="exam-badge exam-badge--vize">Vize 6</span> <strong>Tam diferansiyel denklem (2 versiyon):</strong>
-          <ul>
-            <li>$(x+\sin y)\,dx + (x\cos y - 2y)\,dy = 0$: $\frac{\partial M}{\partial y} = \cos y = \frac{\partial N}{\partial x} \implies$ <strong>tam dif.</strong></li>
-            <li>$(y\cos x + \cos y)\,dx + (\sin x - x\sin y)\,dy = 0$ (videoda $M$'deki $\cos y$ atlanarak okunmuştu): $\frac{\partial M}{\partial y} = \frac{\partial N}{\partial x} = \cos x - \sin y \implies$ <strong>tam dif.</strong></li>
-          </ul>
-        </li>
-        <li><span class="exam-badge exam-badge--vize">Vize 7</span> <strong>1. mertebe lineer dif. denklem:</strong> $y' + \frac{y}{x} = \sin x$ ve $y' + x^{-1}y = 2\sin x$ ($x\ne 0$) formları lineerdir.</li>
-        <li><span class="exam-badge exam-badge--vize">Vize 8</span> <strong>Homojenlik testi:</strong> $f(tx, ty) = t^n f(x, y)$ sağlanıyorsa homojen, değilse değildir.</li>
-        <li><span class="exam-badge exam-badge--vize">Vize 9</span> <strong>RL devresi BDP ($i(0)=0$):</strong> Genel çözüm $i(t) = \dfrac{V}{R}\left(1 - e^{-\frac{R}{L}t}\right)$.
-          <ul>
-            <li>Versiyon A ($V=5\text{ V}, R=50\,\Omega, L=1\text{ H}$): $i(t) = 0{,}1 - 0{,}1e^{-50t}\;\text{A}$.</li>
-            <li>Versiyon B ($V=100\text{ V}, R=10\,\Omega, L=2\text{ H}$): $i(t) = 10 - 10e^{-5t}\;\text{A}$.</li>
-          </ul>
-        </li>
-        <li><span class="exam-badge exam-badge--vize">Vize 10</span> <strong>Bakteri / Popülasyon artışı ($N(t)=N_0 e^{kt}$):</strong>
-          <ul>
-            <li>Versiyon A (4 saatte 2 katı $\implies e^{4k}=2$): 12 saatte $N(12) = N_0(e^{4k})^3 = 8N_0$.</li>
-            <li>Versiyon B (2 saatte 3 katı $\implies e^{2k}=3$): 8 saatte $N(8) = N_0(e^{2k})^4 = 81N_0$.</li>
-          </ul>
-        </li>
-        <li><span class="exam-badge exam-badge--vize">Vize 11</span> <strong>Wronski determinantı ($3\times 3$):</strong>
-          $$W(\sin^2 x,\; -\cos^2 x,\; x) = \begin{vmatrix}\sin^2 x & -\cos^2 x & x \\ \sin 2x & \sin 2x & 1 \\ 2\cos 2x & 2\cos 2x & 0\end{vmatrix} = -2\cos 2x(\sin^2 x + \cos^2 x) = -2\cos 2x$$
-        </li>
-      </ol>
-    </div>
+<article class="question-card"><div class="question-header"><span class="question-badge">Vize 9</span><span class="method-badge">RL devresi, başlangıçta akım yok</span></div>
+<p class="question-statement">$i(0) = 0$ olan seri RL devresinde <span style="white-space:nowrap">$i(t)$'yi</span> bul. $\;$ <strong>a)</strong> $V = 5$ V, $R = 50\,\Omega$, $L = 1$ H $\;$ <strong>b)</strong> $V = 100$ V, $R = 10\,\Omega$, $L = 2$ H</p>
+<div class="solution-block">
+<p>Akım sıfırdan başlar ve $V/R$ değerine doğru yükselir. Ne kadar hızlı yükseleceğini $R/L$ belirler:</p>
+<div class="eq-block">$$i(t) = \frac{V}{R}\left(1 - e^{-\frac{R}{L}t}\right)$$</div>
+<ul class="solution-steps">
+<li><strong>a)</strong> $\dfrac{V}{R} = 0{,}1$ ve $\dfrac{R}{L} = 50$. Sonuç: $i(t) = 0{,}1 - 0{,}1e^{-50t}$ A.</li>
+<li><strong>b)</strong> $\dfrac{V}{R} = 10$ ve $\dfrac{R}{L} = 5$. Sonuç: $i(t) = 10 - 10e^{-5t}$ A.</li>
+</ul>
+<p>Bu formül yalnızca $i(0) = 0$ iken geçerlidir.</p>
+</div></article>
+
+<article class="question-card"><div class="question-header"><span class="question-badge">Vize 10</span><span class="method-badge">Bakteri çoğalması</span></div>
+<p class="question-statement"><strong>a)</strong> 4 saatte 2 katına çıkan bakteri sayısı 12 saatte kaç katına çıkar? $\;$ <strong>b)</strong> 2 saatte 3 katına çıkan, 8 saatte kaç katına çıkar?</p>
+<div class="solution-block">
+<p>Model $N(t) = N_0e^{kt}$. <span style="white-space:nowrap">$k$'yi</span> hesaplamaya gerek yok, soruyu “kaç kez katlandı?” diye düşün.</p>
+<ul class="solution-steps">
+<li><strong>a)</strong> 12 saatte 3 tane 4 saat var. Her birinde 2 katına çıkar: $2^3 = 8$. $\;N(12) = 8N_0$.</li>
+<li><strong>b)</strong> 8 saatte 4 tane 2 saat var. Her birinde 3 katına çıkar: $3^4 = 81$. $\;N(8) = 81N_0$.</li>
+</ul>
+</div></article>
+
+<article class="question-card"><div class="question-header"><span class="question-badge">Vize 11</span><span class="method-badge">Wronski determinantı</span></div>
+<p class="question-statement">$W(\sin^2x,\; -\cos^2x,\; x)$ determinantını hesapla.</p>
+<div class="solution-block">
+<ol class="solution-steps">
+<li><strong>Türevler:</strong> $(\sin^2x)' = 2\sin x\cos x = \sin 2x$. $\;(-\cos^2x)' = 2\cos x\sin x = \sin 2x$. İkinci türevlerin ikisi de $2\cos 2x$.</li>
+<li><strong>Determinantı kur:</strong>
+$$W = \begin{vmatrix} \sin^2x & -\cos^2x & x \\ \sin 2x & \sin 2x & 1 \\ 2\cos 2x & 2\cos 2x & 0 \end{vmatrix}$$</li>
+<li><strong>Üçüncü sütuna göre aç.</strong> <span style="white-space:nowrap">$x$'in</span> çarpanı sıfırdır, çünkü alttaki iki satırın ilk iki sütunu birbirinin aynısı. Geriye <span style="white-space:nowrap">$1$'in</span> terimi kalır:
+$$W = -1\cdot\left(2\sin^2x\cos 2x + 2\cos^2x\cos 2x\right) = -2\cos 2x\,(\sin^2x + \cos^2x)$$</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$W = -2\cos 2x$. Özdeş olarak sıfır değil, fonksiyonlar lineer bağımsız.</span></div>
+</div></article>
+<footer class="sheet-footer"><span>Diferansiyel Denklemler · Fasikül 01</span><span>Video 17, 18, 19 ve 22</span></footer>
+
   </main>
 </body>
 </html>

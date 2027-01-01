@@ -22,364 +22,180 @@
   </nav>
 
   <main class="notebook-sheet">
-    <!-- KAPAK -->
-    <header class="sheet-header single-col">
-      <div>
-        <span class="module-badge">Fasikül 02 · Video 23–25</span>
-        <span class="course-label">Diferansiyel Denklemler · Konu Anlatımı</span>
-        <h1 class="sheet-title">Laplace Dönüşümleri, Devre Çözümü ve Transfer Fonksiyonu</h1>
-        <p class="sheet-subtitle">
-          Laplace dönüşümünün tanımından temel kurallara, $s$-kaydırma ve parçalı fonksiyonlardan
-          RC/RL/RLC devrelerinin $s$-ekseninde çözümüne, geçmiş bütünleme sorusundan transfer
-          fonksiyonu, sıfır/kutup kararlılık analizi ve akciğer solunum sistemi modeline kadar eksiksiz ders notları.
-        </p>
-        <div class="source-pills">
-          <span class="source-pill">Video 23 · 70:41</span>
-          <span class="source-pill">Video 24 · 64:10</span>
-          <span class="source-pill">Video 25 · 63:03</span>
-          <span class="tag red">16 Örnek + 7 Ödev</span>
-          <span class="tag teal">Biyomedikal Model + Büt Sorusu</span>
-        </div>
-      </div>
-    </header>
+<header class="sheet-header single-col"><div><span class="module-badge">Fasikül 02</span><span class="course-label">Diferansiyel Denklemler</span><h1 class="sheet-title">Laplace Dönüşümleri, Devre Çözümü ve Transfer Fonksiyonu</h1><p class="sheet-subtitle">Türevli denklemi dört işlemle çözülür hâle getiren yöntem, bunun devrelere uygulanışı ve sistemleri tek bir kesirle anlatan transfer fonksiyonu.</p><div class="tag-row"><span class="tag teal">Laplace tablosu</span><span class="tag teal">RC, RL, RLC devreleri</span><span class="tag brown">Bütünleme sorusu</span><span class="tag ">Kutuplar ve kararlılık</span><span class="tag ">Akciğer modeli</span></div></div></header>
+<nav class="side-box theory" aria-label="Bu sayfada" style="margin-bottom:18px"><span class="stitle">Bu sayfada</span><ol style="margin:4px 0;padding-left:22px;font-size:16.5px"><li><a href="#laplace" style="color:inherit">Laplace dönüşümü: tanım, tablo, örnekler (Video 23)</a></li><li><a href="#devre" style="color:inherit">Laplace ile devre çözümü (Video 24)</a></li><li><a href="#transfer" style="color:inherit">Transfer fonksiyonu, sıfırlar ve kutuplar (Video 25)</a></li><li><a href="#akciger" style="color:inherit">Akciğerin devre modeli (Video 25)</a></li><li><a href="#tekrar" style="color:inherit">Sınavdan önce bak</a></li></ol></nav>
 
-    <!-- =================================================================== -->
-    <!-- BÖLÜM 1 — VİDEO 23                                                  -->
-    <!-- =================================================================== -->
-    <div class="section-bar">
-      <span class="sec-num">01</span>Video 23 · Laplace Dönüşümlerine Giriş, Temel Kurallar ve $s$-Kaydırma (70:41)
-    </div>
+<div class="section-bar" id="laplace"><span class="sec-num">01</span>Laplace dönüşümü</div>
+<div class="note-row"><div class="main-col">
+<div class="side-box intuition" style="font-size:16.5px;margin:10px 0"><span class="stitle">Neden böyle bir şeye ihtiyacımız var?</span>
+<p>Türev içeren denklemi çözmek zordur, toplama ve çarpma içeren denklemi çözmek kolaydır. Laplace dönüşümü birincisini ikincisine çevirir.</p>
+<p>Üç adımlı bir gidiş dönüş gibi düşün: zaman dünyasındaki ($t$) denklemi $s$ dünyasına taşı, orada sıradan cebirle çöz, cevabı zamana geri getir.</p>
+<p>Ek bir kolaylığı var: başlangıç koşulları daha ilk adımda denkleme girer. Sonradan $C_1, C_2$ aramazsın.</p>
+</div>
 
-    <section class="topic-section">
-      <div class="note-row">
-        <div class="main-col">
-          <div class="topic-heading-wrap">
-            <span class="topic-num">1</span>
-            <h2 class="topic-title">Neden Laplace Dönüşümü? Tanım ve Çekirdek</h2>
-          </div>
-          <p>
-            Laplace dönüşümü; devre teorisi, kontrol sistemleri, sinyaller ve sistemler ile biyomedikal
-            kontrol gibi mühendislik alanlarında <strong>sabit katsayılı ve lineer</strong> diferansiyel
-            denklemleri çözmek için kullanılır. Zaman eksenindeki ($t \ge 0$) türev/integral içeren
-            denklemi frekans ($s$) ekseninde <strong>cebirsel bir denkleme</strong> çevirir.
-          </p>
-          <div class="formula-box formula-box--key">
-            <span class="formula-label">Laplace Dönüşümü Tanımı ($t \ge 0$ için)</span>
-            $$\mathcal{L}\{f(t)\} = F(s) = \int_0^\infty f(t)\,e^{-st}\,dt, \qquad \mathcal{L}^{-1}\{F(s)\} = f(t)$$
-          </div>
-          <ul>
-            <li><strong>Çekirdek fonksiyon:</strong> $e^{-st}$ ($t$ saniye birimindeyse $s$ birimi $1/\text{s}$ olur).</li>
-            <li><strong>Genelleştirilmiş integral:</strong> Üst sınır $\infty$ olduğunda limit olarak hesaplanır:
-              $\int_0^\infty g(t)\,dt = \lim_{a\to\infty}\int_0^a g(t)\,dt$.</li>
-            <li><strong>Başlangıç değer problemleri:</strong> Başlangıç koşulları dönüşüm sırasında doğrudan
-              denkleme girer; ayrıca sabit $C_1, C_2$ bulmak gerekmez.</li>
-          </ul>
-        </div>
+<div class="formula-box formula-box--key"><span class="formula-label">Tanım ($t \ge 0$)</span>
+<div class="eq-block">$$F(s) = \mathcal{L}\{f(t)\} = \int_0^\infty f(t)\,e^{-st}\,dt$$</div>
+<p>Geri dönüşün adı <strong>ters Laplace</strong>: $\mathcal{L}^{-1}\{F(s)\} = f(t)$.</p>
+</div>
+<ul class="solution-steps">
+<li><span style="white-space:nowrap">$e^{-st}$'ye</span> <strong>çekirdek</strong> denir. $t$ büyüdükçe sıfıra gittiği için integralin sonlu bir sayı vermesini sağlar.</li>
+<li>Üst sınırın $\infty$ olması “önce <span style="white-space:nowrap">$a$'ya</span> kadar integral al, sonra $a \to \infty$ limitine bak” demektir. Buna genelleştirilmiş integral denir.</li>
+<li>$t$ saniye ise <span style="white-space:nowrap">$s$'nin</span> birimi $1/$saniyedir.</li>
+</ul>
+<div class="theorem-box"><span class="theorem-title">Laplace ile denklem çözme</span>
+<ol class="solution-steps">
+<li>Denklemin iki tarafının Laplace dönüşümünü al, başlangıç koşullarını yerine koy.</li>
+<li><span style="white-space:nowrap">$Y(s)$'yi</span> (ya da <span style="white-space:nowrap">$I(s)$'yi</span>) yalnız bırak.</li>
+<li>Kesri, tabloda tanıdığın küçük kesirlere ayır (basit kesirler).</li>
+<li>Tabloyu tersten okuyarak zamana dön.</li>
+</ol>
+</div>
+</div><aside class="margin-col">
+<div class="margin-note margin-note--tip"><div class="margin-note-label">Ne zaman kullanılır?</div>
+<p>Denklem <strong>lineer</strong> ve <strong>sabit katsayılı</strong> olmalı, $t \ge 0$ için çalışılmalı.</p>
+<p>Devre teorisi, kontrol, sinyaller ve biyomedikal kontrolde hep karşına çıkar.</p>
+</div>
+</aside></div>
 
-        <aside class="margin-col">
-          <div class="margin-note">
-            <span class="margin-note-kind">Sezgi</span>
-            <div class="margin-note-label">Köprü Mantığı</div>
-            <p>
-              Zaman ekseninde türev ve integral almak zor olabilir. Laplace ile
-              <strong>cebirsel dünyaya ($s$)</strong> geçeriz, orada sadece toplama-çıkarma ve
-              basit kesirlere ayırma yaparız, sonra $\mathcal{L}^{-1}$ ile zamana geri döneriz.
-            </p>
-          </div>
-          <div class="margin-note margin-note--tip">
-            <span class="margin-note-kind">Hatırlatma</span>
-            <div class="margin-note-label">Ne Zaman Uygulanır?</div>
-            <p>
-              Sadece <strong>sabit katsayılı lineer</strong> denklemler ve $t \ge 0$ bölgesi için!
-              $e^{-st}$ terimi $s$ yeterince büyükken ($s > a$) $t \to \infty$ iken $0$'a gider.
-            </p>
-          </div>
-        </aside>
-      </div>
-    </section>
+<div class="topic-heading-wrap" style="margin-top:20px"><h2 class="topic-title">Laplace tablosu</h2></div>
+<div class="note-row"><div class="main-col">
+<div class="table-wrap"><table class="hand-table"><thead><tr><th>Zamanda $f(t)$</th><th><span style="white-space:nowrap">$s$'de</span> $F(s)$</th><th>Nasıl hatırlarım?</th></tr></thead><tbody><tr><td>$a$ (sabit)</td><td>$\dfrac{a}{s}$</td><td>Sabit sayı, <span style="white-space:nowrap">$s$'ye</span> bölünür</td></tr>
+<tr><td>$u(t)$ (birim basamak)</td><td>$\dfrac1s$</td><td>$t \ge 0$ için değeri 1, yani sabit 1 gibi</td></tr>
+<tr><td>$\delta(t)$ (dürtü)</td><td>$1$</td><td>Alanı 1 olan çok kısa darbe</td></tr>
+<tr><td>$t$</td><td>$\dfrac{1}{s^2}$</td><td>$t^n$ kuralında $n = 1$</td></tr>
+<tr><td>$t^2$</td><td>$\dfrac{2}{s^3}$</td><td>$t^n$ kuralında $n = 2$</td></tr>
+<tr><td>$t^n$</td><td>$\dfrac{n!}{s^{n+1}}$</td><td>Üste faktöriyel, alta kuvvetin bir fazlası</td></tr>
+<tr><td>$e^{at}$</td><td>$\dfrac{1}{s-a}$</td><td>Üsteki $+a$, paydada $-a$ olur</td></tr>
+<tr><td>$\sin at$</td><td>$\dfrac{a}{s^2+a^2}$</td><td>Üstte sabit $a$</td></tr>
+<tr><td>$\cos at$</td><td>$\dfrac{s}{s^2+a^2}$</td><td>Üstte $s$</td></tr>
+<tr><td>$e^{at}f(t)$</td><td>$F(s-a)$</td><td><strong>$s$-kaydırma:</strong> her $s$ yerine $s-a$ yaz</td></tr>
+<tr><td>$e^{at}t^n$</td><td>$\dfrac{n!}{(s-a)^{n+1}}$</td><td>$t^n$ satırı, kaydırılmış</td></tr>
+<tr><td>$e^{at}\sin bt$</td><td>$\dfrac{b}{(s-a)^2+b^2}$</td><td>Sinüs satırı, kaydırılmış</td></tr>
+<tr><td>$e^{at}\cos bt$</td><td>$\dfrac{s-a}{(s-a)^2+b^2}$</td><td>Kosinüs satırı, kaydırılmış. Üstteki $s$ de kayar</td></tr>
+<tr><td>$f'(t)$</td><td>$sF(s) - f(0)$</td><td>Türev, $s$ ile çarpmaya dönüşür</td></tr>
+<tr><td>$\displaystyle\int_0^t f(\tau)\,d\tau$</td><td>$\dfrac{F(s)}{s}$</td><td>İntegral, <span style="white-space:nowrap">$s$'ye</span> bölmeye dönüşür</td></tr>
+</tbody></table></div>
+</div><aside class="margin-col">
+<div class="margin-note margin-note--warning"><div class="margin-note-label">İşarete dikkat</div>
+<p>$e^{at}$ varsa $s$ yerine $s - a$,</p>
+<p>$e^{-at}$ varsa $s$ yerine $s + a$.</p>
+<p>İşaret hep ters döner. En sık yapılan hata budur.</p>
+</div>
+<div class="margin-note margin-note--tip"><div class="margin-note-label">Toplam ve sabit çarpan</div>
+<p>Toplamın dönüşümü, dönüşümlerin toplamıdır. Sabit çarpan dışarı çıkar. Buna <strong>lineerlik</strong> denir:</p>
+<p>$\mathcal{L}\{af + bg\} = aF(s) + bG(s)$</p>
+</div>
+<div class="margin-note margin-note--theory"><div class="margin-note-label">Dürtü ve basamak</div>
+<p><strong>Basamak</strong> $u(t)$: bir anahtarın <span style="white-space:nowrap">$t=0$'da</span> kapanması gibi, 0'dan 1'e çıkar ve orada kalır.</p>
+<p><strong>Dürtü</strong> $\delta(t)$: çok kısa sürede gelen çok yüksek bir vuruş; altındaki alan 1'dir.</p>
+</div>
+</aside></div>
 
-    <!-- Kompakt Laplace Tablosu -->
-    <section class="topic-section">
-      <div class="note-row">
-        <div class="main-col">
-          <div class="topic-heading-wrap">
-            <span class="topic-num">2</span>
-            <h2 class="topic-title">Kompakt Temel Laplace Dönüşüm Tablosu</h2>
-          </div>
-          <div class="table-wrap">
-            <table class="hand-table">
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>Zaman Ekseni $f(t)$</th>
-                  <th>$s$-Ekseni $F(s) = \mathcal{L}\{f(t)\}$</th>
-                  <th>Not / Koşul</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td>1</td><td>$a$ (sabit) veya $a\,u(t)$</td><td>$\dfrac{a}{s}$</td><td>$s &gt; 0$</td></tr>
-                <tr><td>2</td><td>$t$</td><td>$\dfrac{1}{s^2}$</td><td>$s &gt; 0$</td></tr>
-                <tr><td>3</td><td>$t^2$</td><td>$\dfrac{2!}{s^3} = \dfrac{2}{s^3}$</td><td>$s &gt; 0$</td></tr>
-                <tr><td>4</td><td>$t^n$ ($n \in \mathbb{N}$)</td><td>$\dfrac{n!}{s^{n+1}}$</td><td>$s &gt; 0$</td></tr>
-                <tr><td>5</td><td>$e^{at}$</td><td>$\dfrac{1}{s-a}$</td><td>$s &gt; a$</td></tr>
-                <tr><td>6</td><td>$\sin(at)$</td><td>$\dfrac{a}{s^2+a^2}$</td><td>Payda sabit $a$</td></tr>
-                <tr><td>7</td><td>$\cos(at)$</td><td>$\dfrac{s}{s^2+a^2}$</td><td>Payda değişken $s$</td></tr>
-                <tr><td>8</td><td>$\delta(t)$ (Dirac dürtü)</td><td>$1$</td><td>Alanı $1$ olan impuls</td></tr>
-                <tr><td>9</td><td>$u(t)$ (birim basamak)</td><td>$\dfrac{1}{s}$</td><td>$t \ge 0$ için $1$</td></tr>
-                <tr><td>10</td><td>$e^{at} f(t)$ ($s$-kaydırma)</td><td>$F(s-a)$</td><td>$s$ yerine $s-a$ yaz</td></tr>
-                <tr><td>11</td><td>$e^{at} t^n$</td><td>$\dfrac{n!}{(s-a)^{n+1}}$</td><td>Kaydırma + #4</td></tr>
-                <tr><td>12</td><td>$e^{at}\sin(bt)$</td><td>$\dfrac{b}{(s-a)^2+b^2}$</td><td>Kaydırma + #6</td></tr>
-                <tr><td>13</td><td>$e^{at}\cos(bt)$</td><td>$\dfrac{s-a}{(s-a)^2+b^2}$</td><td>Kaydırma + #7</td></tr>
-                <tr><td>14</td><td>$f'(t)$ (türev kuralı)</td><td>$sF(s) - f(0)$</td><td>Başlangıç koşulu girer</td></tr>
-                <tr><td>15</td><td>$\displaystyle\int_0^t f(\tau)\,d\tau$</td><td>$\dfrac{F(s)}{s}$</td><td>İntegral kuralı</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+<div class="topic-heading-wrap" style="margin-top:20px"><h2 class="topic-title">Tablo nereden geliyor?</h2></div>
+<article class="question-card"><div class="question-header"><span class="question-badge">Örnek 1 ve 2</span><span class="method-badge">Tanımdan</span></div>
+<p class="question-statement">Tanımı kullanarak $f(t) = 1$ ve <span style="white-space:nowrap">$f(t) = e^{at}$'nin</span> Laplace dönüşümünü bul.</p>
+<div class="solution-block">
+<ul class="solution-steps">
+<li><strong>$f(t) = 1$:</strong> Yalnız çekirdeğin integralini alırız.
+$$F(s) = \int_0^\infty e^{-st}\,dt = \left[\frac{e^{-st}}{-s}\right]_0^\infty = 0 - \left(-\frac1s\right) = \frac1s \qquad (s > 0)$$
+Üst sınırda $e^{-st}$ sıfıra gider, alt sınırda $e^0 = 1$ olur. $1$ yerine $a$ olsaydı sonuç $\dfrac as$ çıkardı.</li>
+<li><strong>$f(t) = e^{at}$:</strong> İki üsteli birleştir. Geriye aynı integral kalır, yalnız <span style="white-space:nowrap">$s$'nin</span> yerinde $s-a$ vardır.
+$$F(s) = \int_0^\infty e^{-(s-a)t}\,dt = \frac{1}{s-a} \qquad (s > a)$$</li>
+</ul>
+</div></article>
 
-        <aside class="margin-col">
-          <div class="margin-note margin-note--theory">
-            <span class="margin-note-kind">Kısayol</span>
-            <div class="margin-note-label">sin mi, cos mu?</div>
-            <p>
-              <strong>c</strong>os'ta payda <strong>s</strong> var ($\frac{s}{s^2+a^2}$).<br>
-              <strong>s</strong>in'de payda sabit <strong>a</strong> var ($\frac{a}{s^2+a^2}$).
-            </p>
-          </div>
-          <div class="margin-note margin-note--warning">
-            <span class="margin-note-kind">Dikkat</span>
-            <div class="margin-note-label">Kaydırma İşareti</div>
-            <p>
-              $e^{at}$ varsa $s \to s - a$,<br>
-              $e^{-at}$ varsa $s \to s + a$!<br>
-              İşareti ters yazmak en sık yapılan sınav hatasıdır.
-            </p>
-          </div>
-        </aside>
-      </div>
-    </section>
+<article class="question-card"><div class="question-header"><span class="question-badge">Örnek 3 ve 4</span><span class="method-badge">Kısmi integrasyon</span></div>
+<p class="question-statement">Tanımı kullanarak $f(t) = t$ ve <span style="white-space:nowrap">$f(t) = t^2$'nin</span> Laplace dönüşümünü bul.</p>
+<div class="solution-block">
+<p>İki fonksiyonun çarpımının integrali var, bu yüzden kısmi integrasyon kullanırız: $\int u\,dv = uv - \int v\,du$.</p>
+<ul class="solution-steps">
+<li><strong>$f(t) = t$:</strong> $u = t$ ve $dv = e^{-st}dt$ seç. O zaman $du = dt$, $\;v = -\dfrac{e^{-st}}{s}$.
+$$F(s) = \underbrace{\left[-\frac{te^{-st}}{s}\right]_0^\infty}_{0} + \frac1s\underbrace{\int_0^\infty e^{-st}\,dt}_{1/s} = \frac{1}{s^2}$$</li>
+<li><strong>$f(t) = t^2$:</strong> $u = t^2$ seç, $du = 2t\,dt$. Geriye bir önceki integral kalır:
+$$F(s) = 0 + \frac2s\underbrace{\int_0^\infty te^{-st}\,dt}_{1/s^2} = \frac{2}{s^3}$$</li>
+</ul>
+<p>Her adımda kuvvet bir iner, önüne bir çarpan gelir. Böyle devam edince $\mathcal{L}\{t^n\} = \dfrac{n!}{s^{n+1}}$ çıkar.</p>
+</div></article>
 
-    <!-- Video 23 Örnek 1–7 -->
-    <section class="topic-section">
-      <div class="topic-heading-wrap">
-        <span class="topic-num">3</span>
-        <h2 class="topic-title">Video 23 · Tanımdan, Lineerlikten ve $s$-Kaydırmadan Örnekler</h2>
-      </div>
+<div class="topic-heading-wrap" style="margin-top:20px"><h2 class="topic-title">Tabloyu kullanma</h2></div>
+<article class="question-card"><div class="question-header"><span class="question-badge">Örnek 5</span><span class="method-badge">Lineerlik</span></div>
+<p class="question-statement">Aşağıdakilerin Laplace dönüşümünü tablodan yaz.</p>
+<div class="solution-block">
+<p>Her terimi ayrı ayrı çevir, sabit çarpanı olduğu gibi bırak.</p>
+<div class="table-wrap"><table class="hand-table"><thead><tr><th>$f(t)$</th><th>$F(s)$</th></tr></thead><tbody><tr><td>$2t + 7$</td><td>$\dfrac{2}{s^2} + \dfrac7s$</td></tr>
+<tr><td>$6t^2 - 3t + 2$</td><td>$6\cdot\dfrac{2}{s^3} - 3\cdot\dfrac{1}{s^2} + \dfrac2s = \dfrac{12}{s^3} - \dfrac{3}{s^2} + \dfrac2s$</td></tr>
+<tr><td>$e^{-3t}$</td><td>$\dfrac{1}{s+3}$</td></tr>
+<tr><td>$\sin 2t$</td><td>$\dfrac{2}{s^2+4}$</td></tr>
+<tr><td>$2\cos 3t$</td><td>$\dfrac{2s}{s^2+9}$</td></tr>
+</tbody></table></div>
+</div></article>
 
-      <div class="note-row">
-        <div class="main-col">
-          <div class="question-card">
-            <div class="question-header">
-              <span class="question-badge">Örnek 1 &amp; 2</span>
-              <span class="method-badge">Doğrudan Tanım</span>
-            </div>
-            <p class="question-statement">Tanım integralini kullanarak $f(t)=1$ ve $f(t)=e^{at}$ ($t \ge 0$) fonksiyonlarının Laplace dönüşümlerini bulunuz.</p>
-            <div class="solution-block">
-              <div class="solution-title">Çözüm</div>
-              <ol class="solution-steps">
-                <li><strong>Sabit fonksiyon ($f(t)=1$):</strong>
-                  $$F(s) = \int_0^\infty 1\cdot e^{-st}\,dt = \left[\frac{e^{-st}}{-s}\right]_0^\infty = 0 - \left(-\frac{1}{s}\right) = \frac{1}{s} \quad (s>0)$$
-                  Genelleme: $\mathcal{L}\{a\} = \dfrac{a}{s}$.
-                </li>
-                <li><strong>Üstel fonksiyon ($f(t)=e^{at}$):</strong>
-                  $$F(s) = \int_0^\infty e^{at}e^{-st}\,dt = \int_0^\infty e^{-(s-a)t}\,dt = \left[\frac{e^{-(s-a)t}}{-(s-a)}\right]_0^\infty = \frac{1}{s-a} \quad (s>a)$$
-                </li>
-              </ol>
-            </div>
-          </div>
+<article class="question-card"><div class="question-header"><span class="question-badge">Örnek 6</span><span class="method-badge">s-kaydırma</span></div>
+<p class="question-statement">$f(t) = e^{-5t}\cos 3t$</p>
+<div class="solution-block">
+<ol class="solution-steps">
+<li>Önce üsteli yok say: $\mathcal{L}\{\cos 3t\} = \dfrac{s}{s^2+9}$.</li>
+<li>$e^{-5t}$ çarpanı için <strong>gördüğün her $s$ yerine</strong> $s + 5$ yaz. Hem paydaki hem paydadaki değişir.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$F(s) = \dfrac{s+5}{(s+5)^2+9}$</span></div>
+</div></article>
 
-          <div class="question-card">
-            <div class="question-header">
-              <span class="question-badge">Örnek 3 &amp; 4</span>
-              <span class="method-badge">Kısmi İntegrasyon</span>
-            </div>
-            <p class="question-statement">Tanımdan $f(t)=t$ ve $f(t)=t^2$ için Laplace dönüşümlerini türetiniz.</p>
-            <div class="solution-block">
-              <div class="solution-title">Çözüm</div>
-              <ol class="solution-steps">
-                <li><strong>$f(t)=t$ için:</strong> $u=t$, $dv=e^{-st}dt \implies du=dt$, $v=-\frac{e^{-st}}{s}$.
-                  $$F(s) = \left[-\frac{te^{-st}}{s}\right]_0^\infty + \frac{1}{s}\int_0^\infty e^{-st}\,dt = 0 + \frac{1}{s}\cdot\frac{1}{s} = \frac{1}{s^2}$$
-                </li>
-                <li><strong>$f(t)=t^2$ için:</strong> $u=t^2$, $dv=e^{-st}dt \implies du=2t\,dt$, $v=-\frac{e^{-st}}{s}$.
-                  $$F(s) = \underbrace{\left[-\frac{t^2 e^{-st}}{s}\right]_0^\infty}_{0} + \frac{2}{s}\underbrace{\int_0^\infty t e^{-st}\,dt}_{1/s^2} = \frac{2}{s^3}$$
-                  Genelleme: $\mathcal{L}\{t^n\} = \dfrac{n!}{s^{n+1}}$.
-                </li>
-              </ol>
-            </div>
-          </div>
+<article class="question-card"><div class="question-header"><span class="question-badge">Örnek 7</span><span class="method-badge">Parçalı fonksiyon</span></div>
+<p class="question-statement">$f(t) = \begin{cases} -1, & 0 \le t < 4 \\ \;\;\,1, & t \ge 4 \end{cases}$</p>
+<div class="solution-block">
+<ol class="solution-steps">
+<li>Fonksiyon <span style="white-space:nowrap">$t = 4$'te</span> değiştiği için <strong>integrali de orada böl:</strong>
+$$F(s) = \int_0^4 (-1)\,e^{-st}\,dt + \int_4^\infty 1\cdot e^{-st}\,dt$$</li>
+<li><strong>İntegralleri al.</strong> Birincide iki eksi birbirini götürür, sonuç artı olur:
+$$F(s) = \left[\frac{e^{-st}}{s}\right]_0^4 + \left[\frac{e^{-st}}{-s}\right]_4^\infty = \frac{e^{-4s} - 1}{s} + \frac{e^{-4s}}{s}$$</li>
+<li>İki $\dfrac{e^{-4s}}{s}$ <strong>toplanır</strong>, birbirini götürmez.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$F(s) = \dfrac{2e^{-4s} - 1}{s}$</span></div>
+</div></article>
 
-          <div class="question-card">
-            <div class="question-header">
-              <span class="question-badge">Örnek 5 &amp; 6</span>
-              <span class="method-badge">Lineerlik &amp; $s$-Kaydırma</span>
-            </div>
-            <p class="question-statement">
-              Lineerlik ($\mathcal{L}\{af+bg\} = a\mathcal{L}\{f\}+b\mathcal{L}\{g\}$) ve $s$-kaydırma
-              ($\mathcal{L}\{e^{at}f(t)\}=F(s-a)$) kurallarıyla aşağıdaki dönüşümleri bulunuz.
-            </p>
-            <div class="solution-block">
-              <div class="solution-title">Çözüm</div>
-              <ul class="solution-steps">
-                <li>$f(t) = 2t + 7 \implies F(s) = \dfrac{2}{s^2} + \dfrac{7}{s}$</li>
-                <li>$f(t) = 6t^2 - 3t + 2 \implies F(s) = 6\cdot\dfrac{2!}{s^3} - 3\cdot\dfrac{1}{s^2} + \dfrac{2}{s} = \dfrac{12}{s^3} - \dfrac{3}{s^2} + \dfrac{2}{s}$</li>
-                <li>$f(t) = e^{-3t} \implies F(s) = \dfrac{1}{s+3}$</li>
-                <li>$f(t) = \sin(2t) \implies F(s) = \dfrac{2}{s^2+4}$</li>
-                <li>$f(t) = 2\cos(3t) \implies F(s) = \dfrac{2s}{s^2+9}$</li>
-                <li><strong>Örnek 6 ($s$-kaydırma):</strong> $f(t) = e^{-5t}\cos(3t)$<br>
-                  Önce $\mathcal{L}\{\cos(3t)\} = \dfrac{s}{s^2+9}$ yazılır; $e^{-5t}$ çarpanı için $s \to s+5$ konur:
-                  $$F(s) = \frac{s+5}{(s+5)^2+9}$$
-                </li>
-              </ul>
-            </div>
-          </div>
+<article class="question-card"><div class="question-header"><span class="question-badge">Ödevler</span><span class="method-badge">Cevaplarıyla</span></div>
+<p class="question-statement">Hocanın bıraktığı beş ödev. Birincisini hoca derste çözdü.</p>
+<div class="solution-block">
+<ol class="solution-steps">
+<li>$f(t) = \begin{cases} e^t, & 0 \le t \le 2 \\ 3, & t > 2 \end{cases}$. Örnek 7 gibi, integrali <span style="white-space:nowrap">$t = 2$'de</span> böl:
+$$F(s) = \int_0^2 e^{-(s-1)t}\,dt + 3\int_2^\infty e^{-st}\,dt = \frac{1 - e^{-2(s-1)}}{s-1} + \frac{3e^{-2s}}{s}$$</li>
+<li>$3 + 2t \;\to\; \dfrac3s + \dfrac{2}{s^2}$</li>
+<li>$5\sin 3t - 17e^{-2t} \;\to\; \dfrac{15}{s^2+9} - \dfrac{17}{s+2}$</li>
+<li>$2t^2 - 3t + 4 \;\to\; \dfrac{4}{s^3} - \dfrac{3}{s^2} + \dfrac4s$</li>
+<li>$e^{-t}\,t\cos 2t$: üç çarpan var, içten dışa git. $t$ ile çarpmanın kuralı $\mathcal{L}\{t\,g(t)\} = -G'(s)$, yani “türevini al, eksiyle çarp”:
+$$\mathcal{L}\{t\cos 2t\} = -\frac{d}{ds}\left(\frac{s}{s^2+4}\right) = \frac{s^2-4}{(s^2+4)^2}$$
+Son olarak $e^{-t}$ için her $s$ yerine $s+1$ yaz:
+$$F(s) = \frac{(s+1)^2 - 4}{\big((s+1)^2+4\big)^2}$$</li>
+</ol>
+</div></article>
 
-          <div class="question-card">
-            <div class="question-header">
-              <span class="question-badge">Örnek 7</span>
-              <span class="method-badge">Parçalı Fonksiyon</span>
-            </div>
-            <p class="question-statement">
-              $$f(t) = \begin{cases} -1, & 0 \le t < 4 \\ 1, & t \ge 4 \end{cases}$$
-              fonksiyonunun Laplace dönüşümünü bulunuz.
-            </p>
-            <div class="solution-block">
-              <div class="solution-title">Çözüm</div>
-              <div class="step">
-                <span class="lbl">1. İntegrali parçala:</span>
-                $$F(s) = \int_0^4 (-1)e^{-st}\,dt + \int_4^\infty (1)e^{-st}\,dt = \left[\frac{e^{-st}}{s}\right]_0^4 + \left[\frac{e^{-st}}{-s}\right]_4^\infty$$
-              </div>
-              <div class="step">
-                <span class="lbl">2. Sınırları yerine koy:</span>
-                $$F(s) = \frac{e^{-4s}-1}{s} + \left(0 + \frac{e^{-4s}}{s}\right)$$
-              </div>
-              <div class="answer-highlight">
-                <span class="answer-label">Sonuç:</span>
-                <span class="math">$F(s) = \dfrac{2e^{-4s}-1}{s} \quad (s &gt; 0)$</span>
-              </div>
-            </div>
-          </div>
-        </div>
+<div class="section-bar" id="devre"><span class="sec-num">02</span>Laplace ile devre çözümü</div>
+<div class="note-row"><div class="main-col">
+<div class="side-box intuition" style="font-size:16.5px;margin:10px 0"><span class="stitle">Önce fikir</span>
+<p>Bobin ve kondansatörün denklemlerinde türev vardır. $s$ dünyasında türev, $s$ ile çarpmaya dönüştüğü için bu elemanlar da <strong>direnç gibi</strong> davranmaya başlar. Bu “<span style="white-space:nowrap">$s$'li</span> direnç” değerine <strong>empedans</strong> ($Z$) denir. Geriye bildiğin Ohm yasası kalır: akım, gerilim bölü toplam direnç.</p>
+</div>
+<div class="table-wrap"><table class="hand-table"><thead><tr><th>Eleman</th><th>Zamanda</th><th><span style="white-space:nowrap">$s$'de</span></th><th>Başlangıç sıfırsa empedans</th></tr></thead><tbody><tr><td>Direnç $R$</td><td>$v = R\,i$</td><td>$V = R\,I$</td><td>$Z_R = R$</td></tr>
+<tr><td>Bobin $L$</td><td>$v = L\dfrac{di}{dt}$</td><td>$V = L\,[sI - i(0)]$</td><td>$Z_L = sL$</td></tr>
+<tr><td>Kondansatör $C$</td><td>$i = C\dfrac{dv}{dt}$</td><td>$I = C\,[sV - v(0)]$</td><td>$Z_C = \dfrac{1}{sC}$</td></tr>
+</tbody></table></div>
+<div class="theorem-box"><span class="theorem-title">Seri devrede akımı bulma (başlangıç değerleri sıfırsa)</span>
+<ol class="solution-steps">
+<li>DC kaynağı çevir: $V \to \dfrac Vs$.</li>
+<li>Empedansları topla: $Z_{\text{eş}}$.</li>
+<li>$I(s) = \dfrac{V(s)}{Z_{\text{eş}}}$ yaz ve sadeleştir.</li>
+<li>Gerekirse basit kesirlere ayır, sonra ters Laplace al.</li>
+</ol>
+</div>
+</div><aside class="margin-col">
+<div class="margin-note margin-note--warning"><div class="margin-note-label">Önce başlangıç değerine bak</div>
+<p>$i(0)$ veya $v_C(0)$ sıfırdan farklı verilmişse empedans kısayolunu <strong>kullanma</strong>.</p>
+<p>Çevre denklemini (KVL: gerilimlerin toplamı kaynağa eşit) yaz ve $\mathcal{L}\{i'\} = sI(s) - i(0)$ kuralıyla çevir. Örnek 5 tam olarak bu durum.</p>
+</div>
+</aside></div>
 
-        <aside class="margin-col">
-          <div class="margin-note">
-            <span class="margin-note-kind">Temel Girişler</span>
-            <div class="margin-note-label">Dürtü &amp; Basamak</div>
-            <p>
-              <strong>Dirac delta $\delta(t)$:</strong> $t=0$'da sonsuz kısa ve yüksek, alanı $1$ olan darbe. $\mathcal{L}\{\delta(t)\}=1$.<br>
-              <strong>Birim basamak $u(t)$:</strong> $t=0$'da anahtarın kapanmasını modeller. $\mathcal{L}\{u(t)\}=\frac{1}{s}$.
-            </p>
-          </div>
-          <div class="margin-note margin-note--tip">
-            <span class="margin-note-kind">Sınav İpucu</span>
-            <div class="margin-note-label">Parçalı İntegralde İşaret</div>
-            <p>
-              $\int_0^4 (-1)e^{-st}\,dt$ alırken eksinin eksisi <strong>artı</strong> olur:
-              $\left[+\frac{e^{-st}}{s}\right]_0^4$. İki $e^{-4s}/s$ terimi birbirini götürmez,
-              toplanıp $\frac{2e^{-4s}}{s}$ verir!
-            </p>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- Video 23 Ödevler (5 adet) -->
-    <section class="topic-section">
-      <div class="card single">
-        <h3>Video 23 · Ödev Soruları (5 Adet) — Doğrulanmış Çözümleriyle</h3>
-        <ol class="solution-steps">
-          <li>
-            <strong>(Sınıfta çözüldü)</strong> $f(t) = \begin{cases} e^t, & 0 \le t \le 2 \\ 3, & t &gt; 2 \end{cases}$<br>
-            $$\mathcal{L}\{f(t)\} = \int_0^2 e^{-(s-1)t}\,dt + 3\int_2^\infty e^{-st}\,dt = \left[\frac{e^{-(s-1)t}}{-(s-1)}\right]_0^2 + 3\left[\frac{e^{-st}}{-s}\right]_2^\infty = \frac{1 - e^{-2(s-1)}}{s-1} + \frac{3e^{-2s}}{s}$$
-          </li>
-          <li>$f(t) = 3 + 2t \implies \mathcal{L}\{f(t)\} = \dfrac{3}{s} + \dfrac{2}{s^2}$</li>
-          <li>$f(t) = 5\sin(3t) - 17e^{-2t} \implies \mathcal{L}\{f(t)\} = \dfrac{15}{s^2+9} - \dfrac{17}{s+2}$</li>
-          <li>$f(t) = 2t^2 - 3t + 4 \implies \mathcal{L}\{f(t)\} = \dfrac{4}{s^3} - \dfrac{3}{s^2} + \dfrac{4}{s}$</li>
-          <li>$f(t) = e^{-t}\cdot t\cdot\cos(2t)$: Önce $t$ ile çarpma kuralı $\mathcal{L}\{t\,g(t)\} = -G'(s)$ kullanılır:
-            $$\mathcal{L}\{t\cos(2t)\} = -\frac{d}{ds}\left(\frac{s}{s^2+4}\right) = \frac{s^2-4}{(s^2+4)^2} \xrightarrow{s\to s+1} \frac{(s+1)^2-4}{\bigl((s+1)^2+4\bigr)^2}$$
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- BÖLÜM 2 — VİDEO 24                                                  -->
-    <!-- =================================================================== -->
-    <div class="section-bar page-break">
-      <span class="sec-num">02</span>Video 24 · Laplace Dönüşümü ile Devre Çözümü (64:10)
-    </div>
-
-    <section class="topic-section">
-      <div class="note-row">
-        <div class="main-col">
-          <div class="topic-heading-wrap">
-            <span class="topic-num">4</span>
-            <h2 class="topic-title">$t$-Domain → $s$-Domain Devre Elemanları Geçiş Tablosu</h2>
-          </div>
-          <div class="table-wrap">
-            <table class="hand-table">
-              <thead>
-                <tr>
-                  <th>Eleman</th>
-                  <th>Zaman Ekseni ($t$)</th>
-                  <th>$s$-Ekseni (Genel)</th>
-                  <th>Başlangıç = 0 ($Z_{\text{eş}}$)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Direnç $R$</td>
-                  <td>$v_R(t) = R\,i(t)$</td>
-                  <td>$V_R(s) = R\,I(s)$</td>
-                  <td>$Z_R = R$</td>
-                </tr>
-                <tr>
-                  <td>Bobin $L$</td>
-                  <td>$v_L(t) = L\dfrac{di}{dt}$</td>
-                  <td>$V_L(s) = L\bigl[sI(s) - i(0)\bigr]$</td>
-                  <td>$Z_L = sL$</td>
-                </tr>
-                <tr>
-                  <td>Kondansatör $C$</td>
-                  <td>$i_C(t) = C\dfrac{dv}{dt}$</td>
-                  <td>$I_C(s) = C\bigl[sV(s) - v(0)\bigr]$</td>
-                  <td>$Z_C = \dfrac{1}{sC}$</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p>
-            Seri devrelerde başlangıç koşulları sıfır iken empedanslar doğrudan toplanır ve Ohm yasası
-            $s$-ekseninde uygulanır: <span class="ans">$I(s) = \dfrac{V(s)}{Z_{\text{eş}}(s)}$</span>.
-          </p>
-        </div>
-
-        <aside class="margin-col">
-          <div class="margin-note margin-note--warning">
-            <span class="margin-note-kind">Sınav Tuzağı</span>
-            <div class="margin-note-label">Başlangıç Koşulu!</div>
-            <p>
-              $i(0) \ne 0$ veya $v_C(0) \ne 0$ verilmişse doğrudan $Z_L = sL$ yazıp geçme!
-              KVL denklemini yaz ve $\mathcal{L}\{i'\} = sI(s) - i(0)$ terimini mutlaka ekle.
-            </p>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- Video 24 Örnek 1–2 + LC Ödev -->
-    <section class="topic-section">
-      <div class="note-row">
-        <div class="main-col">
-          <div class="question-card">
-            <div class="question-header">
-              <span class="question-badge">Örnek 1</span>
-              <span class="method-badge">Seri RC · Parametrik</span>
-            </div>
-            <p class="question-statement">
-              Başlangıçta yüksüz ($v_C(0)=0$) seri RC devresine $t=0$'da DC gerilim kaynağı $V$ uygulanıyor. Akım $i(t)$'yi bulunuz.
-            </p>
-            <div class="svg-box">
-              <svg viewBox="0 0 420 120" width="380" role="img" aria-label="Seri RC Devresi">
+<article class="question-card"><div class="question-header"><span class="question-badge">Örnek 1</span><span class="method-badge">Seri RC</span></div>
+<p class="question-statement">Yüksüz kondansatörlü ($v_C(0) = 0$) seri RC devresine <span style="white-space:nowrap">$t = 0$'da</span> DC gerilim $V$ uygulanıyor. <span style="white-space:nowrap">$i(t)$'yi</span> bul.</p>
+<div class="svg-box"><svg viewBox="0 0 420 120" width="380" role="img" aria-label="Seri RC Devresi">
                 <rect x="6" y="6" width="408" height="108" rx="8" fill="#fdfaf0" stroke="#d9cbb8" stroke-width="1"/>
                 <!-- Loop wires -->
                 <polyline points="60,82 60,28 118,28" fill="none" stroke="#33271e" stroke-width="2.2"/>
@@ -410,89 +226,51 @@
                 <line x1="168" y1="40" x2="196" y2="40" stroke="#9b2c2c" stroke-width="1.8"/>
                 <polygon points="196,40 189,36 189,44" fill="#9b2c2c"/>
                 <text x="182" y="54" font-family="Cambria Math, serif" font-size="12" fill="#9b2c2c" text-anchor="middle">I(s)</text>
-              </svg>
-              <div class="svg-cap">Şekil 1 — $s$-ekseninde seri RC devresi ($Z_{\text{eş}} = R + \frac{1}{sC}$, $v_C(0)=0$).</div>
-            </div>
-            <div class="solution-block">
-              <div class="solution-title">Çözüm</div>
-              <div class="step">
-                <span class="lbl">1. $s$-ekseni empedansı:</span> $V(s) = \dfrac{V}{s}$, $Z_{\text{eş}} = R + \dfrac{1}{sC}$.
-              </div>
-              <div class="step">
-                <span class="lbl">2. Akım $I(s)$:</span>
-                $$I(s) = \frac{V/s}{R + \frac{1}{sC}} = \frac{V}{sR + \frac{1}{C}} = \frac{V}{R\left(s + \frac{1}{RC}\right)}$$
-              </div>
-              <div class="answer-highlight">
-                <span class="answer-label">Ters Laplace:</span>
-                <span class="math">$i(t) = \dfrac{V}{R} e^{-\frac{t}{RC}}\;\text{A}$</span>
-              </div>
-            </div>
-          </div>
+              </svg><div class="svg-cap">Devrenin $s$ dünyasındaki hâli: kaynak $V/s$, kondansatör $1/sC$.</div></div>
+<div class="solution-block">
+<ol class="solution-steps">
+<li><strong>Kaynak ve empedans:</strong> $V(s) = \dfrac Vs$, $\;Z_{\text{eş}} = R + \dfrac{1}{sC}$.</li>
+<li><strong>Akım:</strong> Payı ve paydayı $s$ ile çarp, sonra paydada <span style="white-space:nowrap">$R$'yi</span> dışarı al:
+$$I(s) = \frac{V/s}{R + \frac{1}{sC}} = \frac{V}{sR + \frac1C} = \frac VR\cdot\frac{1}{s + \frac{1}{RC}}$$</li>
+<li><strong>Ters Laplace:</strong> Tablodaki $\dfrac{1}{s-a}$ biçimi, burada $a = -\dfrac{1}{RC}$.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$i(t) = \dfrac VR\,e^{-\frac{t}{RC}}$ A</span></div>
+<p>Yorumu: kondansatör başta boş olduğu için akım $V/R$ ile başlar, kondansatör doldukça sıfıra iner.</p>
+</div></article>
 
-          <div class="question-card">
-            <div class="question-header">
-              <span class="question-badge">Örnek 2</span>
-              <span class="method-badge">Seri RL · Daimi &amp; Geçici</span>
-            </div>
-            <p class="question-statement">
-              $R = 40\,\Omega$, $L = 0.8\text{ H}$, $V = 100\text{ V}$ (DC), $i(0)=0$ seri RL devresinde akım $i(t)$'yi bulunuz.
-            </p>
-            <div class="solution-block">
-              <div class="solution-title">Çözüm</div>
-              <div class="step">
-                <span class="lbl">1. $I(s)$:</span> $V(s)=\dfrac{100}{s}$, $Z_{\text{eş}} = 40 + 0.8s$. Pay ve paydayı $5/4$ ile çarpalım:
-                $$I(s) = \frac{100/s}{40 + 0.8s} = \frac{125}{s(s+50)}$$
-              </div>
-              <div class="step">
-                <span class="lbl">2. Basit kesirler:</span>
-                $$\frac{125}{s(s+50)} = \frac{A}{s} + \frac{B}{s+50} \implies A = \frac{125}{50} = 2.5, \quad B = \frac{125}{-50} = -2.5$$
-              </div>
-              <div class="answer-highlight">
-                <span class="answer-label">Ters Laplace:</span>
-                <span class="math">$i(t) = \underbrace{2.5}_{\text{daimi } (V/R)} \;\underbrace{-\;2.5e^{-50t}}_{\text{geçici}}\;\text{A}$</span>
-              </div>
-            </div>
-          </div>
-        </div>
+<article class="question-card"><div class="question-header"><span class="question-badge">Örnek 2</span><span class="method-badge">Seri RL</span></div>
+<p class="question-statement">$R = 40\,\Omega$, $L = 0{,}8$ H, $V = 100$ V (DC), $i(0) = 0$. <span style="white-space:nowrap">$i(t)$'yi</span> bul.</p>
+<div class="solution-block">
+<ol class="solution-steps">
+<li><strong>Akım:</strong> $V(s) = \dfrac{100}{s}$ ve $Z_{\text{eş}} = 40 + 0{,}8s$. <span style="white-space:nowrap">$s$'nin</span> önü 1 olsun diye payı ve paydayı $\dfrac54$ ile çarp:
+$$I(s) = \frac{100}{s(40 + 0{,}8s)} = \frac{125}{s(s+50)}$$</li>
+<li><strong>Basit kesirler:</strong> $\dfrac{125}{s(s+50)} = \dfrac As + \dfrac{B}{s+50}$. $A$ için paydadaki <span style="white-space:nowrap">$s$'yi</span> kapatıp $s = 0$ koy, $B$ için <span style="white-space:nowrap">$(s+50)$'yi</span> kapatıp $s = -50$ koy:
+$$A = \frac{125}{50} = 2{,}5, \qquad B = \frac{125}{-50} = -2{,}5$$</li>
+<li><strong>Ters Laplace:</strong> her kesri tablodan oku.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$i(t) = 2{,}5 - 2{,}5e^{-50t}$ A</span></div>
+</div>
+<div class="inline-callout inline-callout--tip"><div class="inline-callout-title">Hocanın yorumu: iki parça, iki anlam</div>
+<p><strong>$2{,}5$ A daimi akımdır.</strong> İçinde $t$ yoktur ve <span style="white-space:nowrap">$V/R$'ye</span> eşittir. Uzun süre sonra bobin düz tel gibi davranır, akımı yalnız direnç belirler.</p>
+<p><strong>$-2{,}5e^{-50t}$ geçici akımdır.</strong> Zamanla sıfıra gider.</p>
+</div>
+</article>
 
-        <aside class="margin-col">
-          <div class="margin-note margin-note--tip">
-            <span class="margin-note-kind">Fiziksel Yorum</span>
-            <div class="margin-note-label">Daimi vs. Geçici</div>
-            <p>
-              <strong>Daimi (sürekli) akım:</strong> $t$ içermeyen kısım ($2.5\text{ A} = V/R$). Bobin DC'de
-              uzun sürede kısa devre olur.<br>
-              <strong>Geçici akım:</strong> $-2.5e^{-50t}$. $t \to \infty$ iken $0$'a gider.
-            </p>
-          </div>
-          <div class="margin-note margin-note--theory">
-            <span class="margin-note-kind">Ödev · Seri LC</span>
-            <div class="margin-note-label">Birim Basamak</div>
-            <p>
-              $L$ ve $C$ seri, DC kaynak $V$:<br>
-              $I(s) = \frac{V/s}{sL + \frac{1}{sC}} = \frac{V/L}{s^2 + \frac{1}{LC}}$<br>
-              $\implies i(t) = V\sqrt{\frac{C}{L}}\sin\!\left(\frac{t}{\sqrt{LC}}\right)$.<br>
-              Birim basamak: $u(t-t_0)=0\ (t&lt;t_0)$, $1\ (t\ge t_0)$.
-            </p>
-          </div>
-        </aside>
-      </div>
-    </section>
+<article class="question-card"><div class="question-header"><span class="question-badge">Ödev</span><span class="method-badge">Seri LC</span></div>
+<p class="question-statement">$L$ ve $C$ seri bağlı, kaynak DC gerilim $V$, başlangıç değerleri sıfır. <span style="white-space:nowrap">$i(t)$'yi</span> bul.</p>
+<div class="solution-block">
+<ol class="solution-steps">
+<li>Payı ve paydayı $s$ ile çarpıp <span style="white-space:nowrap">$L$'ye</span> böl:
+$$I(s) = \frac{V/s}{sL + \frac{1}{sC}} = \frac{V/L}{s^2 + \frac{1}{LC}}$$</li>
+<li>Bu, sinüs satırı: $a^2 = \dfrac{1}{LC}$. Payda $a$ olması gerektiği için <span style="white-space:nowrap">$\dfrac VL$'yi</span> $\dfrac{V}{L\,a}\cdot a$ diye yaz. $\dfrac{V}{L\,a} = V\sqrt{\dfrac CL}$.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$i(t) = V\sqrt{\dfrac CL}\,\sin\!\left(\dfrac{t}{\sqrt{LC}}\right)$ A</span></div>
+<p>Direnç olmadığı için enerji harcanmaz ve salınım hiç sönmez.</p>
+</div></article>
 
-    <!-- Video 24 Örnek 3 (RLC) & Örnek 4 (Grafikler) -->
-    <section class="topic-section">
-      <div class="note-row">
-        <div class="main-col">
-          <div class="question-card">
-            <div class="question-header">
-              <span class="question-badge">Örnek 3</span>
-              <span class="method-badge">Seri RLC · Kritik Sönümlü</span>
-            </div>
-            <p class="question-statement">
-              $R = 2\,\Omega$, $L = 1\text{ H}$, $C = 1\text{ F}$, kaynak DC gerilim $V$, $i(0)=0$, $v_C(0)=0$. Seri RLC akımı $i(t)$'yi bulunuz.
-            </p>
-            <div class="svg-box">
-              <svg viewBox="0 0 430 112" width="390" role="img" aria-label="Seri RLC Devresi">
+<article class="question-card"><div class="question-header"><span class="question-badge">Örnek 3</span><span class="method-badge">Seri RLC</span></div>
+<p class="question-statement">$R = 2\,\Omega$, $L = 1$ H, $C = 1$ F, kaynak DC gerilim $V$, $i(0) = 0$, $v_C(0) = 0$. <span style="white-space:nowrap">$i(t)$'yi</span> bul.</p>
+<div class="svg-box"><svg viewBox="0 0 430 112" width="390" role="img" aria-label="Seri RLC Devresi">
                 <rect x="6" y="6" width="418" height="100" rx="8" fill="#fdfaf0" stroke="#d9cbb8" stroke-width="1"/>
                 <polyline points="56,74 56,30 115,30" fill="none" stroke="#33271e" stroke-width="2.2"/>
                 <!-- R -->
@@ -515,41 +293,29 @@
                 <text x="56" y="54" font-family="Cambria Math, serif" font-size="12" fill="#9b2c2c" text-anchor="middle">+</text>
                 <text x="56" y="66" font-family="Cambria Math, serif" font-size="12" fill="#5c3a1a" text-anchor="middle">−</text>
                 <text x="28" y="60" font-family="Cambria Math, serif" font-size="12.5" fill="#5c3a1a" text-anchor="middle">V/s</text>
-              </svg>
-              <div class="svg-cap">Şekil 2 — $s$-ekseninde seri RLC devresi ($Z_{\text{eş}} = R + sL + \frac{1}{sC}$).</div>
-            </div>
-            <div class="solution-block">
-              <div class="solution-title">Çözüm</div>
-              <div class="step">
-                <span class="lbl">1. $Z_{\text{eş}}$ ve $I(s)$:</span>
-                $$Z_{\text{eş}} = \frac{s^2 LC + sRC + 1}{sC} \implies I(s) = \frac{VC}{s^2 LC + sRC + 1} = \frac{V}{s^2 + 2s + 1} = \frac{V}{(s+1)^2}$$
-              </div>
-              <div class="answer-highlight">
-                <span class="answer-label">Ters Laplace ($s$-kaydırma):</span>
-                <span class="math">$i(t) = V\,t\,e^{-t}\;\text{A}$</span>
-              </div>
-            </div>
-          </div>
+              </svg><div class="svg-cap">Seri RLC devresinin $s$ dünyasındaki hâli.</div></div>
+<div class="solution-block">
+<ol class="solution-steps">
+<li><strong>Empedansı tek kesirde topla:</strong>
+$$Z_{\text{eş}} = R + sL + \frac{1}{sC} = \frac{s^2LC + sRC + 1}{sC}$$</li>
+<li><strong>Akım:</strong> <span style="white-space:nowrap">$\dfrac Vs$'yi</span> bu kesre bölünce <span style="white-space:nowrap">$s$'ler</span> sadeleşir. Sonra sayıları koy:
+$$I(s) = \frac{VC}{s^2LC + sRC + 1} = \frac{V}{s^2 + 2s + 1} = \frac{V}{(s+1)^2}$$</li>
+<li><strong>Ters Laplace:</strong> <span style="white-space:nowrap">$\dfrac{1}{s^2}$'nin</span> karşılığı <span style="white-space:nowrap">$t$'dir</span>. Burada $s$ yerine $s+1$ var, yani bir de $e^{-t}$ çarpanı gelir.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$i(t) = V\,t\,e^{-t}$ A</span></div>
+<p>Aynı kök iki kez geldi. Buna <strong>kritik sönüm</strong> denir: akım bir kez yükselir, sonra salınım yapmadan söner.</p>
+</div></article>
 
-          <div class="question-card">
-            <div class="question-header">
-              <span class="question-badge">Örnek 4</span>
-              <span class="method-badge">Gerilim Paylaşımı &amp; Grafik</span>
-            </div>
-            <p class="question-statement">
-              $R = 1\,\Omega$, $L = 1\text{ H}$, $V = 12\text{ V}$, $i(0)=0$ seri RL devresinde:
-              <strong>(a)</strong> $i(t)$, $v_R(t)$, $v_L(t)$ ve grafiklerini bulunuz. <strong>(b)</strong> $i(1)$ değerini bulunuz.
-            </p>
-            <div class="solution-block">
-              <div class="solution-title">Çözüm</div>
-              <ul class="solution-steps">
-                <li>$I(s) = \dfrac{12}{s(s+1)} = \dfrac{12}{s} - \dfrac{12}{s+1} \implies i(t) = 12\bigl(1 - e^{-t}\bigr)\;\text{A}$.</li>
-                <li>$v_R(t) = R\,i(t) = 12\bigl(1 - e^{-t}\bigr)\;\text{V}$ (sıfırdan $12$'ye yükselir).</li>
-                <li>$v_L(t) = V - v_R(t) = 12e^{-t}\;\text{V}$ ($12$'den $0$'a üstel iner).</li>
-                <li><strong>(b)</strong> $i(1) = 12(1 - e^{-1}) \approx 7.585\;\text{A}$.</li>
-              </ul>
-              <div class="svg-box">
-                <svg viewBox="0 0 420 155" width="380" role="img" aria-label="RL devresi akım ve gerilim grafikleri">
+<article class="question-card"><div class="question-header"><span class="question-badge">Örnek 4</span><span class="method-badge">Gerilimler ve grafik</span></div>
+<p class="question-statement">$R = 1\,\Omega$, $L = 1$ H, $V = 12$ V, $i(0) = 0$. <strong>a)</strong> $i(t)$, $v_R(t)$, <span style="white-space:nowrap">$v_L(t)$'yi</span> bul ve çiz. $\;$ <strong>b)</strong> $i(1)$ kaçtır?</p>
+<div class="solution-block">
+<ol class="solution-steps">
+<li><strong>Akım:</strong> $I(s) = \dfrac{12}{s(s+1)} = \dfrac{12}{s} - \dfrac{12}{s+1}$, yani $i(t) = 12(1 - e^{-t})$ A.</li>
+<li><strong>Direncin gerilimi:</strong> $v_R = R\,i = 12(1 - e^{-t})$ V.</li>
+<li><strong>Bobinin gerilimi:</strong> Türev almak yerine kaynaktan çıkar. İkisinin toplamı her an 12 V olmalı: $v_L = 12 - v_R = 12e^{-t}$ V. Bu yol hem kısa hem işaret hatasına kapalı.</li>
+<li><strong>b)</strong> $i(1) = 12(1 - e^{-1}) \approx 7{,}585$ A.</li>
+</ol>
+<div class="svg-box"><svg viewBox="0 0 420 155" width="380" role="img" aria-label="RL devresi akım ve gerilim grafikleri">
                   <rect x="4" y="4" width="412" height="147" rx="8" fill="#fdfaf0" stroke="#d9cbb8" stroke-width="1"/>
                   <!-- Grid / Axes -->
                   <line x1="52" y1="126" x2="388" y2="126" stroke="#33271e" stroke-width="1.8"/>
@@ -574,110 +340,57 @@
                   <text x="286" y="58" font-family="Patrick Hand, sans-serif" font-size="12.5" fill="#2f6b57">i(t), vR(t) = 12(1−e⁻ᵗ)</text>
                   <line x1="255" y1="74" x2="280" y2="74" stroke="#9b2c2c" stroke-width="2.6"/>
                   <text x="286" y="78" font-family="Patrick Hand, sans-serif" font-size="12.5" fill="#9b2c2c">vL(t) = 12e⁻ᵗ</text>
-                </svg>
-                <div class="svg-cap">Şekil 3 — Seri RL devresinde her an $v_R(t) + v_L(t) = 12\text{ V}$ (KVL korunur).</div>
-              </div>
-            </div>
-          </div>
-        </div>
+                </svg><div class="svg-cap">$v_R$ sıfırdan 12'ye çıkarken $v_L$ 12'den sıfıra iner. Toplamları hep 12 V.</div></div>
+</div></article>
 
-        <aside class="margin-col">
-          <div class="margin-note">
-            <span class="margin-note-kind">Kontrol</span>
-            <div class="margin-note-label">Kritik Sönüm</div>
-            <p>
-              Örnek 3'te $s^2 + 2s + 1 = (s+1)^2$ çift katlı reel kök verdi. Bu yüzden
-              $\mathcal{L}^{-1}\!\left\{\frac{1}{(s+1)^2}\right\} = te^{-t}$ gelir (salınım yok,
-              maksimuma çıkıp söner).
-            </p>
-          </div>
-          <div class="margin-note margin-note--tip">
-            <span class="margin-note-kind">Sınav İpucu</span>
-            <div class="margin-note-label">$v_L(t)$ Kısayolu</div>
-            <p>
-              $v_L(t)$'yi türev alarak bulmak yerine $v_L = V - v_R$ yazmak çok daha hızlıdır ve
-              işaret hatasını önler!
-            </p>
-          </div>
-        </aside>
-      </div>
-    </section>
+<article class="question-card"><div class="question-header"><span class="question-badge">Örnek 5</span><span class="exam-badge exam-badge--but">Bütünlemede çıktı</span><span class="method-badge">Başlangıçta akım var</span></div>
+<p class="question-statement">Seri RL devresinde $R = 12\,\Omega$, $L = 4$ H, $V = 24$ V (DC) ve <strong>$i(0) = 1$ A</strong>. <span style="white-space:nowrap">$i(t)$'yi</span> Laplace ile bul.</p>
+<div class="solution-block">
+<ol class="solution-steps">
+<li><strong>Çevre denklemi:</strong> $4i' + 12i = 24$. 4'e böl: $i' + 3i = 6$.</li>
+<li><strong>Laplace al, <span style="white-space:nowrap">$i(0) = 1$'i</span> kullan:</strong>
+$$[sI(s) - 1] + 3I(s) = \frac6s \quad\Rightarrow\quad (s+3)\,I(s) = \frac6s + 1$$</li>
+<li><strong><span style="white-space:nowrap">$I(s)$'yi</span> yalnız bırak:</strong>
+$$I(s) = \frac{6}{s(s+3)} + \frac{1}{s+3}$$</li>
+<li><strong>Basit kesirler:</strong> $\dfrac{6}{s(s+3)} = \dfrac2s - \dfrac{2}{s+3}$. Toplayınca:
+$$I(s) = \frac2s - \frac{2}{s+3} + \frac{1}{s+3} = \frac2s - \frac{1}{s+3}$$</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$i(t) = 2 - e^{-3t}$ A</span></div>
+<p>Kontrol: <span style="white-space:nowrap">$t = 0$'da</span> $2 - 1 = 1$ A, verilen değer. ✓ Uzun süre sonra $2$ A, yani $24/12$. ✓</p>
+</div>
+<div class="inline-callout inline-callout--warning"><div class="inline-callout-title">Hocanın uyarısı</div>
+<p>Bütünlemede bazı öğrenciler $i(0) = 1$ A bilgisini boşuna verilmiş sanıp kullanmamış. O zaman cevap $2 - 2e^{-3t}$ çıkar ve yanlış olur. Bulduğun cevaba $t = 0$ koyup kontrol etmek bu hatayı hemen yakalar.</p>
+</div>
+</article>
 
-    <!-- Video 24 Örnek 5 (Geçmiş Büt Sorusu) -->
-    <section class="topic-section">
-      <div class="question-card">
-        <div class="question-header">
-          <span class="question-badge">Örnek 5</span>
-          <span class="exam-badge exam-badge--but">Geçmiş Bütünleme Sorusu</span>
-          <span class="method-badge">Başlangıç Akımlı RL</span>
-        </div>
-        <p class="question-statement">
-          Seri RL devresinde $R = 12\,\Omega$, $L = 4\text{ H}$, DC kaynak $V = 24\text{ V}$ ve
-          <strong>$i(0) = 1\text{ A}$</strong> verilmektedir. Laplace dönüşümüyle akım $i(t)$'yi bulunuz.
-        </p>
-        <div class="solution-block">
-          <div class="solution-title">Çözüm</div>
-          <ol class="solution-steps">
-            <li><strong>KVL denklemi:</strong>
-              $$R\,i(t) + L\frac{di}{dt} = V \implies 12i + 4i' = 24 \implies i' + 3i = 6$$
-            </li>
-            <li><strong>Laplace dönüşümü ($i(0) = 1$ kullanarak!):</strong>
-              $$\bigl[sI(s) - 1\bigr] + 3I(s) = \frac{6}{s} \implies (s+3)I(s) = \frac{6}{s} + 1$$
-              $$I(s) = \frac{6}{s(s+3)} + \frac{1}{s+3}$$
-            </li>
-            <li><strong>Basit kesirlere ayırma:</strong>
-              $$\frac{6}{s(s+3)} = \frac{2}{s} - \frac{2}{s+3} \implies I(s) = \frac{2}{s} - \frac{2}{s+3} + \frac{1}{s+3} = \frac{2}{s} - \frac{1}{s+3}$$
-            </li>
-          </ol>
-          <div class="answer-highlight">
-            <span class="answer-label">Ters Laplace:</span>
-            <span class="math">$i(t) = 2 - e^{-3t}\;\text{A}$</span>
-          </div>
-          <div class="inline-callout inline-callout--warning">
-            <div class="inline-callout-title">Hoca Uyarısı (Bütünleme Deneyimi)</div>
-            Geçen yıl bütünleme sınavında bazı öğrenciler $i(0)=1\text{ A}$ koşulunu hiç kullanmayıp
-            “boşuna verilmiş” sandı! $i(0)=0$ olsaydı cevap $2 - 2e^{-3t}$ olurdu; oysa $i(0)=1$
-            için kontrol: $i(0) = 2 - 1 = 1\text{ A}$ ✔ ve $t\to\infty$ için $i(\infty) = 24/12 = 2\text{ A}$ ✔.
-          </div>
-        </div>
-      </div>
-    </section>
+<div class="section-bar" id="transfer"><span class="sec-num">03</span>Transfer fonksiyonu</div>
+<div class="note-row"><div class="main-col">
+<div class="side-box intuition" style="font-size:16.5px;margin:10px 0"><span class="stitle">Önce fikir</span>
+<p>Bir sistemi kapalı bir kutu gibi düşün: bir giriş veriyorsun, bir çıkış alıyorsun. $s$ dünyasında kutunun yaptığı iş yalnızca <strong>bir çarpma</strong>dır. Girişi çarptığı o ifadeye transfer fonksiyonu denir. Onu bir kez bulunca istediğin girişin çıkışını hesaplayabilirsin.</p>
+</div>
 
-    <!-- =================================================================== -->
-    <!-- BÖLÜM 3 — VİDEO 25                                                  -->
-    <!-- =================================================================== -->
-    <div class="section-bar page-break">
-      <span class="sec-num">03</span>Video 25 · Transfer Fonksiyonu, Sıfırlar/Kutuplar ve Akciğer RC Modeli (63:03)
-    </div>
-
-    <section class="topic-section">
-      <div class="note-row">
-        <div class="main-col">
-          <div class="topic-heading-wrap">
-            <span class="topic-num">5</span>
-            <h2 class="topic-title">Transfer Fonksiyonu, Sıfırlar, Kutuplar ve Kararlılık</h2>
-          </div>
-          <div class="formula-box formula-box--key">
-            <span class="formula-label">Transfer Fonksiyonu (Tüm Başlangıç Koşulları Sıfır)</span>
-            $$T(s) = \frac{Y(s)}{X(s)} = \frac{\text{Çıkışın Laplace Dönüşümü}}{\text{Girişin Laplace Dönüşümü}} \implies Y(s) = T(s)\cdot X(s)$$
-          </div>
-          <ul>
-            <li><strong>Sisteme özgüdür:</strong> Girişten bağımsız olarak sistemin dinamik karakterini belirler; fiziksel olarak farklı sistemler aynı $T(s)$'ye sahip olabilir.</li>
-            <li><strong>Sıfırlar ($\circ$):</strong> Payı sıfır yapan $s$ değerleri.</li>
-            <li><strong>Kutuplar ($\times$):</strong> Paydayı sıfır yapan $s$ değerleri.</li>
-            <li><strong>Kararlılık (BIBO):</strong> Sınırlı giriş $\to$ sınırlı çıkış için tüm kutupların <strong>sol yarı düzlemde</strong> ($\text{Re}(s) &lt; 0$) olması gerekir.</li>
-            <li><strong>Doğal vs. Zorlanmış cevap:</strong>
-              <ul>
-                <li><strong>Zorlanmış (kalıcı/daimi) cevap:</strong> Giriş $X(s)$'in kutuplarından gelir.</li>
-                <li><strong>Doğal (geçici) cevap:</strong> Transfer fonksiyonu $T(s)$'nin kendi kutuplarından gelir.</li>
-              </ul>
-            </li>
-          </ul>
-        </div>
-
-        <aside class="margin-col">
-          <div class="svg-box" style="margin-top:0;">
-            <svg viewBox="0 0 220 185" width="210" role="img" aria-label="s-düzlemi sıfır ve kutup diyagramı">
+<div class="formula-box formula-box--key"><span class="formula-label">Tanım (bütün başlangıç koşulları sıfırken)</span>
+<div class="eq-block">$$T(s) = \frac{Y(s)}{X(s)} = \frac{\text{çıkışın Laplace'ı}}{\text{girişin Laplace'ı}}$$</div>
+<p>Buradan çıkış hemen bulunur: $Y(s) = T(s)\cdot X(s)$.</p>
+</div>
+<ul class="solution-steps">
+<li>$T(s)$ <strong>sistemin kendisini</strong> anlatır, girişe bağlı değildir.</li>
+<li>Fiziksel olarak farklı iki sistemin transfer fonksiyonu <strong>aynı olabilir</strong>. Örneğin bir RLC devresi ile bir yay–kütle sistemi. Sınavda çıktı.</li>
+</ul>
+<div class="topic-heading-wrap" style="margin-top:20px"><h2 class="topic-title">Sıfırlar, kutuplar ve kararlılık</h2></div>
+<ul class="solution-steps">
+<li><strong>Sıfır:</strong> payı sıfır yapan $s$ değeri. Çizimde $\circ$ ile gösterilir.</li>
+<li><strong>Kutup:</strong> paydayı sıfır yapan $s$ değeri. Çizimde $\times$ ile gösterilir.</li>
+</ul>
+<p>Kutuplar neden önemli? <span style="white-space:nowrap">$s = p$'deki</span> her kutup, zamanda $e^{pt}$ gibi bir terim üretir. $p$ negatifse bu terim söner, pozitifse büyüyüp gider.</p>
+<p><strong>Kural:</strong> Bütün kutupların reel kısmı negatifse, yani hepsi düzlemin <strong>sol yarısındaysa</strong> sistem <strong>kararlı</strong>dır. Sınırlı bir giriş verdiğinde çıkış da sınırlı kalır. Sağ yarıda tek bir kutup bile sistemi kararsız yapar.</p>
+<div class="topic-heading-wrap" style="margin-top:20px"><h2 class="topic-title">Çıkışın iki parçası</h2></div>
+<ul class="solution-steps">
+<li><strong>Zorlanmış (kalıcı) cevap:</strong> girişin kutuplarından gelir. Girişi uyguladığın sürece kalır.</li>
+<li><strong>Doğal (geçici) cevap:</strong> <span style="white-space:nowrap">$T(s)$'nin</span> kendi kutuplarından gelir. Kararlı sistemde söner.</li>
+</ul>
+</div><aside class="margin-col">
+<div class="svg-box"><svg viewBox="0 0 220 185" width="210" role="img" aria-label="s-düzlemi sıfır ve kutup diyagramı">
               <rect x="2" y="2" width="216" height="181" rx="6" fill="#fffdf8" stroke="#d9cbb8" stroke-width="1"/>
               <!-- Stable LHP shading -->
               <rect x="4" y="4" width="128" height="177" fill="rgba(47,107,87,0.08)"/>
@@ -706,121 +419,80 @@
               </g>
               <text x="184" y="116" font-family="Cambria Math, serif" font-size="10.5" fill="#9b2c2c" text-anchor="middle">+5</text>
               <text x="110" y="170" font-family="Patrick Hand, sans-serif" font-size="10.5" fill="#6b5a4a" text-anchor="middle">Örnek 4: × kutup, ○ sıfır</text>
-            </svg>
-          </div>
-          <div class="margin-note margin-note--warning">
-            <span class="margin-note-kind">Kararlılık</span>
-            <div class="margin-note-label">Sağ Yarı Düzlem</div>
-            <p>
-              Örnek 4'teki $s_4 = +5$ kutbu sağ yarı düzlemde olduğu için zaman cevabında
-              $e^{+5t}$ terimi çıkar ve sistem <strong>kararsızdır</strong>.
-            </p>
-          </div>
-        </aside>
-      </div>
-    </section>
+            </svg><div class="svg-cap">Örnek 4'ün sıfır ve kutupları. $+5$'teki kutup sağ yarıda.</div></div>
+</aside></div>
 
-    <!-- Video 25 Örnek 1–4 -->
-    <section class="topic-section">
-      <div class="topic-heading-wrap">
-        <span class="topic-num">6</span>
-        <h2 class="topic-title">Video 25 · Transfer Fonksiyonu Örnekleri (1–4)</h2>
-      </div>
+<article class="question-card"><div class="question-header"><span class="question-badge">Örnek 1</span><span class="method-badge">Seri RLC, çıkış kondansatörde</span></div>
+<p class="question-statement">Başlangıç değerleri sıfır olan seri RLC devresinde giriş $V_g$, çıkış kondansatör gerilimi $V_C$. $T(s) = \dfrac{V_C(s)}{V_g(s)}$'yi bul.</p>
+<div class="solution-block">
+<ol class="solution-steps">
+<li><strong>Girişi akımla yaz:</strong> $V_g(t) = Ri + L\dfrac{di}{dt} + \dfrac1C\displaystyle\int_0^t i\,d\tau$. Laplace alınca:
+$$V_g(s) = \left(R + sL + \frac{1}{sC}\right)I(s)$$</li>
+<li><strong>Çıkışı akımla yaz:</strong> $V_C(s) = \dfrac{1}{sC}\,I(s)$.</li>
+<li><strong>Böl.</strong> <span style="white-space:nowrap">$I(s)$'ler</span> gider. Payı ve paydayı $sC$ ile çarp:
+$$T(s) = \frac{1}{s^2LC + sRC + 1}$$</li>
+<li><strong><span style="white-space:nowrap">$s^2$'nin</span> önünü 1 yap:</strong> payı ve paydayı <span style="white-space:nowrap">$LC$'ye</span> böl. Kutupları bulmak böyle kolaylaşır.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$T(s) = \dfrac{\frac{1}{LC}}{s^2 + \frac RL s + \frac{1}{LC}}$</span></div>
+</div></article>
 
-      <div class="question-card">
-        <div class="question-header">
-          <span class="question-badge">Örnek 1</span>
-          <span class="method-badge">Seri RLC · $V_C(s)/V_g(s)$</span>
-        </div>
-        <p class="question-statement">
-          Başlangıç koşulları sıfır olan seri RLC devresinde giriş $V_g(t)$ ve çıkış kondansatör gerilimi
-          $V_C(t)$ için transfer fonksiyonu $T(s) = \dfrac{V_C(s)}{V_g(s)}$'yi bulunuz.
-        </p>
-        <div class="solution-block">
-          <div class="solution-title">Çözüm</div>
-          <ol class="solution-steps">
-            <li>KVL: $V_g(t) = Ri + L\dfrac{di}{dt} + \dfrac{1}{C}\displaystyle\int_0^t i(\tau)\,d\tau \xrightarrow{\mathcal{L}} V_g(s) = \left(R + sL + \frac{1}{sC}\right)I(s)$.</li>
-            <li>Çıkış: $V_C(s) = \dfrac{1}{sC}I(s)$.</li>
-            <li>Oran ve $s^2$ katsayısını $1$ yapmak için pay/paydayı $LC$'ye bölme:
-              $$T(s) = \frac{V_C(s)}{V_g(s)} = \frac{1}{s^2 LC + sRC + 1} = \frac{\frac{1}{LC}}{s^2 + \frac{R}{L}s + \frac{1}{LC}}$$
-            </li>
-          </ol>
-        </div>
-      </div>
+<article class="question-card"><div class="question-header"><span class="question-badge">Örnek 2</span><span class="method-badge">Düğüm analizi</span></div>
+<p class="question-statement">Devrede çıkış $V_o$, kondansatörün gerilimi. $T(s) = \dfrac{V_o(s)}{V_g(s)}$'yi, sıfırını ve kutuplarını bul.</p>
+<div class="svg-box"><svg viewBox="0 0 440 170" width="410" role="img" aria-label="Direnç üzerinden beslenen, biri R-L diğeri C olan iki paralel kol"><rect x="4" y="4" width="432" height="162" rx="8" fill="#fdfaf0" stroke="#d9cbb8"/><path d="M70,68 V36 H120 M182,36 H390 M70,102 V146 H390 M240,36 V44 M240,86 V94 M240,130 V146 M320,36 V84 M320,94 V146" stroke="#33271e" stroke-width="2.2" fill="none"/><polyline points="120,36 127,27 139,45 151,27 163,45 175,27 182,36" fill="none" stroke="#1e5668" stroke-width="2.3"/><polyline points="240,44 232,49 248,57 232,65 248,73 232,81 240,86" fill="none" stroke="#1e5668" stroke-width="2.3"/><path d="M240,94 C254,94 254,106 240,106 C254,106 254,118 240,118 C254,118 254,130 240,130" fill="none" stroke="#8a5a2b" stroke-width="2.3"/><path d="M303,84 H337 M303,94 H337" stroke="#2f6b57" stroke-width="2.8"/><circle cx="70" cy="85" r="17" fill="#fffdf5" stroke="#5c3a1a" stroke-width="2.2"/><text x="70" y="83" font-family="Patrick Hand, sans-serif" font-size="13" text-anchor="middle" fill="#9b2c2c">+</text><text x="70" y="97" font-family="Patrick Hand, sans-serif" font-size="13" text-anchor="middle" fill="#5c3a1a">−</text><text x="46" y="90" font-family="Patrick Hand, sans-serif" font-size="13" text-anchor="end" fill="#33271e">Vg</text><text x="151" y="21" font-family="Patrick Hand, sans-serif" font-size="13" text-anchor="middle" fill="#33271e">1000 Ω</text><text x="228" y="69" font-family="Patrick Hand, sans-serif" font-size="13" text-anchor="end" fill="#33271e">250 Ω</text><text x="228" y="116" font-family="Patrick Hand, sans-serif" font-size="13" text-anchor="end" fill="#33271e">50 mH</text><text x="342" y="93" font-family="Patrick Hand, sans-serif" font-size="13" text-anchor="start" fill="#33271e">1 µF</text><text x="398" y="40" font-family="Patrick Hand, sans-serif" font-size="13" text-anchor="start" fill="#33271e">+</text><text x="398" y="150" font-family="Patrick Hand, sans-serif" font-size="13" text-anchor="start" fill="#33271e">−</text><text x="396" y="95" font-family="Patrick Hand, sans-serif" font-size="13" text-anchor="start" fill="#33271e">Vo</text></svg><div class="svg-cap">$250\,\Omega$ ile $50$ mH seri bağlı; bu kol kondansatöre paralel.</div></div>
+<div class="solution-block">
+<ol class="solution-steps">
+<li><strong>Düğüm denklemi:</strong> Üst düğümden çıkan akımların toplamı sıfır. Empedanslar: $Z_L = 0{,}05s$, $\;Z_C = \dfrac{1}{10^{-6}s}$.
+$$\frac{V_o - V_g}{1000} + \frac{V_o}{250 + 0{,}05s} + 10^{-6}s\,V_o = 0$$</li>
+<li><strong>1000 ile çarp</strong>, ikinci kesri sadeleştir: $\dfrac{1000}{250 + 0{,}05s} = \dfrac{20000}{s + 5000}$.
+$$V_o\left(1 + \frac{20000}{s+5000} + \frac{s}{1000}\right) = V_g$$</li>
+<li><strong>Paydalardan kurtul:</strong> iki tarafı $1000(s+5000)$ ile çarp.
+$$V_o\,(s^2 + 6000s + 25\cdot10^6) = 1000(s+5000)\,V_g$$</li>
+<li><strong>Sıfır:</strong> $s = -5000$.</li>
+<li><strong>Kutuplar:</strong> $s^2 + 6000s + 25\cdot10^6 = 0$ için $s = -3000 \pm j4000$. Reel kısım $-3000$, negatif: sistem <strong>kararlı</strong>. Sanal kısım olduğu için sönerken salınım yapar.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$T(s) = \dfrac{1000(s+5000)}{s^2 + 6000s + 25\cdot10^6}$</span></div>
+</div>
+<div class="inline-callout inline-callout--warning"><div class="inline-callout-title">Videoyu izliyorsan</div>
+<p>Tahtada sonuç $1000(s + 500)$ olarak yazılıyor, sıfır da $-500$ deniyor. Aynı düğüm denklemi çözülünce $s + 5000$ çıkar. Hızlı kontrol: <span style="white-space:nowrap">$s = 0$'da</span> bobin kısa devre, kondansatör açık devredir, yani $T(0) = \dfrac{250}{1250} = 0{,}2$ olmalı. $5000$ bunu sağlar, $500$ sağlamaz.</p>
+</div>
+</article>
 
-      <div class="note-row">
-        <div class="main-col">
-          <div class="question-card">
-            <div class="question-header">
-              <span class="question-badge">Örnek 2</span>
-              <span class="method-badge">RLC · Düğüm Analizi</span>
-            </div>
-            <p class="question-statement">
-              $R_1 = 1000\,\Omega$, $R_2 = 250\,\Omega$, $L = 50\text{ mH}$, $C = 1\,\mu\text{F}$ devresinde
-              çıkış $V_{\text{out}} = V_C$ için videoda düğüm analiziyle elde edilen transfer fonksiyonu:
-            </p>
-            <div class="eq-block center">
-              $$T(s) = \frac{V_{\text{out}}(s)}{V_g(s)} = \frac{1000(s + 500)}{s^2 + 6000s + 25\times 10^6}$$
-            </div>
-            <p>
-              <strong>Sıfır:</strong> $s_1 = -500$. &nbsp;|&nbsp;
-              <strong>Kutuplar:</strong> $s^2 + 6000s + 25\times 10^6 = 0 \implies s_{2,3} = -3000 \pm j\,4000$
-              (ikisinin de reel kısmı $-3000 &lt; 0 \implies$ <strong>kararlı</strong>, sönümlü osilasyon).
-            </p>
-          </div>
+<article class="question-card"><div class="question-header"><span class="question-badge">Örnek 3</span><span class="method-badge">Doğal ve zorlanmış cevap</span></div>
+<p class="question-statement">$T(s) = \dfrac{s+3}{(s+2)(s+4)(s+5)}$ sistemine birim basamak ($\frac1s$) uygulanıyor. Çıkışın yapısını göster.</p>
+<div class="solution-block">
+<ol class="solution-steps">
+<li><strong>Çarp ve kesirlere ayır:</strong>
+$$C(s) = \frac1s\cdot T(s) = \frac As + \frac{B}{s+2} + \frac{C}{s+4} + \frac{D}{s+5}$$</li>
+<li><strong>Zamana dön</strong> ve hangi terimin nereden geldiğine bak:
+$$c(t) = \underbrace{A}_{\text{girişin kutbundan: zorlanmış}} + \underbrace{Be^{-2t} + Ce^{-4t} + De^{-5t}}_{\text{sistemin kutuplarından: doğal}}$$</li>
+</ol>
+<p>Katsayıları hesaplamadan bile şunu görüyoruz: zaman geçince yalnız $A$ kalır. $A = T(0) = \dfrac{3}{40}$.</p>
+</div></article>
 
-          <div class="question-card">
-            <div class="question-header">
-              <span class="question-badge">Örnek 3</span>
-              <span class="method-badge">Doğal &amp; Zorlanmış Cevap</span>
-            </div>
-            <p class="question-statement">
-              $T(s) = \dfrac{s+3}{(s+2)(s+4)(s+5)}$ sistemine birim basamak $R(s) = \dfrac{1}{s}$ uygulanıyor.
-            </p>
-            <div class="solution-block">
-              <div class="solution-title">Çözüm Yapısı</div>
-              $$C(s) = \frac{s+3}{s(s+2)(s+4)(s+5)} = \frac{A}{s} + \frac{B}{s+2} + \frac{C}{s+4} + \frac{D}{s+5}$$
-              <div class="answer-highlight">
-                <span class="answer-label">Ters Laplace:</span>
-                <span class="math">$c(t) = \underbrace{A}_{\text{zorlanmış (kalıcı)}} + \underbrace{Be^{-2t} + Ce^{-4t} + De^{-5t}}_{\text{doğal (geçici)}}$</span>
-              </div>
-            </div>
-          </div>
-        </div>
+<article class="question-card"><div class="question-header"><span class="question-badge">Örnek 4</span><span class="method-badge">Kararlı mı?</span></div>
+<p class="question-statement">$G(s) = \dfrac{(s+3)(s+6)}{(s+7)(s-5)}$</p>
+<div class="solution-block">
+<ul class="solution-steps">
+<li><strong>Sıfırlar:</strong> $s = -3$ ve $s = -6$.</li>
+<li><strong>Kutuplar:</strong> $s = -7$ ve $s = +5$.</li>
+</ul>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$+5$ kutbu sağ yarıda. Çıkışta $e^{5t}$ terimi belirir ve büyür: sistem <strong>kararsız</strong>.</span></div>
+</div></article>
 
-        <aside class="margin-col">
-          <div class="question-card" style="margin-top:0;">
-            <div class="question-header">
-              <span class="question-badge">Örnek 4</span>
-            </div>
-            <p class="question-statement" style="font-size:15.5px;">
-              $$G(s) = \frac{(s+3)(s+6)}{(s+7)(s-5)}$$
-            </p>
-            <p style="font-size:15px;">
-              <strong>Sıfırlar:</strong> $s_1=-3,\ s_2=-6$<br>
-              <strong>Kutuplar:</strong> $s_3=-7,\ s_4=+5$<br>
-              <span class="red">Sağ yarı düzlemde kutup var ($+5$) → kararsız!</span>
-            </p>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- Biyomedikal Uygulama: Akciğer RC Modeli -->
-    <section class="topic-section">
-      <div class="topic-heading-wrap">
-        <span class="topic-num">7</span>
-        <h2 class="topic-title">Biyomedikal Uygulama: Akciğer / Solunum Sistemi RC Devre Modeli</h2>
-      </div>
-      <div class="note-row">
-        <div class="main-col">
-          <p>
-            Solunum mekaniği, elektriksel analog devre ile modellenebilir:
-            <strong>Basınç $P(t) \leftrightarrow$ Gerilim $V(t)$</strong> ve
-            <strong>Hava akışı (debi) $Q(t) \leftrightarrow$ Akım $I(t)$</strong>.
-          </p>
-          <div class="svg-box">
-            <svg viewBox="0 0 460 155" width="430" role="img" aria-label="Akciğer RC eşdeğer devre modeli">
+<div class="section-bar" id="akciger"><span class="sec-num">04</span>Biyomedikal uygulama: akciğerin devre modeli</div>
+<div class="note-row"><div class="main-col">
+<div class="side-box intuition" style="font-size:16.5px;margin:10px 0"><span class="stitle">Önce fikir</span>
+<p>Havanın akciğere girişi ile elektrik akımı aynı türden denklemlere uyar. Basınç farkı havayı iter, gerilim farkı akımı iter. Dar hava yolu akışı zorlaştırır, direnç akımı zorlaştırır. Bu yüzden akciğeri bir devre gibi çizip bildiğimiz yöntemlerle çözebiliriz.</p>
+</div>
+<div class="table-wrap"><table class="hand-table"><thead><tr><th>Solunumda</th><th>Devrede</th></tr></thead><tbody><tr><td>Basınç $P(t)$</td><td>Gerilim $V(t)$</td></tr>
+<tr><td>Hava akışı (debi) $Q(t)$</td><td>Akım $I(t)$</td></tr>
+<tr><td>$R_C$: büyük (merkezi) hava yollarının direnci</td><td>Direnç</td></tr>
+<tr><td>$R_P$: küçük (çevresel) hava yollarının direnci</td><td>Direnç</td></tr>
+<tr><td>$C_L$: akciğerin (alveollerin) kapasitesi</td><td>Kondansatör</td></tr>
+<tr><td>$C_W$: göğüs duvarının kapasitesi</td><td>Kondansatör</td></tr>
+<tr><td>$C_S$: şönt kapasitesi; normalde çok küçük, sertleşmede büyür</td><td>Paralel kondansatör</td></tr>
+</tbody></table></div>
+<div class="svg-box"><svg viewBox="0 0 460 155" width="430" role="img" aria-label="Akciğer RC eşdeğer devre modeli">
               <rect x="4" y="4" width="452" height="147" rx="8" fill="#fdfaf0" stroke="#d9cbb8" stroke-width="1"/>
               <!-- Input node Pao -->
               <circle cx="52" cy="40" r="4" fill="#5c3a1a"/>
@@ -864,93 +536,56 @@
               <line x1="52" y1="128" x2="384" y2="128" stroke="#33271e" stroke-width="2"/>
               <circle cx="52" cy="128" r="4" fill="#5c3a1a"/>
               <text x="218" y="143" font-family="Patrick Hand, sans-serif" font-size="11" fill="#6b5a4a" text-anchor="middle">Referans basınç (atmosfer)</text>
-            </svg>
-            <div class="svg-cap">Şekil 4 — İki gözlü akciğer/solunum mekaniği eşdeğer RC modeli ($P_{ao}$: ağız açıklığı basıncı).</div>
-          </div>
-          <div class="step">
-            <span class="lbl">1. Göz denklemleri (zaman ekseni):</span>
-            $$\begin{aligned}
-              P_{ao} &= R_C Q + \frac{1}{C_S}\int (Q - Q_a)\,dt \\
-              R_P Q_a + \left(\frac{1}{C_L} + \frac{1}{C_W}\right)\int Q_a\,dt &= \frac{1}{C_S}\int (Q - Q_a)\,dt
-            \end{aligned}$$
-          </div>
-          <div class="step">
-            <span class="lbl">2. Eliminasyon &amp; Transfer fonksiyonu:</span>
-            $Q_a$ yok edilerek giriş $x(t) = P_{ao}(t)$ ve çıkış $y(t) = Q(t)$ arasında 2. mertebe denklem kurulur:
-            $$a y'' + b y' + c y = d x'' + e x' \xrightarrow{\mathcal{L},\;\text{b.k.}=0} T(s) = \frac{Y(s)}{X(s)} = \frac{ds^2 + es}{as^2 + bs + c}$$
-            Kare dalga (nefes alma/verme) girişi $u(t) \to \frac{1}{s}$ için: $Y(s) = \dfrac{ds + e}{as^2 + bs + c}$.
-          </div>
-        </div>
+            </svg><div class="svg-cap">$P_{ao}$ ağızdaki basınç, $Q$ toplam akış, $Q_a$ akciğere ulaşan akış.</div></div>
 
-        <aside class="margin-col">
-          <div class="margin-note margin-note--theory">
-            <span class="margin-note-kind">Elemanlar</span>
-            <div class="margin-note-label">Anatomik Karşılık</div>
-            <p>
-              <strong>$R_C$:</strong> Merkezi (büyük) hava yolları direnci<br>
-              <strong>$R_P$:</strong> Çevresel (periferik) hava yolları direnci<br>
-              <strong>$C_S$:</strong> Şönt kapasitesi (sertleşmede büyür)<br>
-              <strong>$C_L$:</strong> Akciğer (alveol) kapasitesi<br>
-              <strong>$C_W$:</strong> Göğüs duvarı kapasitesi
-            </p>
-          </div>
-          <div class="margin-note margin-note--tip">
-            <span class="margin-note-kind">Not</span>
-            <div class="margin-note-label">Zaman Sabiti $R\cdot C$</div>
-            <p>
-              İnspirasyon (nefes alma) ve ekspirasyon (nefes verme) eğrilerini $R\cdot C$ belirler.
-              Gerçekçi modelleme mutlaka bir uzman hekimle koordine edilmelidir.
-            </p>
-          </div>
-        </aside>
-      </div>
-    </section>
+<div class="theorem-box"><span class="theorem-title">Transfer fonksiyonuna gidiş</span>
+<ol class="solution-steps">
+<li><strong>Sol göz:</strong> Ağızdaki basınç, $R_C$ ile $C_S$ üzerinde harcanır.
+$$P_{ao} = R_CQ + \frac{1}{C_S}\int(Q - Q_a)\,dt$$</li>
+<li><strong>Sağ göz:</strong> $C_S$ üzerindeki basınç, $R_P$, $C_L$ ve $C_W$ üzerindekine eşittir.
+$$R_PQ_a + \left(\frac{1}{C_L} + \frac{1}{C_W}\right)\int Q_a\,dt = \frac{1}{C_S}\int(Q - Q_a)\,dt$$</li>
+<li><strong><span style="white-space:nowrap">$Q_a$'yı</span> yok et.</strong> Giriş $x = P_{ao}$ ve çıkış $y = Q$ arasında tek denklem kalır. Buradaki $a, b, c, d, e$, direnç ve kapasitelerden oluşan sabitlerdir.
+$$a\,y'' + b\,y' + c\,y = d\,x'' + e\,x'$$</li>
+<li><strong>Laplace al</strong>, başlangıç koşulları sıfır:
+$$T(s) = \frac{Y(s)}{X(s)} = \frac{ds^2 + es}{as^2 + bs + c}$$</li>
+<li><strong>Nefes alma–verme</strong> kare dalga ile temsil edilir. Giriş $\dfrac1s$ olunca bir $s$ sadeleşir: $Y(s) = \dfrac{ds + e}{as^2 + bs + c}$.</li>
+</ol>
+</div>
+</div><aside class="margin-col">
+<div class="margin-note margin-note--tip"><div class="margin-note-label">R·C neyi belirler?</div>
+<p>$R\cdot C$ zaman sabitidir. Nefes alma (inspirasyon) ve verme (ekspirasyon) eğrilerinin ne kadar hızlı yükselip indiğini belirler.</p>
+</div>
+<div class="margin-note margin-note--theory"><div class="margin-note-label">Hocanın notu</div>
+<p>Gerçek bir hasta modeli mutlaka uzman hekimle birlikte kurulmalıdır.</p>
+</div>
+</aside></div>
 
-    <!-- Video 25 Ödev Sorusu -->
-    <section class="topic-section">
-      <div class="ex-box">
-        <h3 style="margin:0 0 6px; font-family:var(--font-heading); font-size:25px; color:#8a5a2b;">Video 25 · Ödev Sorusu — Anahtarlamalı RL Devresi (Başlangıç Akımlı)</h3>
-        <p style="margin:4px 0 8px;">
-          $t &lt; 0$ iken anahtar kapalı; kaynak $V = 100\text{ V}$, sol gözde $R_1 = 10\,\Omega$, $L_1 = 3\text{ H}$,
-          sağ gözde $R_2 = 15\,\Omega$, $L_2 = 2\text{ H}$.
-        </p>
-        <ol class="solution-steps">
-          <li><strong>$t = 0^-$ (DC sürekli hal — bobinler kısa devre):</strong>
-            Kısa devre nedeniyle $i_2(0^-) = 0$, $v_0(0^-) = 0$. Sol gözden $i_1(0^-) = \dfrac{100}{10} = 10\text{ A} = i_1(0^+)$.
-          </li>
-          <li><strong>$t \ge 0$ (anahtar açılıyor):</strong>
-            Tek göz haline gelen devrede başlangıç akımlı bobin modeliyle Laplace $s$-domain'e geçip
-            $I(s)$ ve $V_0(s)$ yazılır; basit kesirlere ayrıldıktan sonra ters Laplace ile $i(t)$ ve $v_0(t)$ bulunur.
-          </li>
-        </ol>
-      </div>
-    </section>
+<article class="question-card"><div class="question-header"><span class="question-badge">Ödev</span><span class="method-badge">Anahtarlı RL devresi</span></div>
+<p class="question-statement">Anahtar uzun süredir kapalıyken <span style="white-space:nowrap">$t = 0$'da</span> açılıyor. $i(t)$ ve <span style="white-space:nowrap">$v_0(t)$'yi</span> bul.</p>
+<div class="svg-box"><svg viewBox="0 0 440 170" width="410" role="img" aria-label="Anahtarı sağ kola paralel bağlı RL devresi"><rect x="4" y="4" width="432" height="162" rx="8" fill="#fdfaf0" stroke="#d9cbb8"/><path d="M80,68 V36 H110 M172,36 H190 M254,36 H390 M80,102 V146 H390 M290,36 V70 M290,112 V146 M350,36 V44 M350,86 V94 M350,130 V146" stroke="#33271e" stroke-width="2.2" fill="none"/><polyline points="110,36 117,27 129,45 141,27 153,45 165,27 172,36" fill="none" stroke="#1e5668" stroke-width="2.3"/><path d="M190,36 C190,20 206,20 206,36 C206,20 222,20 222,36 C222,20 238,20 238,36 C238,20 254,20 254,36" fill="none" stroke="#8a5a2b" stroke-width="2.3"/><polyline points="350,44 342,49 358,57 342,65 358,73 342,81 350,86" fill="none" stroke="#1e5668" stroke-width="2.3"/><path d="M350,94 C364,94 364,106 350,106 C364,106 364,118 350,118 C364,118 364,130 350,130" fill="none" stroke="#8a5a2b" stroke-width="2.3"/><circle cx="290" cy="70" r="3" fill="#9b2c2c"/><circle cx="290" cy="112" r="3" fill="#9b2c2c"/><path d="M290,112 L274,76" stroke="#9b2c2c" stroke-width="2.3"/><circle cx="80" cy="85" r="17" fill="#fffdf5" stroke="#5c3a1a" stroke-width="2.2"/><text x="80" y="83" font-family="Patrick Hand, sans-serif" font-size="13" text-anchor="middle" fill="#9b2c2c">+</text><text x="80" y="97" font-family="Patrick Hand, sans-serif" font-size="13" text-anchor="middle" fill="#5c3a1a">−</text><text x="56" y="90" font-family="Patrick Hand, sans-serif" font-size="13" text-anchor="end" fill="#33271e">100 V</text><text x="141" y="21" font-family="Patrick Hand, sans-serif" font-size="13" text-anchor="middle" fill="#33271e">10 Ω</text><text x="222" y="18" font-family="Patrick Hand, sans-serif" font-size="13" text-anchor="middle" fill="#33271e">3 H</text><text x="266" y="98" font-family="Patrick Hand, sans-serif" font-size="13" text-anchor="end" fill="#9b2c2c">t = 0</text><text x="364" y="69" font-family="Patrick Hand, sans-serif" font-size="13" text-anchor="start" fill="#33271e">15 Ω</text><text x="369" y="116" font-family="Patrick Hand, sans-serif" font-size="13" text-anchor="start" fill="#33271e">2 H</text><text x="400" y="95" font-family="Patrick Hand, sans-serif" font-size="13" text-anchor="start" fill="#33271e">v₀</text></svg><div class="svg-cap">Anahtar kapalıyken sağ kolu kısa devre eder. $v_0$, sağ kolun iki ucu arasındaki gerilim.</div></div>
+<div class="solution-block"><div class="solution-title">Nasıl başlanır?</div>
+<ol class="solution-steps">
+<li><strong>Anahtar açılmadan hemen önce ($t = 0^-$):</strong> Kapalı anahtar sağ kolu kısa devre ettiği için $i_2(0^-) = 0$ ve $v_0(0^-) = 0$. Uzun süre geçtiğinden 3 H'lik bobin düz tel gibidir: $i_1(0^-) = \dfrac{100}{10} = 10$ A.</li>
+<li><strong>Anahtar açıldıktan sonra:</strong> Tek bir çevre kalır. Toplam direnç $10 + 15 = 25\,\Omega$, toplam endüktans $3 + 2 = 5$ H. Başlangıç akımı yalnız 3 H'lik bobinde vardır ve denkleme $L_1i_1(0^-) = 3\cdot10 = 30$ olarak girer:
+$$\frac{100}{s} + 30 = (25 + 5s)\,I(s)$$</li>
+<li><strong>Çöz:</strong> 5'e böl ve basit kesirlere ayır:
+$$I(s) = \frac{6s + 20}{s(s+5)} = \frac4s + \frac{2}{s+5}$$</li>
+<li><strong>Sağ kolun gerilimi</strong> ($t > 0$): $v_0 = 15i + 2\dfrac{di}{dt} = 60 + 30e^{-5t} - 20e^{-5t}$.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$i(t) = 4 + 2e^{-5t}$ A $\quad$ ve $\quad$ $v_0(t) = 60 + 10e^{-5t}$ V $\;(t > 0)$</span></div>
+<p>Dikkat: akım <span style="white-space:nowrap">$t = 0$'da</span> 10 A'dan 6 A'ya <strong>birden</strong> düşüyor. Normalde bobin akımı sıçramaz; burada ideal anahtar, akımları farklı iki bobini bir anda seri bağlıyor. Bu yüzden tam o anda <span style="white-space:nowrap">$v_0$'da</span> bir de $12\,\delta(t)$ dürtüsü oluşur.</p>
+</div></article>
 
-    <!-- ÖZET -->
-    <section class="summary-section">
-      <h2 class="summary-title">Hızlı Sınav Kontrol Listesi (Video 23–25)</h2>
-      <div class="formula-sheet-grid">
-        <div class="formula-mini-card">
-          <div class="formula-mini-name">Türev &amp; İntegral</div>
-          $\mathcal{L}\{f'\} = sF(s) - f(0)$<br>
-          $\mathcal{L}\{\int_0^t f\} = F(s)/s$
-        </div>
-        <div class="formula-mini-card">
-          <div class="formula-mini-name">RL Sürekli &amp; Geçici</div>
-          $i(t) = \frac{V}{R} + \left(i(0)-\frac{V}{R}\right)e^{-\frac{R}{L}t}$
-        </div>
-        <div class="formula-mini-card">
-          <div class="formula-mini-name">Kararlılık Kuralı</div>
-          Kutuplar: $\text{Re}(s) &lt; 0 \implies$ kararlı.<br>
-          Herhangi biri $\text{Re}(s) &gt; 0 \implies$ kararsız.
-        </div>
-      </div>
-    </section>
+<div class="section-bar" id="tekrar"><span class="sec-num">05</span>Sınavdan önce bak</div>
+<ul class="solution-steps">
+<li><strong>Türev:</strong> $\mathcal{L}\{f'\} = sF(s) - f(0)$. $\;$ <strong>İntegral:</strong> $\mathcal{L}\left\{\int_0^t f\right\} = \dfrac{F(s)}{s}$.</li>
+<li><strong>$e^{at}$ ile çarpma:</strong> her $s$ yerine $s - a$.</li>
+<li><strong>RL devresi, DC kaynak:</strong> $i(t) = \dfrac VR + \left(i(0) - \dfrac VR\right)e^{-\frac RL t}$. Cevabını bununla kontrol et.</li>
+<li><strong>Kararlılık:</strong> bütün kutuplar solda ise kararlı, biri bile sağda ise kararsız.</li>
+<li><strong>Son kontrol:</strong> bulduğun cevaba $t = 0$ koy, başlangıç değerini veriyor mu?</li>
+</ul>
+<footer class="sheet-footer"><span>Diferansiyel Denklemler · Fasikül 02</span><span>Video 23, 24 ve 25</span></footer>
 
-    <footer class="sheet-footer">
-      <span>Diferansiyel Denklemler · Fasikül 02 (Video 23–25)</span>
-      <span>HTML + KaTeX + SVG Şemalar + A4 PDF çıktısı</span>
-    </footer>
   </main>
 
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
