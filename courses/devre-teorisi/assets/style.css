@@ -1,0 +1,1198 @@
+/* ==========================================================================
+   Sinyaller ve Sistemler — El Yazısı Ders Notları Stili
+   Defter kâğıdı dokusu, Türkçe destekli el yazısı fontlar, KaTeX renk uyumu,
+   sağ kenar sezgisel not (sticky note) sütunu ve A4 Yatay baskı/PDF uyumu.
+   ========================================================================== */
+
+:root {
+  /* Kâğıt ve mürekkep paleti */
+  --paper-bg: #fdfaf0;
+  --paper-bg-alt: #f9f4e4;
+  --paper-desk: #e9e2d0;
+  --rule-line: rgba(140, 170, 205, 0.28);
+  --margin-red: rgba(214, 96, 108, 0.58);
+  --column-divider: rgba(120, 130, 145, 0.28);
+
+  --ink-body: #1f2a3a;
+  --ink-muted: #526074;
+  --ink-heading: #12284c;
+  --ink-math: #153c78;
+  --ink-accent: #9b2c2c;
+  --ink-blue: #1e4e8c;
+  --ink-green: #1e6045;
+
+  /* Fosforlu kalem ve yapışkan not renkleri */
+  --hi-yellow: rgba(255, 238, 125, 0.62);
+  --hi-mint: rgba(167, 243, 208, 0.58);
+  --hi-blue: rgba(191, 219, 254, 0.52);
+  --hi-pink: rgba(254, 205, 211, 0.55);
+
+  --note-intuition-bg: #fff8c4;
+  --note-intuition-border: #d9be52;
+  --note-theory-bg: #e8f1fb;
+  --note-theory-border: #7da6d6;
+  --note-tip-bg: #e6f6ec;
+  --note-tip-border: #6ab58b;
+  --note-warning-bg: #fdebe8;
+  --note-warning-border: #d98276;
+
+  /* Fontlar (Türkçe ş, ğ, ı, İ, ö, ü, ç desteği) */
+  --font-heading: 'Caveat', 'Segoe Script', 'Comic Sans MS', cursive;
+  --font-body: 'Patrick Hand', 'Kalam', 'Segoe Print', sans-serif;
+  --font-mono: 'Consolas', 'Courier New', monospace;
+
+  /* Sayfa ölçüleri */
+  --line-height-paper: 28px;
+  --sheet-max-width: 1180px;
+  --margin-col-width: 280px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 24px 16px 48px;
+  background-color: var(--paper-desk);
+  background-image:
+    radial-gradient(rgba(90, 75, 55, 0.06) 1px, transparent 1px);
+  background-size: 18px 18px;
+  color: var(--ink-body);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   Üst Gezinme Çubuğu (yalnızca ekranda görünür)
+   ========================================================================== */
+.top-nav {
+  max-width: var(--sheet-max-width);
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 8px 16px;
+  background: rgba(253, 250, 240, 0.94);
+  border: 1.5px solid rgba(120, 110, 95, 0.25);
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(45, 38, 25, 0.08);
+  font-size: 16px;
+}
+
+.top-nav .nav-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--ink-heading);
+  border: 1.5px solid transparent;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.nav-link:hover {
+  background: var(--hi-yellow);
+  border-color: rgba(180, 140, 20, 0.35);
+  transform: translateY(-1px);
+}
+
+.nav-link.active {
+  background: var(--ink-heading);
+  color: #fffdf5;
+}
+
+.nav-link.pdf-btn {
+  background: #fdf2f2;
+  border-color: rgba(155, 44, 44, 0.35);
+  color: var(--ink-accent);
+}
+
+.nav-link.pdf-btn:hover {
+  background: var(--hi-pink);
+}
+
+/* ==========================================================================
+   Defter Sayfası Gövdesi
+   ========================================================================== */
+.notebook-sheet {
+  position: relative;
+  max-width: var(--sheet-max-width);
+  margin: 0 auto;
+  padding: 36px 40px 44px 78px;
+  background-color: var(--paper-bg);
+  background-image:
+    /* Sol pembe/kırmızı kenar çizgisi */
+    linear-gradient(90deg, transparent 54px, var(--margin-red) 54px, var(--margin-red) 56px, transparent 56px),
+    /* İnce ikinci kırmızı çizgi (klasik defter hissi) */
+    linear-gradient(90deg, transparent 58px, rgba(214, 96, 108, 0.22) 58px, rgba(214, 96, 108, 0.22) 59px, transparent 59px),
+    /* Yatay çizgili defter satırları */
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent calc(var(--line-height-paper) - 1px),
+      var(--rule-line) calc(var(--line-height-paper) - 1px),
+      var(--rule-line) var(--line-height-paper)
+    );
+  border: 1px solid rgba(130, 115, 92, 0.3);
+  border-radius: 6px 12px 12px 6px;
+  box-shadow:
+    -6px 0 0 #d5cbb6,
+    -8px 0 12px rgba(45, 36, 22, 0.14),
+    0 14px 36px rgba(45, 36, 22, 0.14);
+  overflow: visible;
+}
+
+/* Delikli dosya/spiral halkaları */
+.notebook-sheet::before {
+  content: "";
+  position: absolute;
+  top: 48px;
+  bottom: 48px;
+  left: 16px;
+  width: 22px;
+  background-image: radial-gradient(circle, #dfd6c1 0%, #cfc4ac 58%, rgba(120, 105, 85, 0.35) 64%, transparent 67%);
+  background-size: 22px 92px;
+  background-repeat: repeat-y;
+  pointer-events: none;
+}
+
+/* Sayfa Başlığı (Hafta Kapağı Bandı) */
+.sheet-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--margin-col-width);
+  gap: 28px;
+  align-items: start;
+  padding-bottom: 18px;
+  margin-bottom: 24px;
+  border-bottom: 2.5px solid var(--ink-heading);
+  position: relative;
+}
+
+.sheet-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  border-bottom: 1px dashed rgba(18, 40, 76, 0.35);
+}
+
+.week-badge {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--ink-accent);
+  background: var(--hi-yellow);
+  padding: 2px 14px 1px;
+  border-radius: 4px 14px 6px 12px;
+  border: 1.5px solid rgba(155, 44, 44, 0.25);
+  transform: rotate(-1.2deg);
+  margin-bottom: 6px;
+}
+
+.course-label {
+  font-size: 16px;
+  color: var(--ink-muted);
+  margin-left: 10px;
+}
+
+.sheet-title {
+  margin: 4px 0 6px;
+  font-family: var(--font-heading);
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.08;
+  color: var(--ink-heading);
+}
+
+.sheet-subtitle {
+  margin: 0 0 10px;
+  font-size: 19px;
+  color: var(--ink-muted);
+}
+
+.source-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.source-pill {
+  font-size: 14.5px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px dashed rgba(30, 78, 140, 0.45);
+  color: var(--ink-blue);
+}
+
+/* ==========================================================================
+   İki Sütunlu Satır Düzeni (Ana İçerik + Sağ Kenar Sezgisel Not)
+   ========================================================================== */
+.note-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--margin-col-width);
+  gap: 28px;
+  align-items: start;
+}
+
+.main-col {
+  min-width: 0;
+}
+
+.margin-col {
+  min-width: 0;
+  border-left: 1.5px dashed var(--column-divider);
+  padding-left: 20px;
+  padding-top: 4px;
+}
+
+/* Bölüm / Konu Blokları */
+.topic-section {
+  margin-bottom: 34px;
+  padding-bottom: 18px;
+  border-bottom: 1px dashed rgba(110, 125, 145, 0.35);
+}
+
+.topic-section:last-of-type {
+  border-bottom: none;
+}
+
+.topic-head-row {
+  margin-bottom: 14px;
+}
+
+.topic-heading-wrap {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.topic-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: 50% 45% 55% 48%;
+  border: 2px solid var(--ink-accent);
+  color: var(--ink-accent);
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.65);
+  transform: rotate(-3deg);
+  flex-shrink: 0;
+}
+
+.topic-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 33px;
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--ink-heading);
+  background-image: linear-gradient(transparent 72%, var(--hi-yellow) 72%, var(--hi-yellow) 95%, transparent 95%);
+  padding: 0 4px;
+  display: inline;
+}
+
+.timestamp-tag {
+  font-size: 14.5px;
+  color: var(--ink-muted);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(82, 96, 116, 0.25);
+  border-radius: 6px;
+  padding: 1px 8px;
+  white-space: nowrap;
+}
+
+.sub-heading {
+  margin: 14px 0 6px;
+  font-family: var(--font-heading);
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--ink-blue);
+  text-decoration: underline wavy rgba(30, 78, 140, 0.35);
+  text-underline-offset: 4px;
+}
+
+.topic-paragraph {
+  margin: 0 0 10px;
+}
+
+.overview-box {
+  margin-bottom: 18px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.55);
+  border-left: 4px solid var(--ink-blue);
+  border-radius: 0 8px 8px 0;
+}
+
+/* ==========================================================================
+   Sağ Kenar Yapışkan / El Yazısı Not Kutuları
+   ========================================================================== */
+.margin-note {
+  position: relative;
+  padding: 14px 14px 12px;
+  border-radius: 3px 6px 8px 4px;
+  border: 1.5px solid var(--note-intuition-border);
+  background: var(--note-intuition-bg);
+  box-shadow: 2px 4px 10px rgba(60, 48, 20, 0.12);
+  font-size: 15.8px;
+  line-height: 1.42;
+  color: #2c2a24;
+  transform: rotate(-0.6deg);
+  margin-top: 6px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* Şeffaf yapışkan bant efekti */
+.margin-note::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%) rotate(1.5deg);
+  width: 68px;
+  height: 17px;
+  background: rgba(245, 238, 210, 0.78);
+  border: 1px solid rgba(175, 160, 125, 0.35);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  border-radius: 2px;
+}
+
+.margin-note--theory {
+  background: var(--note-theory-bg);
+  border-color: var(--note-theory-border);
+  transform: rotate(0.7deg);
+}
+
+.margin-note--tip {
+  background: var(--note-tip-bg);
+  border-color: var(--note-tip-border);
+  transform: rotate(-0.5deg);
+}
+
+.margin-note--warning {
+  background: var(--note-warning-bg);
+  border-color: var(--note-warning-border);
+  transform: rotate(0.6deg);
+}
+
+.margin-note-label {
+  font-family: var(--font-heading);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink-heading);
+  margin: 2px 0 6px;
+  padding-bottom: 3px;
+  border-bottom: 1.5px dashed rgba(30, 41, 59, 0.25);
+}
+
+.margin-note-kind {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+
+.margin-note p {
+  margin: 0 0 6px;
+}
+
+.margin-note p:last-child {
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Formül Kutuları ve KaTeX Stili
+   ========================================================================== */
+.formula-box {
+  margin: 12px 0 14px;
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1.8px solid rgba(21, 60, 120, 0.42);
+  border-radius: 8px 12px 10px 6px;
+  box-shadow: 2px 3px 0 rgba(21, 60, 120, 0.08);
+  overflow-x: auto;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.formula-label {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink-blue);
+  margin-bottom: 2px;
+}
+
+.katex {
+  color: var(--ink-math);
+  font-size: 1.03em;
+}
+
+.katex-display {
+  margin: 0.35em 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Liste Blokları */
+.hand-list-wrap {
+  margin: 8px 0 12px;
+}
+
+.hand-list-title {
+  font-weight: 700;
+  color: var(--ink-heading);
+  margin: 0 0 4px;
+}
+
+.hand-list {
+  margin: 0;
+  padding-left: 24px;
+}
+
+.hand-list li {
+  margin-bottom: 4px;
+}
+
+.hand-list li::marker {
+  color: var(--ink-accent);
+  font-size: 1.05em;
+}
+
+/* İpucu ve Uyarı Kutuları (ana sütun içi) */
+.inline-callout {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border-radius: 6px;
+  border-left: 4px solid var(--ink-green);
+  background: rgba(230, 246, 236, 0.78);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.inline-callout--warning {
+  border-left-color: var(--ink-accent);
+  background: rgba(253, 235, 232, 0.82);
+}
+
+.inline-callout-title {
+  font-family: var(--font-heading);
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--ink-heading);
+  margin-bottom: 2px;
+}
+
+/* El Çizimi Görünümlü Tablolar */
+.table-wrap {
+  margin: 12px 0 16px;
+  overflow-x: auto;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.hand-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1.8px solid rgba(18, 40, 76, 0.45);
+  font-size: 16.5px;
+}
+
+.hand-table th {
+  background: rgba(191, 219, 254, 0.45);
+  color: var(--ink-heading);
+  font-family: var(--font-heading);
+  font-size: 21px;
+  font-weight: 700;
+  text-align: left;
+  padding: 6px 10px;
+  border-bottom: 2px solid rgba(18, 40, 76, 0.45);
+  border-right: 1px dashed rgba(18, 40, 76, 0.25);
+}
+
+.hand-table td {
+  padding: 6px 10px;
+  border-bottom: 1px dashed rgba(18, 40, 76, 0.28);
+  border-right: 1px dashed rgba(18, 40, 76, 0.2);
+  vertical-align: top;
+}
+
+.hand-table tr:last-child td {
+  border-bottom: none;
+}
+
+.hand-figure {
+  margin: 14px 0;
+  text-align: center;
+  break-inside: avoid;
+}
+
+.hand-figure img {
+  max-width: 100%;
+  height: auto;
+  border: 1.5px solid rgba(18, 40, 76, 0.25);
+  border-radius: 6px;
+  background: #fff;
+  padding: 6px;
+}
+
+.hand-figure figcaption {
+  font-size: 15px;
+  color: var(--ink-muted);
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   Soru & Çözüm Kartları
+   ========================================================================== */
+.question-row {
+  margin-top: 16px;
+  margin-bottom: 18px;
+}
+
+.question-card {
+  position: relative;
+  padding: 16px 18px 14px;
+  background: rgba(255, 254, 248, 0.88);
+  border: 1.8px solid rgba(155, 44, 44, 0.48);
+  border-radius: 8px 14px 10px 6px;
+  box-shadow: 3px 4px 0 rgba(155, 44, 44, 0.08);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.question-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding-bottom: 5px;
+  border-bottom: 1.5px dashed rgba(155, 44, 44, 0.35);
+}
+
+.question-badge {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  color: #fffdf5;
+  background: var(--ink-accent);
+  padding: 3px 12px 4px;
+  border-radius: 5px 12px 6px 10px;
+  transform: rotate(-1deg);
+}
+
+.question-statement {
+  font-size: 18.5px;
+  color: var(--ink-heading);
+  margin-bottom: 12px;
+}
+
+.solution-block {
+  margin-top: 10px;
+  padding: 10px 14px 8px;
+  border-left: 3.5px solid var(--ink-blue);
+  background: rgba(232, 241, 251, 0.28);
+  border-radius: 0 8px 8px 0;
+}
+
+.solution-title {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ink-blue);
+  margin: 0 0 6px;
+  text-decoration: underline rgba(30, 78, 140, 0.4);
+  text-underline-offset: 3px;
+}
+
+.solution-steps {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.solution-steps li {
+  margin-bottom: 8px;
+}
+
+.solution-steps li::marker {
+  color: var(--ink-blue);
+  font-weight: 700;
+}
+
+.step-latex {
+  margin: 4px 0 6px;
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 5px;
+  overflow-x: auto;
+}
+
+.answer-highlight {
+  margin-top: 10px;
+  padding: 8px 14px;
+  background: linear-gradient(100deg, var(--hi-mint) 0%, var(--hi-yellow) 100%);
+  border: 1.6px solid rgba(30, 96, 69, 0.42);
+  border-radius: 6px 12px 8px 10px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.answer-label {
+  font-family: var(--font-heading);
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--ink-green);
+}
+
+.answer-math {
+  flex: 1 1 auto;
+  text-align: left;
+}
+
+.answer-math .katex-display {
+  text-align: left !important;
+  margin: 0.1em 0 !important;
+}
+
+.question-takeaway {
+  margin: 8px 0 0;
+  font-size: 16px;
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+/* ==========================================================================
+   Hafta Özeti & Formül Kâğıdı
+   ========================================================================== */
+.summary-section {
+  margin-top: 26px;
+  padding: 18px 20px;
+  background: rgba(255, 248, 196, 0.42);
+  border: 2px dashed rgba(18, 40, 76, 0.38);
+  border-radius: 10px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.summary-title {
+  margin: 0 0 8px;
+  font-family: var(--font-heading);
+  font-size: 31px;
+  font-weight: 700;
+  color: var(--ink-heading);
+}
+
+.formula-sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.formula-mini-card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid rgba(21, 60, 120, 0.32);
+  border-radius: 7px;
+  padding: 8px 12px;
+  overflow-x: auto;
+}
+
+.formula-mini-name {
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink-blue);
+}
+
+.sheet-footer {
+  margin-top: 28px;
+  padding-top: 12px;
+  border-top: 1.5px dashed rgba(120, 110, 95, 0.35);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Ana Sayfa / Defter Kapağı (index.html)
+   ========================================================================== */
+.cover-hero {
+  text-align: center;
+  padding: 20px 10px 26px;
+  border-bottom: 2.5px solid var(--ink-heading);
+  margin-bottom: 26px;
+}
+
+.cover-kicker {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  color: var(--ink-accent);
+  background: var(--hi-yellow);
+  padding: 2px 16px;
+  border-radius: 999px;
+  transform: rotate(-1.5deg);
+  border: 1.5px solid rgba(155, 44, 44, 0.25);
+}
+
+.cover-title {
+  margin: 12px 0 6px;
+  font-family: var(--font-heading);
+  font-size: 58px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--ink-heading);
+}
+
+.cover-subtitle {
+  margin: 0 auto 14px;
+  max-width: 680px;
+  font-size: 20px;
+  color: var(--ink-muted);
+}
+
+.cover-stats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid rgba(18, 40, 76, 0.25);
+  border-radius: 8px;
+  padding: 5px 14px;
+  font-size: 16.5px;
+  color: var(--ink-heading);
+}
+
+.stat-chip strong {
+  color: var(--ink-accent);
+}
+
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.week-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px 16px;
+  background: rgba(255, 254, 248, 0.9);
+  border: 1.8px solid rgba(18, 40, 76, 0.35);
+  border-radius: 6px 14px 10px 8px;
+  box-shadow: 3px 5px 0 rgba(18, 40, 76, 0.08);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.week-card:hover {
+  transform: translateY(-3px) rotate(-0.4deg);
+  box-shadow: 5px 8px 0 rgba(18, 40, 76, 0.12);
+}
+
+.week-card--pending {
+  opacity: 0.72;
+  border-style: dashed;
+}
+
+.week-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.week-card-num {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink-accent);
+}
+
+.week-card-status {
+  font-size: 13.5px;
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: var(--hi-mint);
+  color: var(--ink-green);
+  border: 1px solid rgba(30, 96, 69, 0.3);
+}
+
+.week-card-status--pending {
+  background: #f1ede2;
+  color: var(--ink-muted);
+  border-color: rgba(82, 96, 116, 0.3);
+}
+
+.week-card-title {
+  margin: 0 0 6px;
+  font-family: var(--font-heading);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--ink-heading);
+}
+
+.week-card-desc {
+  margin: 0 0 10px;
+  font-size: 16.5px;
+  color: var(--ink-muted);
+}
+
+.topic-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.topic-chips li {
+  font-size: 14px;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: var(--note-intuition-bg);
+  border: 1px solid rgba(217, 190, 82, 0.65);
+  color: #4a4228;
+}
+
+.week-card-actions {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(18, 40, 76, 0.25);
+}
+
+.card-meta {
+  font-size: 14.5px;
+  color: var(--ink-muted);
+}
+
+.card-links {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-open {
+  text-decoration: none;
+  font-size: 15.5px;
+  padding: 3px 12px;
+  border-radius: 6px;
+  background: var(--ink-heading);
+  color: #fffdf5;
+}
+
+.btn-open:hover {
+  background: var(--ink-blue);
+}
+
+.btn-pdf {
+  text-decoration: none;
+  font-size: 15px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  border: 1.5px solid rgba(155, 44, 44, 0.45);
+  color: var(--ink-accent);
+  background: #fdf2f2;
+}
+
+/* ==========================================================================
+   Mobil / Dar Ekran Düzeni
+   ========================================================================== */
+@media screen and (max-width: 860px) {
+  body {
+    padding: 10px 8px 32px;
+  }
+
+  .notebook-sheet {
+    padding: 24px 18px 30px 26px;
+    background-image:
+      linear-gradient(90deg, transparent 10px, var(--margin-red) 10px, var(--margin-red) 11.5px, transparent 11.5px),
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent calc(var(--line-height-paper) - 1px),
+        var(--rule-line) calc(var(--line-height-paper) - 1px),
+        var(--rule-line) var(--line-height-paper)
+      );
+  }
+
+  .notebook-sheet::before {
+    display: none;
+  }
+
+  .sheet-header,
+  .note-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .margin-col {
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .margin-note {
+    transform: none;
+  }
+
+  .sheet-title {
+    font-size: 36px;
+  }
+}
+
+/* ==========================================================================
+   Baskı / PDF Çıktısı (A4 Yatay — sağ kenar notu daima içerik yanında!)
+   ========================================================================== */
+@page {
+  size: A4 landscape;
+  margin: 8mm 10mm;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html {
+    font-size: 13.5px;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper-bg) !important;
+    font-size: 14.5px;
+    line-height: 1.45;
+  }
+
+  .top-nav {
+    display: none !important;
+  }
+
+  .notebook-sheet {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding: 12px 16px 16px 40px;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background-color: var(--paper-bg) !important;
+    background-image:
+      linear-gradient(90deg, transparent 24px, #d96b78 24px, #d96b78 26px, transparent 26px),
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 21px,
+        rgba(140, 170, 205, 0.28) 21px,
+        rgba(140, 170, 205, 0.28) 22px
+      ) !important;
+  }
+
+  .sheet-header {
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+
+  .sheet-header::after {
+    display: none;
+  }
+
+  .notebook-sheet::before {
+    display: none;
+  }
+
+  :root {
+    --margin-col-width: 225px;
+  }
+
+  .sheet-header,
+  .note-row {
+    grid-template-columns: minmax(0, 1fr) var(--margin-col-width) !important;
+    gap: 18px !important;
+  }
+
+  .margin-col {
+    border-left: 1.2px dashed var(--column-divider) !important;
+    padding-left: 14px !important;
+  }
+
+  .topic-section {
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+  }
+
+  .topic-heading-wrap {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .topic-head-row {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .question-row,
+  .question-card,
+  .margin-note,
+  .formula-box,
+  .inline-callout,
+  .summary-section,
+  .answer-highlight,
+  .table-wrap {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .question-card {
+    padding: 12px 14px 10px;
+  }
+
+  .solution-block {
+    padding: 8px 12px 6px;
+  }
+
+  .sheet-title {
+    font-size: 32px;
+  }
+
+  .topic-title {
+    font-size: 24px;
+  }
+
+  .summary-section {
+    margin-top: 14px;
+    padding: 12px 16px;
+  }
+
+  .sheet-footer {
+    margin-top: 12px;
+    padding-top: 6px;
+  }
+
+  .margin-note {
+    font-size: 13px;
+    box-shadow: none;
+  }
+
+  .week-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+}
+
+
+/* ==========================================================================
+   Elektronik 1 — Devre Şeması (SVG) Kutusu Eklentisi
+   ========================================================================== */
+.circuit-figure {
+  margin: 14px 0 16px;
+  padding: 12px 14px 10px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1.8px solid rgba(18, 40, 76, 0.34);
+  border-radius: 8px 12px 10px 6px;
+  box-shadow: 2px 3px 0 rgba(18, 40, 76, 0.06);
+  text-align: center;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.circuit-figure svg {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+}
+
+.circuit-figure figcaption {
+  margin-top: 6px;
+  font-size: 14.5px;
+  color: var(--ink-muted);
+  border-top: 1px dashed rgba(18, 40, 76, 0.2);
+  padding-top: 4px;
+}
+
+.circuit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+  break-inside: avoid;
+}
+
+@media print {
+  .circuit-figure {
+    padding: 8px 10px 6px;
+    margin: 8px 0 10px;
+    box-shadow: none;
+  }
+  .circuit-figure figcaption {
+    font-size: 12.5px;
+  }
+}

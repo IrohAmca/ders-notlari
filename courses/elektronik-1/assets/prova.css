@@ -486,3 +486,7 @@
   .ders .question-card { break-inside: auto; }
   .ders .topic-heading-wrap, .ders .question-statement { break-after: avoid; }
 }
+
+/* devre cizimleri: telefonda yazilar okunur kalsin, genis cizim kutusunda kaysin */
+@media screen and (max-width: 600px) { .ders .svg-box { overflow-x: auto; } .ders .svg-box svg.genis { min-width: 440px; max-width: none !important; } }
+@media print { .ders .question-card:not(:has(.solution-block)) { break-inside: avoid; } }

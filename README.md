@@ -14,6 +14,7 @@ ders-notlari-sitesi/
 │   └── courses.json          # Ders ve içerik kataloğu
 ├── courses/
 │   ├── sinyaller/            # Sinyaller ve Sistemler (HTML + pdf/)
+│   ├── devre-teorisi/        # Devre Teorisi (HTML + pdf/)
 │   └── elektronik-1/         # Elektronik 1 (HTML + pdf/)
 ├── render.yaml               # Render Static Site yapılandırması
 └── .nojekyll                 # GitHub Pages için Jekyll devre dışı bırakma

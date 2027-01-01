@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devre Teorisi — AC Devrelerde Güç</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/prova.css">
+</head>
+<body>
+  <nav class="top-nav" aria-label="Gezinme">
+    <div class="nav-group">
+      <a class="nav-link" href="../../index.html">← Ana Sayfa</a>
+      <a class="nav-link" href="index.html">← Devre Teorisi</a>
+    </div>
+    <div class="nav-group">
+      <a class="nav-link" href="01_Temel_Araclar_ve_Maksimum_Guc.html">01</a>
+      <a class="nav-link" href="02_Kapasitor_Induktor_ve_Anahtarli_Devreler.html">02</a>
+      <a class="nav-link" href="03_RLC_Devreleri.html">03</a>
+      <a class="nav-link" href="04_Fazorler_ve_AC_Analiz.html">04</a>
+      <a class="nav-link active" href="05_AC_Guc.html">05</a>
+      <a class="nav-link" href="06_Cikmis_Final_Sorulari.html">06</a>
+      <a class="nav-link" href="07_Cikmis_Vize_Sorulari.html">07</a>
+      <a class="nav-link" href="08_Final_Provasi.html">08</a>
+      <a class="nav-link pdf-btn" href="pdf/05_AC_Guc.pdf" download>PDF indir</a>
+    </div>
+  </nav>
+
+<main class="notebook-sheet prova ders">
+<header class="sheet-header single-col"><div><span class="module-badge">Fasikül 05</span><span class="course-label">Devre Teorisi</span><h1 class="sheet-title">AC Devrelerde Güç</h1><p class="sheet-subtitle">Ani güç, ortalama güç, maksimum güç aktarımı, efektif (RMS) değer ve güç faktörü. Dönemin son konusu ve finale dahil.</p><div class="tag-row"><span class="tag teal">Bölüm 11</span><span class="tag teal">Ortalama güç</span><span class="tag teal">RMS</span><span class="tag teal">Güç faktörü</span><span class="tag teal">5 çözümlü soru</span></div></div></header>
+<nav class="side-box theory" aria-label="Bu sayfada" style="margin-bottom:18px"><span class="stitle">Bu sayfada</span><ul style="margin:4px 0;padding-left:22px;font-size:16.5px"><li><a href="#ani" style="color:inherit">Ani ve ortalama güç</a></li><li><a href="#maks" style="color:inherit">Maksimum ortalama güç aktarımı</a></li><li><a href="#rms" style="color:inherit">Efektif (RMS) değer</a></li><li><a href="#pf" style="color:inherit">Güç faktörü</a></li><li><a href="#ozet" style="color:inherit">Özet</a></li></ul></nav>
+
+<div class="section-bar" id="ani"><span class="sec-num">01</span>Ani ve ortalama güç</div>
+<div class="note-row"><div class="main-col">
+<div class="side-box intuition"><span class="stitle">Önce fikir</span>
+<p>Güç, gerilim çarpı akımdır. AC'de ikisi de sürekli değiştiği için güç de değişir. Herhangi bir andaki değerine <strong>ani güç</strong> denir. Ama bir ısıtıcının ne kadar ısıttığını merak ediyorsan bir periyodun <strong>ortalaması</strong> önemlidir.</p>
+<p>Gerilim ve akım birlikte yükselip alçalıyorsa (aynı faz) ortalama güç büyük olur. $90^\circ$ kaymışlarsa eleman gücü yarım periyotta alır, öbür yarıda geri verir: ortalama <strong>sıfır</strong>.</p>
+</div>
+<div class="formula-box formula-box--key"><span class="formula-label">Ani güç</span>
+<div class="eq-block">$$p(t) = \frac{V_mI_m}{2}\left[\cos(\theta_v-\theta_i)+\cos(2\omega t+\theta_v+\theta_i)\right]$$</div>
+</div>
+<p>İkinci terim iki kat hızlı salınır ve bir periyotta ortalaması sıfırdır. Geriye kalan:</p>
+<div class="formula-box formula-box--key"><span class="formula-label">Ortalama güç</span>
+<div class="eq-block">$$P = \tfrac12V_mI_m\cos(\theta_v-\theta_i)$$</div>
+</div>
+</div><aside class="margin-col">
+<div class="margin-note margin-note--warning"><div class="margin-note-label">Ezberle</div>
+<p>İndüktör ve kapasitörde <strong>ortalama güç her zaman 0</strong>'dır ($\cos90^\circ = 0$). Ani güçleri ise sıfır değildir.</p>
+</div>
+<div class="margin-note margin-note--tip"><div class="margin-note-label">Dirençte kısa yol</div>
+<p>$P = \frac12I_m^2R = \frac{V_m^2}{2R}$. <span style="white-space:nowrap">$\frac12$'yi</span> unutma; genlik kullanıyorsun.</p>
+</div>
+</aside></div>
+
+<article class="question-card"><div class="question-header"><span class="question-badge">Örnek 1</span><span class="method-badge">Her elemanın gücü</span></div>
+<p class="question-statement">Seri 2 Ω ve $j2$ Ω, kaynak $10\angle60^\circ$ V. Her elemanın ortalama ve ani gücünü bul. (Ani güç için $f = 60$ Hz, $t = 1$ s.)</p>
+<div class="svg-box"><svg role="img" aria-label="Tek göz" xmlns="http://www.w3.org/2000/svg" viewBox="-36 4 327 174" width="327" height="174" style="width:100%;height:auto;max-width:327px"><rect x="-36" y="4" width="327" height="174" rx="6" fill="#fffdf7"/><g transform="translate(65.1,100.4) rotate(90.0)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-62.0,0 H-17 M17,0 H62.0"/><circle r="17" fill="#fff"/></g><text x="42.8" y="105.4" text-anchor="end" font-size="15" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">10∠60° V</text><text x="65.1" y="97.9" text-anchor="middle" font-size="15" font-weight="bold" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">+</text><text x="65.1" y="112.9" text-anchor="middle" font-size="15" font-weight="bold" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">−</text><polyline points="65.1,38.4 226.3,38.4" fill="none" stroke="#12284c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M-7,-4.2 L3.8500000000000005,0 L-7,4.2 Z" transform="translate(145.7,38.4) rotate(0.0)" fill="#b03030"/><text x="145.7" y="26.7" text-anchor="middle" font-size="15" fill="#b03030" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">I</text><g transform="translate(226.3,69.4) rotate(90.0)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-31.0,0 H-19 M19,0 H31.0"/><path d="M-19,0 l3,-7 l6,14 l6,-14 l6,14 l6,-14 l6,14 l3,-7 h2"/></g><text x="244.9" y="74.4" text-anchor="start" font-size="15" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">2 Ω</text><g transform="translate(226.3,131.4) rotate(90.0)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-31.0,0 H-20 M20,0 H31.0"/><path d="M-20,0 a5,6 0 0 1 10,0 a5,6 0 0 1 10,0 a5,6 0 0 1 10,0 a5,6 0 0 1 10,0"/></g><text x="244.9" y="136.4" text-anchor="start" font-size="15" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">j2 Ω</text><polyline points="65.1,162.4 226.3,162.4" fill="none" stroke="#12284c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><div class="svg-cap">Tek göz</div></div>
+<div class="solution-block">
+<ol class="solution-steps">
+<li>$\mathbf I = \dfrac{10\angle60^\circ}{2+j2} = \dfrac{10\angle60^\circ}{2.83\angle45^\circ} = 3.53\angle15^\circ$ A.</li>
+<li>$\mathbf V_R = 2\mathbf I = 7.07\angle15^\circ$ V, $\;\mathbf V_L = (2\angle90^\circ)\mathbf I = 7.07\angle105^\circ$ V.</li>
+<li>Ortalama: $P_R = \frac12\cdot7.07\cdot3.53\cdot\cos0^\circ = 12.5$ W. $\;P_L = \frac12\cdot7.07\cdot3.53\cdot\cos90^\circ = 0$.</li>
+<li>Ani, $t = 1$ s. $2\omega t = 2\cdot2\pi\cdot60$ tam tur sayısıdır, açıya katkısı yok:
+$$p_R = 12.5\,[\cos0^\circ+\cos(15^\circ+15^\circ)] = 12.5\cdot1.866 = 23.3\text{ W}$$
+$$p_L = 12.5\,[\cos90^\circ+\cos(105^\circ+15^\circ)] = 12.5\cdot(-0.5) = -6.25\text{ W}$$</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$P_R = 12.5$ W, $P_L = 0$; $\;p_R(1) = 23.3$ W, $p_L(1) = -6.25$ W</span></div>
+<p><span style="white-space:nowrap">$p_L$'nin</span> eksi olması, bobinin o anda enerjiyi geri verdiğini söyler.</p>
+</div></article>
+
+<div class="section-bar" id="maks"><span class="sec-num">02</span>Maksimum ortalama güç aktarımı</div>
+<div class="note-row"><div class="main-col">
+<div class="side-box intuition"><span class="stitle">Önce fikir</span>
+<p>DC'de $R_L = R_{th}$ idi. AC'de Thevenin empedansının bir de sanal kısmı var; akımı boşuna kısıtlar. Yükün sanal kısmını <strong>ters işaretli</strong> seçersek ikisi birbirini götürür. Buna eşlenik denir.</p>
+</div>
+<div class="formula-box formula-box--key"><span class="formula-label">Koşul</span>
+<div class="eq-block">$$Z_L = Z_{th}^* \qquad (Z_{th} = a+jb \;\Rightarrow\; Z_L = a-jb)$$</div>
+</div>
+</div><aside class="margin-col">
+<div class="margin-note margin-note--tip"><div class="margin-note-label">Güç yalnız reel kısımda</div>
+<p>$Z_L = R_L+jX_L$ ise $P_L = \frac12I_m^2R_L$. $X_L$ ortalama güç harcamaz.</p>
+</div>
+</aside></div>
+
+<article class="question-card"><div class="question-header"><span class="question-badge">Örnek 2</span><span class="method-badge">Z_L ve P_max</span></div>
+<p class="question-statement"><span style="white-space:nowrap">$Z_L$'de</span> maksimum ortalama güç için $Z_L$ nedir, bu güç kaç W'tır?</p>
+<div class="svg-box"><svg role="img" aria-label="Yalnız bağımsız kaynak" class="genis" xmlns="http://www.w3.org/2000/svg" viewBox="-20 -2 467 179" width="467" height="179" style="width:100%;height:auto;max-width:467px"><rect x="-20" y="-2" width="467" height="179" rx="6" fill="#fffdf7"/><g transform="translate(65.1,100.4) rotate(-90.0)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-62.0,0 H-17 M17,0 H62.0"/><circle r="17" fill="#fff"/><path d="M-10,0 H6"/><path d="M4,-5 L11,0 L4,5 Z" fill="#12284c"/></g><text x="42.8" y="105.4" text-anchor="end" font-size="15" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">4∠0° A</text><polyline points="65.1,38.4 145.7,38.4" fill="none" stroke="#12284c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(145.7,100.4) rotate(90.0)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-62.0,0 H-19 M19,0 H62.0"/><path d="M-19,0 l3,-7 l6,14 l6,-14 l6,14 l6,-14 l6,14 l3,-7 h2"/></g><text x="164.3" y="105.4" text-anchor="start" font-size="15" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">2 Ω</text><g transform="translate(213.9,38.4) rotate(0.0)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-68.2,0 H-20 M20,0 H68.2"/><path d="M-20,0 a5,6 0 0 1 10,0 a5,6 0 0 1 10,0 a5,6 0 0 1 10,0 a5,6 0 0 1 10,0"/></g><text x="213.9" y="21.1" text-anchor="middle" font-size="15" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">j1 Ω</text><g transform="translate(282.1,100.4) rotate(90.0)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-62.0,0 H-19 M19,0 H62.0"/><path d="M-19,0 l3,-7 l6,14 l6,-14 l6,14 l6,-14 l6,14 l3,-7 h2"/></g><text x="300.7" y="105.4" text-anchor="start" font-size="15" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">4 Ω</text><polyline points="282.1,38.4 399.9,38.4" fill="none" stroke="#12284c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><polyline points="65.1,162.4 399.9,162.4" fill="none" stroke="#12284c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="145.7" cy="38.4" r="3.6" fill="#12284c"/><circle cx="145.7" cy="162.4" r="3.6" fill="#12284c"/><circle cx="282.1" cy="38.4" r="3.6" fill="#12284c"/><circle cx="282.1" cy="162.4" r="3.6" fill="#12284c"/><g transform="translate(399.9,100.4) rotate(90.0)" fill="none" stroke="#1e6045" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-62.0,0 H-20 M20,0 H62.0"/><rect x="-20" y="-9" width="40" height="18" fill="#fff"/></g><text x="418.5" y="105.4" text-anchor="start" font-size="15" fill="#1e6045" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">Z<tspan dy="4" font-size="11">L</tspan><tspan dy="-4">&#8203;</tspan></text></svg><div class="svg-cap">Yalnız bağımsız kaynak</div></div>
+<div class="solution-block">
+<div class="figrow"><div class="svg-box"><svg role="img" aria-label="1. adım" class="genis" xmlns="http://www.w3.org/2000/svg" viewBox="-20 -26 472 203" width="472" height="203" style="width:100%;height:auto;max-width:472px"><rect x="-20" y="-26" width="472" height="203" rx="6" fill="#fffdf7"/><text x="216" y="-8" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif">1) V<tspan dy="4" font-size="11">oc</tspan><tspan dy="-4">&#8203;</tspan>: akım bölme</text><g transform="translate(65.1,100.4) rotate(-90.0)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-62.0,0 H-17 M17,0 H62.0"/><circle r="17" fill="#fff"/><path d="M-10,0 H6"/><path d="M4,-5 L11,0 L4,5 Z" fill="#12284c"/></g><text x="42.8" y="105.4" text-anchor="end" font-size="15" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">4∠0° A</text><polyline points="65.1,38.4 145.7,38.4" fill="none" stroke="#12284c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(145.7,100.4) rotate(90.0)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-62.0,0 H-19 M19,0 H62.0"/><path d="M-19,0 l3,-7 l6,14 l6,-14 l6,14 l6,-14 l6,14 l3,-7 h2"/></g><text x="164.3" y="105.4" text-anchor="start" font-size="15" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">2 Ω</text><g transform="translate(213.9,38.4) rotate(0.0)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-68.2,0 H-20 M20,0 H68.2"/><path d="M-20,0 a5,6 0 0 1 10,0 a5,6 0 0 1 10,0 a5,6 0 0 1 10,0 a5,6 0 0 1 10,0"/></g><text x="213.9" y="21.1" text-anchor="middle" font-size="15" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">j1 Ω</text><path d="M-7,-4.2 L3.8500000000000005,0 L-7,4.2 Z" transform="translate(271.6,38.4) rotate(0.0)" fill="#b03030"/><text x="270.3" y="26.7" text-anchor="middle" font-size="15" fill="#b03030" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">I</text><g transform="translate(282.1,100.4) rotate(90.0)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-62.0,0 H-19 M19,0 H62.0"/><path d="M-19,0 l3,-7 l6,14 l6,-14 l6,14 l6,-14 l6,14 l3,-7 h2"/></g><text x="300.7" y="105.4" text-anchor="start" font-size="15" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">4 Ω</text><polyline points="282.1,38.4 399.9,38.4" fill="none" stroke="#12284c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><polyline points="65.1,162.4 399.9,162.4" fill="none" stroke="#12284c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="145.7" cy="38.4" r="3.6" fill="#12284c"/><circle cx="145.7" cy="162.4" r="3.6" fill="#12284c"/><circle cx="282.1" cy="38.4" r="3.6" fill="#12284c"/><circle cx="282.1" cy="162.4" r="3.6" fill="#12284c"/><circle cx="399.9" cy="38.4" r="4.4" fill="#fff" stroke="#12284c" stroke-width="2"/><circle cx="399.9" cy="162.4" r="4.4" fill="#fff" stroke="#12284c" stroke-width="2"/><text x="415.4" y="105.4" text-anchor="start" font-size="15" fill="#b03030" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">V<tspan dy="4" font-size="11">oc</tspan><tspan dy="-4">&#8203;</tspan></text></svg><div class="svg-cap">1. adım</div></div><div class="svg-box"><svg role="img" aria-label="2. adım" xmlns="http://www.w3.org/2000/svg" viewBox="50 -26 419 203" width="419" height="203" style="width:100%;height:auto;max-width:419px"><rect x="50" y="-26" width="419" height="203" rx="6" fill="#fffdf7"/><text x="260" y="-8" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif">2) Z<tspan dy="4" font-size="11">th</tspan><tspan dy="-4">&#8203;</tspan>: akım kaynağı açık devre</text><polyline points="65.1,38.4 65.1,85.6" fill="none" stroke="#b03030" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><polyline points="65.1,115.3 65.1,162.4" fill="none" stroke="#b03030" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="65.1" cy="85.6" r="4.4" fill="#fff" stroke="#b03030" stroke-width="2"/><circle cx="65.1" cy="115.3" r="4.4" fill="#fff" stroke="#b03030" stroke-width="2"/><polyline points="65.1,38.4 145.7,38.4" fill="none" stroke="#12284c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(145.7,100.4) rotate(90.0)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-62.0,0 H-19 M19,0 H62.0"/><path d="M-19,0 l3,-7 l6,14 l6,-14 l6,14 l6,-14 l6,14 l3,-7 h2"/></g><text x="164.3" y="105.4" text-anchor="start" font-size="15" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">2 Ω</text><g transform="translate(213.9,38.4) rotate(0.0)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-68.2,0 H-20 M20,0 H68.2"/><path d="M-20,0 a5,6 0 0 1 10,0 a5,6 0 0 1 10,0 a5,6 0 0 1 10,0 a5,6 0 0 1 10,0"/></g><text x="213.9" y="21.1" text-anchor="middle" font-size="15" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">j1 Ω</text><g transform="translate(282.1,100.4) rotate(90.0)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-62.0,0 H-19 M19,0 H62.0"/><path d="M-19,0 l3,-7 l6,14 l6,-14 l6,14 l6,-14 l6,14 l3,-7 h2"/></g><text x="300.7" y="105.4" text-anchor="start" font-size="15" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">4 Ω</text><polyline points="282.1,38.4 399.9,38.4" fill="none" stroke="#12284c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><polyline points="65.1,162.4 399.9,162.4" fill="none" stroke="#12284c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="145.7" cy="38.4" r="3.6" fill="#12284c"/><circle cx="145.7" cy="162.4" r="3.6" fill="#12284c"/><circle cx="282.1" cy="38.4" r="3.6" fill="#12284c"/><circle cx="282.1" cy="162.4" r="3.6" fill="#12284c"/><circle cx="399.9" cy="38.4" r="4.4" fill="#fff" stroke="#12284c" stroke-width="2"/><circle cx="399.9" cy="162.4" r="4.4" fill="#fff" stroke="#12284c" stroke-width="2"/><text x="415.4" y="105.4" text-anchor="start" font-size="15" fill="#b03030" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">← Z<tspan dy="4" font-size="11">th</tspan><tspan dy="-4">&#8203;</tspan></text></svg><div class="svg-cap">2. adım</div></div></div>
+<ol class="solution-steps">
+<li><span style="white-space:nowrap">$Z_L$'yi</span> sök. Akım iki kola bölünür: 2 Ω bir yanda, $j1+4$ öbür yanda. 4 Ω'un gerilimi $\mathbf V_{oc}$:
+$$\mathbf V_{oc} = 4\angle0^\circ\cdot\frac{2}{6+j1}\cdot4 = \frac{32}{6.08\angle9.46^\circ} = 5.26\angle{-9.46^\circ}\text{ V}$$</li>
+<li>Bağımlı kaynak yok. Akım kaynağını kopar: $2+j1$ seri, 4 Ω'a paralel:
+$$Z_{th} = \frac{4(2+j1)}{6+j1} = 1.4+j0.43\ \Omega$$</li>
+<li>Eşlenik: $Z_L = 1.4-j0.43$ Ω.</li>
+</ol>
+<div class="svg-box"><svg role="img" aria-label="3. adım" xmlns="http://www.w3.org/2000/svg" viewBox="6 -26 381 203" width="381" height="203" style="width:100%;height:auto;max-width:381px"><rect x="6" y="-26" width="381" height="203" rx="6" fill="#fffdf7"/><text x="196" y="-8" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif">3) Sanal kısımlar sıfırlanır</text><g transform="translate(65.1,100.4) rotate(90.0)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-62.0,0 H-17 M17,0 H62.0"/><circle r="17" fill="#fff"/></g><text x="42.8" y="105.4" text-anchor="end" font-size="15" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">V<tspan dy="4" font-size="11">oc</tspan><tspan dy="-4">&#8203;</tspan></text><text x="65.1" y="97.9" text-anchor="middle" font-size="15" font-weight="bold" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">+</text><text x="65.1" y="112.9" text-anchor="middle" font-size="15" font-weight="bold" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">−</text><g transform="translate(164.3,38.4) rotate(0.0)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-99.2,0 H-20 M20,0 H99.2"/><rect x="-20" y="-9" width="40" height="18" fill="#fff"/></g><text x="164.3" y="21.1" text-anchor="middle" font-size="15" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">1.4 + j0.43</text><path d="M-7,-4.2 L3.8500000000000005,0 L-7,4.2 Z" transform="translate(253.0,38.4) rotate(0.0)" fill="#b03030"/><text x="251.7" y="26.7" text-anchor="middle" font-size="15" fill="#b03030" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">I</text><g transform="translate(263.5,100.4) rotate(90.0)" fill="none" stroke="#1e6045" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-62.0,0 H-20 M20,0 H62.0"/><rect x="-20" y="-9" width="40" height="18" fill="#fff"/></g><text x="282.1" y="105.4" text-anchor="start" font-size="15" fill="#1e6045" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">1.4 − j0.43</text><polyline points="65.1,162.4 263.5,162.4" fill="none" stroke="#12284c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><div class="svg-cap">3. adım</div></div>
+<ol class="solution-steps" start="4">
+<li>$\mathbf I = \dfrac{5.26\angle{-9.46^\circ}}{2.8} = 1.88\angle{-9.46^\circ}$ A.</li>
+<li>$P = \frac12(1.88)^2\cdot1.4 = 2.5$ W.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$Z_L = 1.4-j0.43$ Ω, $\quad P_{max} \approx 2.5$ W</span></div>
+</div>
+<div class="inline-callout inline-callout--tip"><div class="inline-callout-title">Hocadan</div>
+<p>Kitapta bu örneğin ardından gelen iki ödev için hoca “oldukça önemli, benzerini finalde sorabilirim” diyor. Tahtada $V_{oc} = 5.28$ yazıyor; $32/\sqrt{37} = 5.26$. Sonuç değişmiyor.</p>
+</div>
+</article>
+
+<div class="section-bar" id="rms"><span class="sec-num">03</span>Efektif (RMS) değer</div>
+<div class="note-row"><div class="main-col">
+<div class="side-box intuition"><span class="stitle">Önce fikir</span>
+<p>“Prizde 220 V var” derken tepe değerini kastetmeyiz. Aynı ısıtıcıyı aynı ölçüde ısıtacak <strong>DC değeri</strong> söyleriz. Buna efektif ya da <strong>RMS</strong> değer denir. Ölçü aletleri de bunu gösterir.</p>
+<p>Ad, hesabı tarif eder: karesini al (<strong>S</strong>quare), ortalamasını al (<strong>M</strong>ean), karekökünü al (<strong>R</strong>oot).</p>
+</div>
+<div class="formula-box formula-box--key"><span class="formula-label">Genel tanım ve sinüs</span>
+<div class="eq-block">$$V_{rms} = \sqrt{\frac1T\int_0^Tv^2(t)\,dt} \qquad\qquad \text{sinüs için: } V_{rms} = \frac{V_m}{\sqrt2}$$</div>
+</div>
+<p>Farklı frekanslı sinüsler toplanmışsa: $\;I_{rms} = \sqrt{I_{1,rms}^2+I_{2,rms}^2+\dots}\;$ Bir dirençteki ortalama güç: $\;P = I_{rms}^2R$.</p>
+</div><aside class="margin-col">
+<div class="margin-note margin-note--warning"><div class="margin-note-label">Açıya bakma</div>
+<p>RMS için yalnız <strong>genlik</strong> önemlidir. Faz açısı, frekans, sinüs mü kosinüs mü olduğu fark etmez.</p>
+</div>
+</aside></div>
+
+<article class="question-card"><div class="question-header"><span class="question-badge">Örnek 3</span><span class="method-badge">Dalga şeklinden RMS</span></div>
+<p class="question-statement">Grafikteki gerilimin RMS değeri nedir?</p>
+<div class="svg-box"><svg role="img" aria-label="3 saniyede bir tekrarlıyor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 428 188" width="428" height="188" style="width:100%;height:auto;max-width:428px"><rect width="428" height="188" rx="6" fill="#fffdf7"/><line x1="58" x2="388" y1="41.8" y2="41.8" stroke="#dde5f0"/><text x="50" y="46.8" text-anchor="end" font-size="13" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">4</text><line x1="58" x2="388" y1="146.2" y2="146.2" stroke="#dde5f0"/><text x="50" y="151.2" text-anchor="end" font-size="13" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">−4</text><line y1="90.0" y2="98.0" x1="110.4" x2="110.4" stroke="#12284c"/><text x="110.4" y="172.0" text-anchor="middle" font-size="13" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">1</text><line y1="90.0" y2="98.0" x1="162.8" x2="162.8" stroke="#12284c"/><text x="162.8" y="172.0" text-anchor="middle" font-size="13" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">2</text><line y1="90.0" y2="98.0" x1="215.1" x2="215.1" stroke="#12284c"/><text x="215.1" y="172.0" text-anchor="middle" font-size="13" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">3</text><line y1="90.0" y2="98.0" x1="267.5" x2="267.5" stroke="#12284c"/><text x="267.5" y="172.0" text-anchor="middle" font-size="13" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">4</text><line y1="90.0" y2="98.0" x1="319.9" x2="319.9" stroke="#12284c"/><text x="319.9" y="172.0" text-anchor="middle" font-size="13" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">5</text><line y1="90.0" y2="98.0" x1="372.3" x2="372.3" stroke="#12284c"/><text x="372.3" y="172.0" text-anchor="middle" font-size="13" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">6</text><polyline points="58.0,94.0 110.4,41.8 110.4,94.0 162.8,94.0 215.1,146.2 215.1,94.0 267.5,41.8 267.5,94.0 319.9,94.0 372.3,146.2 372.3,94.0" fill="none" stroke="#1e4e8c" stroke-width="2.6" stroke-linejoin="round"/><path d="M58,158 V22 M52,94.0 H404" stroke="#12284c" stroke-width="1.8"/><path d="M54,24 L58,15 L62,24Z M402,90.0 l9,4 l-9,4Z" fill="#12284c"/><text x="66" y="25" font-size="14" font-weight="bold" fill="#b03030" font-family="'Patrick Hand','Segoe Print',sans-serif">v (V)</text><text x="406" y="85.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">t (s)</text></svg><div class="svg-cap">3 saniyede bir tekrarlıyor</div></div>
+<div class="solution-block">
+<ol class="solution-steps">
+<li>Periyot: $T = 3$ s.</li>
+<li>Her parçanın denklemi: 0–1 s: $4t$. $\;$ 1–2 s: $0$. $\;$ 2–3 s: $-4t+8$.</li>
+<li>Kareleri integralle:
+$$\int_0^1(4t)^2dt = \frac{16}{3}, \qquad \int_2^3(-4t+8)^2dt = \frac{16}{3}$$</li>
+<li>Ortala ve kök al: $V_{rms} = \sqrt{\dfrac13\cdot\dfrac{32}{3}} = \sqrt{3.56}$.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$V_{rms} = 1.89$ V</span></div>
+<p>İkinci integral birinciyle aynı çıktı: eksi işareti karede kaybolur, üçgenler eştir. Bunu görürsen bir integral yeter.</p>
+</div></article>
+
+<article class="question-card"><div class="question-header"><span class="question-badge">Örnek 4</span><span class="method-badge">Farklı frekanslı toplam</span></div>
+<p class="question-statement">$i(t) = 12\sin(377t)+6\sin(754t+30^\circ)$ A. $I_{rms}$ nedir? Bu akım 5 Ω'dan geçerse ortalama güç kaç W?</p>
+<div class="solution-block">
+<ol class="solution-steps">
+<li>$I_{rms} = \sqrt{\left(\dfrac{12}{\sqrt2}\right)^2+\left(\dfrac{6}{\sqrt2}\right)^2} = \sqrt{72+18} = \sqrt{90}$.</li>
+<li>$P = I_{rms}^2R = 90\cdot5$.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$I_{rms} = 9.49$ A, $\quad P = 450$ W</span></div>
+</div></article>
+
+<div class="section-bar" id="pf"><span class="sec-num">04</span>Güç faktörü</div>
+<div class="note-row"><div class="main-col">
+<div class="side-box intuition"><span class="stitle">Önce fikir</span>
+<p>Ortalama gücü RMS ile yazınca $\frac12$ kaybolur:</p>
+<div class="eq-block">$$P = \underbrace{V_{rms}I_{rms}}_{\text{görünür güç, VA}}\cdot\underbrace{\cos(\theta_v-\theta_i)}_{\text{güç faktörü, PF}}$$</div>
+<p>Hattan akan akım <span style="white-space:nowrap">$I_{rms}$'dir</span> ve teli ısıtır. Güç faktörü düşükse aynı işi yapmak için <strong>daha çok akım</strong> taşınır, hatta daha çok kayıp olur. Bu yüzden PF'nin 1'e yakın olması istenir.</p>
+</div>
+</div><aside class="margin-col">
+<div class="margin-note margin-note--tip"><div class="margin-note-label">Akıma göre adlandır</div>
+<p><strong>Leading</strong> (önde): akım önde, yük kapasitif.</p>
+<p><strong>Lagging</strong> (geride): akım geride, yük endüktif.</p>
+</div>
+</aside></div>
+<div class="table-wrap"><table class="hand-table"><thead><tr><th>Yük</th><th>$\theta_v-\theta_i = \theta_Z$</th><th>PF</th><th>Adı</th></tr></thead><tbody><tr><td>Saf direnç</td><td>$0^\circ$</td><td>1</td><td>Birim</td></tr>
+<tr><td>Kapasitif (RC)</td><td>$-90^\circ$ ile $0^\circ$</td><td>0–1</td><td><strong>Leading</strong>, akım önde</td></tr>
+<tr><td>Endüktif (RL)</td><td>$0^\circ$ ile $90^\circ$</td><td>0–1</td><td><strong>Lagging</strong>, akım geride</td></tr>
+</tbody></table></div>
+<div class="figrow"><div class="svg-box"><svg role="img" aria-label="Kapasitif: akım önde (leading)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 210" width="210" height="210" style="width:100%;height:auto;max-width:210px"><rect width="210" height="210" rx="6" fill="#fffdf7"/><path d="M14,105.0 H200.0 M105.0,196.0 V14" stroke="#9aa3b2" stroke-width="1.4"/><text x="198.0" y="98.0" text-anchor="end" font-size="13" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">reel</text><text x="112.0" y="22" font-size="13" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">sanal (j)</text><line x1="105.0" y1="105.0" x2="169.5" y2="105.0" stroke="#1e4e8c" stroke-width="2.6"/><path d="M-9,-5 L1,0 L-9,5Z" fill="#1e4e8c" transform="translate(169.5,105.0) rotate(0)"/><text x="169.5" y="96.0" text-anchor="end" font-size="14" font-weight="bold" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif">V</text><line x1="105.0" y1="105.0" x2="139.6" y2="76.0" stroke="#b03030" stroke-width="2.6"/><path d="M-9,-5 L1,0 L-9,5Z" fill="#b03030" transform="translate(139.6,76.0) rotate(-40)"/><text x="139.6" y="67.0" text-anchor="end" font-size="14" font-weight="bold" fill="#b03030" font-family="'Patrick Hand','Segoe Print',sans-serif">I</text></svg><div class="svg-cap">Kapasitif: akım önde (leading)</div></div><div class="svg-box"><svg role="img" aria-label="Endüktif: akım geride (lagging)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 210" width="210" height="210" style="width:100%;height:auto;max-width:210px"><rect width="210" height="210" rx="6" fill="#fffdf7"/><path d="M14,105.0 H200.0 M105.0,196.0 V14" stroke="#9aa3b2" stroke-width="1.4"/><text x="198.0" y="98.0" text-anchor="end" font-size="13" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">reel</text><text x="112.0" y="22" font-size="13" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">sanal (j)</text><line x1="105.0" y1="105.0" x2="154.4" y2="63.5" stroke="#1e4e8c" stroke-width="2.6"/><path d="M-9,-5 L1,0 L-9,5Z" fill="#1e4e8c" transform="translate(154.4,63.5) rotate(-40)"/><text x="154.4" y="54.5" text-anchor="end" font-size="14" font-weight="bold" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif">V</text><line x1="105.0" y1="105.0" x2="150.2" y2="105.0" stroke="#b03030" stroke-width="2.6"/><path d="M-9,-5 L1,0 L-9,5Z" fill="#b03030" transform="translate(150.2,105.0) rotate(0)"/><text x="150.2" y="96.0" text-anchor="end" font-size="14" font-weight="bold" fill="#b03030" font-family="'Patrick Hand','Segoe Print',sans-serif">I</text></svg><div class="svg-cap">Endüktif: akım geride (lagging)</div></div></div>
+
+<article class="question-card"><div class="question-header"><span class="question-badge">Örnek 5</span><span class="method-badge">Güç faktörü ve hat kaybı</span></div>
+<p class="question-statement">220 V (rms) ile beslenen bir yük 2.2 kW çekiyor. Hat direnci 0.1 Ω. PF = 1 ve PF = 0.5 (lagging) için akımı ve hat kaybını karşılaştır.</p>
+<div class="svg-box"><svg role="img" aria-label="Yükün gerilimi yaklaşık 220 V alınıyor" xmlns="http://www.w3.org/2000/svg" viewBox="-36 -2 368 179" width="368" height="179" style="width:100%;height:auto;max-width:368px"><rect x="-36" y="-2" width="368" height="179" rx="6" fill="#fffdf7"/><g transform="translate(65.1,100.4) rotate(90.0)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-62.0,0 H-17 M17,0 H62.0"/><circle r="17" fill="#fff"/></g><text x="42.8" y="105.4" text-anchor="end" font-size="15" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">220 V<tspan dy="4" font-size="11">rms</tspan><tspan dy="-4">&#8203;</tspan></text><text x="65.1" y="97.9" text-anchor="middle" font-size="15" font-weight="bold" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">+</text><text x="65.1" y="112.9" text-anchor="middle" font-size="15" font-weight="bold" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">−</text><g transform="translate(170.5,38.4) rotate(0.0)" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-105.4,0 H-19 M19,0 H105.4"/><path d="M-19,0 l3,-7 l6,14 l6,-14 l6,14 l6,-14 l6,14 l3,-7 h2"/></g><text x="170.5" y="21.1" text-anchor="middle" font-size="15" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">hat: 0.1 Ω</text><g transform="translate(275.9,100.4) rotate(90.0)" fill="none" stroke="#1e6045" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-62.0,0 H-20 M20,0 H62.0"/><rect x="-20" y="-9" width="40" height="18" fill="#fff"/></g><text x="294.5" y="105.4" text-anchor="start" font-size="15" fill="#1e6045" font-family="'Patrick Hand','Segoe Print',sans-serif" font-weight="bold">yük</text><polyline points="65.1,162.4 275.9,162.4" fill="none" stroke="#12284c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><div class="svg-cap">Yükün gerilimi yaklaşık 220 V alınıyor</div></div>
+<div class="solution-block">
+<ol class="solution-steps">
+<li>$P = V_{rms}I_{rms}\,\text{PF}$, yani $I_{rms} = \dfrac{2200}{220\,\text{PF}}$.</li>
+<li>PF = 1: $I = 10$ A, kayıp $10^2\cdot0.1 = 10$ W.</li>
+<li>PF = 0.5: $I = 20$ A, kayıp $20^2\cdot0.1 = 40$ W.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">Akım 2 katına, hat kaybı <strong>4 katına</strong> çıkar</span></div>
+</div></article>
+
+<div class="section-bar" id="ozet"><span class="sec-num">✓</span>Özet</div>
+<div class="table-wrap"><table class="hand-table"><thead><tr><th>Büyüklük</th><th>Formül</th><th>Birim</th></tr></thead><tbody><tr><td>Ortalama güç</td><td>$\frac12V_mI_m\cos(\theta_v-\theta_i) = V_{rms}I_{rms}\,\text{PF}$</td><td>W</td></tr>
+<tr><td>Görünür güç</td><td>$V_{rms}I_{rms}$</td><td>VA</td></tr>
+<tr><td>Güç faktörü</td><td>$\cos\theta_Z = \frac{P}{V_{rms}I_{rms}}$</td><td>birimsiz</td></tr>
+<tr><td>Maksimum güç</td><td>$Z_L = Z_{th}^*$, $\;P = \frac{V_{oc}^2}{8R_{th}}$ ($V_{oc}$ tepe değer)</td><td>W</td></tr>
+<tr><td>RMS, sinüs</td><td>$V_m/\sqrt2$</td><td>V, A</td></tr>
+</tbody></table></div>
+<p>Üç fazlı sistemler ve sonrası dahil değil.</p>
+<footer class="sheet-footer"><span>Devre Teorisi · Fasikül 05</span><span>5 çözümlü soru</span></footer>
+
+  </main>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+</body>
+</html>

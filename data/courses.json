@@ -145,6 +145,99 @@
       ]
     },
     {
+      "id": "devre-teorisi",
+      "title": "Devre Teorisi (Final)",
+      "code": "Konu & Çözümler",
+      "subtitle": "DC yöntemler, anahtarlı RC–RL ve RLC devreleri, fazörler, AC analiz ve AC güç; adım adım çizilmiş devrelerle çıkmış soru çözümleri.",
+      "accent": "navy",
+      "badge": "8 Fasikül",
+      "stats": "5 konu anlatımı · 35 çıkmış soru · final provası",
+      "path": "courses/devre-teorisi/index.html",
+      "resources": [],
+      "tags": [
+        "RC & RL",
+        "RLC",
+        "Fazör & AC",
+        "AC Güç",
+        "Çıkmış Sorular",
+        "Final Provası"
+      ],
+      "items": [
+        {
+          "id": "01_Temel_Araclar_ve_Maksimum_Guc",
+          "label": "Fasikül 01",
+          "title": "Temel Araçlar ve Maksimum Güç",
+          "description": "Göz akımı, süper düğüm, kaynak dönüşümü, süperpozisyon, Thevenin–Norton ve maksimum güç. Her adımda devre yeniden çizili.",
+          "meta": "Konu + 7 soru",
+          "html": "courses/devre-teorisi/01_Temel_Araclar_ve_Maksimum_Guc.html",
+          "pdf": "courses/devre-teorisi/pdf/01_Temel_Araclar_ve_Maksimum_Guc.pdf"
+        },
+        {
+          "id": "02_Kapasitor_Induktor_ve_Anahtarli_Devreler",
+          "label": "Fasikül 02",
+          "title": "Kapasitör, İndüktör ve Anahtarlı Devreler",
+          "description": "Kapasitör ve indüktörün mantığı, seri–paralel bağlama, hocanın 6 adımıyla anahtarlı RC ve RL devreleri.",
+          "meta": "Konu + 9 soru",
+          "html": "courses/devre-teorisi/02_Kapasitor_Induktor_ve_Anahtarli_Devreler.html",
+          "pdf": "courses/devre-teorisi/pdf/02_Kapasitor_Induktor_ve_Anahtarli_Devreler.pdf"
+        },
+        {
+          "id": "03_RLC_Devreleri",
+          "label": "Fasikül 03",
+          "title": "RLC Devreleri",
+          "description": "Seri, paralel ve karışık RLC: karakteristik denklem, üç sönüm durumu, başlangıç şartları, anahtarlı RLC.",
+          "meta": "Konu + 4 soru",
+          "html": "courses/devre-teorisi/03_RLC_Devreleri.html",
+          "pdf": "courses/devre-teorisi/pdf/03_RLC_Devreleri.pdf"
+        },
+        {
+          "id": "04_Fazorler_ve_AC_Analiz",
+          "label": "Fasikül 04",
+          "title": "Fazörler ve AC Devre Analizi",
+          "description": "Faz farkı, fazör, empedans ve bütün DC yöntemlerinin AC’deki hâli; bir soru üç ayrı yöntemle.",
+          "meta": "Konu + 15 soru",
+          "html": "courses/devre-teorisi/04_Fazorler_ve_AC_Analiz.html",
+          "pdf": "courses/devre-teorisi/pdf/04_Fazorler_ve_AC_Analiz.pdf"
+        },
+        {
+          "id": "05_AC_Guc",
+          "label": "Fasikül 05",
+          "title": "AC Devrelerde Güç",
+          "description": "Ani ve ortalama güç, maksimum ortalama güç, RMS, güç faktörü.",
+          "meta": "Konu + 5 soru",
+          "html": "courses/devre-teorisi/05_AC_Guc.html",
+          "pdf": "courses/devre-teorisi/pdf/05_AC_Guc.pdf"
+        },
+        {
+          "id": "06_Cikmis_Final_Sorulari",
+          "label": "Fasikül 06",
+          "title": "Çıkmış Final Soruları",
+          "description": "2017 ve 2024 finalleri, 2025 bütünlemesi, tarihi okunmayan bir final ve bir bütünleme; her adımın devresi çizili.",
+          "meta": "22 çözümlü soru",
+          "html": "courses/devre-teorisi/06_Cikmis_Final_Sorulari.html",
+          "pdf": "courses/devre-teorisi/pdf/06_Cikmis_Final_Sorulari.pdf"
+        },
+        {
+          "id": "07_Cikmis_Vize_Sorulari",
+          "label": "Fasikül 07",
+          "title": "Çıkmış Vize Soruları",
+          "description": "Vize öncesi konuların çıkmış soruları: güç, üçgen–yıldız, düğüm, göz, süperpozisyon, Thevenin.",
+          "meta": "13 çözümlü soru",
+          "html": "courses/devre-teorisi/07_Cikmis_Vize_Sorulari.html",
+          "pdf": "courses/devre-teorisi/pdf/07_Cikmis_Vize_Sorulari.pdf"
+        },
+        {
+          "id": "08_Final_Provasi",
+          "label": "Fasikül 08",
+          "title": "Final Provası",
+          "description": "Deneme A: 15 soruluk test, 60 dakika, duyurulan formatta. Deneme B: bir tık zor 5 klasik soru.",
+          "meta": "2 deneme · 20 soru",
+          "html": "courses/devre-teorisi/08_Final_Provasi.html",
+          "pdf": "courses/devre-teorisi/pdf/08_Final_Provasi.pdf"
+        }
+      ]
+    },
+    {
       "id": "diferansiyel-denklemler",
       "title": "Diferansiyel Denklemler",
       "code": "Konu & Çözümler",
@@ -216,8 +309,8 @@
       "code": "Konu & Çıkmışlar",
       "subtitle": "Ölçme sistemi, elektrotlar, dönüştürücüler, kuvvetlendiriciler, EMG, EEG, EKG, pulse oksimetre, pacemaker, spirometri; çıkmış soru cevapları ve ezber kâğıdı.",
       "accent": "brown",
-      "badge": "8 Fasikül",
-      "stats": "6 konu anlatımı · 42 çıkmış soru · ezber kâğıdı",
+      "badge": "9 Fasikül",
+      "stats": "6 konu anlatımı · 42 çıkmış soru · ezber kâğıdı · final provası",
       "path": "courses/enstrumantasyon/index.html",
       "resources": [],
       "tags": [
@@ -225,7 +318,8 @@
         "Kuvvetlendirici & Filtre",
         "EKG / EMG / EEG",
         "Pulse Oksimetre & Pacemaker",
-        "Çıkmış Sorular"
+        "Çıkmış Sorular",
+        "Final Provası"
       ],
       "items": [
         {
@@ -299,6 +393,15 @@
           "meta": "Son gün tekrarı",
           "html": "courses/enstrumantasyon/08_Ezber_Kagidi_ve_Kendini_Test.html",
           "pdf": "courses/enstrumantasyon/pdf/08_Ezber_Kagidi_ve_Kendini_Test.pdf"
+        },
+        {
+          "id": "09_Final_Provasi",
+          "label": "Fasikül 09",
+          "title": "Final Provası",
+          "description": "Çıkmış soruların kalıbında iki özgün deneme: çizim, gerekçe ve hesap soruları; şemalı cevaplarıyla.",
+          "meta": "2 deneme · 14 soru",
+          "html": "courses/enstrumantasyon/09_Final_Provasi.html",
+          "pdf": "courses/enstrumantasyon/pdf/09_Final_Provasi.pdf"
         }
       ]
     }
