@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diferansiyel Denklemler — Konu Konu Final Soruları</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <nav class="top-nav" aria-label="Gezinme">
+    <div class="nav-group">
+      <a class="nav-link" href="../../index.html">← Ana Sayfa</a>
+      <a class="nav-link" href="index.html">← Diferansiyel Denklemler</a>
+    </div>
+    <div class="nav-group">
+      <a class="nav-link pdf-btn" href="pdf/06_Konu_Konu_Sorular.pdf" download>PDF indir</a>
+    </div>
+  </nav>
+
+<main class="notebook-sheet prova">
+<header class="sheet-header single-col"><div><span class="module-badge">Fasikül 06</span><span class="course-label">Diferansiyel Denklemler</span><h1 class="sheet-title">Konu Konu Final Soruları</h1><p class="sheet-subtitle">Finalde beklenen beş başlık, her birinden üç soru: ısınma, sınav ayarı, bir tık zor.</p><div class="tag-row"><span class="tag teal">5 başlık</span><span class="tag teal">15 soru</span><span class="tag teal">Adım adım çözümlü</span></div></div></header>
+<nav class="side-box theory" aria-label="Bu sayfada" style="margin-bottom:18px"><span class="stitle">Bu sayfada</span><ul style="margin:4px 0;padding-left:22px;font-size:16.5px"><li><a href="#k1" style="color:inherit">Devre sorusu (Laplace)</a> (<a href="#c1" style="color:inherit">çözümleri</a>)</li><li><a href="#k2" style="color:inherit">1. mertebe, yüksek dereceli denklem</a> (<a href="#c2" style="color:inherit">çözümleri</a>)</li><li><a href="#k3" style="color:inherit">Yüksek mertebe denklem</a> (<a href="#c3" style="color:inherit">çözümleri</a>)</li><li><a href="#k4" style="color:inherit">Laplace</a> (<a href="#c4" style="color:inherit">çözümleri</a>)</li><li><a href="#k5" style="color:inherit">Vize öncesi konular</a> (<a href="#c5" style="color:inherit">çözümleri</a>)</li></ul></nav>
+<p>Bu sorular çıkmış soru değildir; beklenen konu listesine göre hazırlandı. Önce soruyu kendin dene, takılırsan çözümün yalnız ilk adımına bak ve devam et.</p>
+<div class="section-bar" id="k1"><span class="sec-num">1</span>Devre sorusu (Laplace)</div>
+
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 1.1</span><span class="exam-badge exam-badge--final">Isınma</span></div>
+<p>Seri RL devresinde $R=10\,\Omega$, $L=2$ H, $V=20$ V ve $i(0)=0$.</p>
+<div class="svg-box" style="text-align:center"><svg role="img" aria-label="Soru 1.1 devresi." xmlns="http://www.w3.org/2000/svg" viewBox="-50 0 430 176" width="430" height="176" style="width:100%;height:auto;max-width:380px"><path d="M60 72V40H130l5-9 10 18 10-18 10 18 10-18 10 18 5-9H290V65" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M290 65a8 8.5 0 0 1 0 17a8 8.5 0 0 1 0 17a8 8.5 0 0 1 0 17a8 8.5 0 0 1 0 17" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M290 133V160H60V108" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="90" r="18" fill="none" stroke="#12284c" stroke-width="2"/><text x="60.0" y="87.0" text-anchor="middle" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">+</text><text x="60.0" y="102.0" text-anchor="middle" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">−</text><text x="36.0" y="95.0" text-anchor="end" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">20 V</text><text x="160.0" y="22.0" text-anchor="middle" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">10 Ω</text><text x="308.0" y="103.0" text-anchor="start" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">2 H</text><path d="M215 54h40m-8 -5l8 5l-8 5" fill="none" stroke="#9b2c2c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="235.0" y="74.0" text-anchor="middle" font-size="14" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif">i(t)</text><text x="175.0" y="140.0" text-anchor="middle" font-size="14" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif">i(0) = 0</text></svg><div class="svg-cap">Soru 1.1 devresi.</div></div>
+<p><strong>a)</strong> <span style="white-space:nowrap">$i(t)$'yi</span> Laplace ile bulunuz. <strong>b)</strong> $v_R(t)$ ve <span style="white-space:nowrap">$v_L(t)$'yi</span> bulup grafiklerini çiziniz.</p>
+</article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 1.2</span><span class="exam-badge exam-badge--final">Sınav ayarı</span></div>
+<p>Seri RL devresinde $R=6\,\Omega$, $L=3$ H, $V=12$ V ve $i(0)=5$ A.</p>
+<div class="svg-box" style="text-align:center"><svg role="img" aria-label="Soru 1.2 devresi. Bobinde başlangıçta 5 A var." xmlns="http://www.w3.org/2000/svg" viewBox="-50 0 430 176" width="430" height="176" style="width:100%;height:auto;max-width:380px"><path d="M60 72V40H130l5-9 10 18 10-18 10 18 10-18 10 18 5-9H290V65" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M290 65a8 8.5 0 0 1 0 17a8 8.5 0 0 1 0 17a8 8.5 0 0 1 0 17a8 8.5 0 0 1 0 17" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M290 133V160H60V108" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="90" r="18" fill="none" stroke="#12284c" stroke-width="2"/><text x="60.0" y="87.0" text-anchor="middle" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">+</text><text x="60.0" y="102.0" text-anchor="middle" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">−</text><text x="36.0" y="95.0" text-anchor="end" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">12 V</text><text x="160.0" y="22.0" text-anchor="middle" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">6 Ω</text><text x="308.0" y="103.0" text-anchor="start" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">3 H</text><path d="M215 54h40m-8 -5l8 5l-8 5" fill="none" stroke="#9b2c2c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="235.0" y="74.0" text-anchor="middle" font-size="14" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif">i(t)</text><text x="175.0" y="140.0" text-anchor="middle" font-size="14" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif">i(0) = 5 A</text></svg><div class="svg-cap">Soru 1.2 devresi. Bobinde başlangıçta 5 A var.</div></div>
+<p><strong>a)</strong> <span style="white-space:nowrap">$i(t)$'yi</span> Laplace ile bulunuz. <strong>b)</strong> <span style="white-space:nowrap">$v_L(t)$'yi</span> bulunuz, işaretini yorumlayınız. <strong>c)</strong> <span style="white-space:nowrap">$i(t)$'nin</span> grafiğini çiziniz.</p>
+</article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 1.3</span><span class="exam-badge exam-badge--final">Bir tık zor</span></div>
+<p>Seri RL devresinde $R=5\,\Omega$, $L=1$ H, $V(t)=10e^{-3t}$ V ve $i(0)=1$ A.</p>
+<div class="svg-box" style="text-align:center"><svg role="img" aria-label="Soru 1.3 devresi. Kaynak zamanla sönüyor." xmlns="http://www.w3.org/2000/svg" viewBox="-50 0 430 176" width="430" height="176" style="width:100%;height:auto;max-width:380px"><path d="M60 72V40H130l5-9 10 18 10-18 10 18 10-18 10 18 5-9H290V65" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M290 65a8 8.5 0 0 1 0 17a8 8.5 0 0 1 0 17a8 8.5 0 0 1 0 17a8 8.5 0 0 1 0 17" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M290 133V160H60V108" fill="none" stroke="#12284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="90" r="18" fill="none" stroke="#12284c" stroke-width="2"/><text x="60.0" y="87.0" text-anchor="middle" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">+</text><text x="60.0" y="102.0" text-anchor="middle" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">−</text><text x="36.0" y="95.0" text-anchor="end" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">10e⁻³ᵗ V</text><text x="160.0" y="22.0" text-anchor="middle" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">5 Ω</text><text x="308.0" y="103.0" text-anchor="start" font-size="14" fill="#12284c" font-family="'Patrick Hand','Segoe Print',sans-serif">1 H</text><path d="M215 54h40m-8 -5l8 5l-8 5" fill="none" stroke="#9b2c2c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="235.0" y="74.0" text-anchor="middle" font-size="14" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif">i(t)</text><text x="175.0" y="140.0" text-anchor="middle" font-size="14" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif">i(0) = 1 A</text></svg><div class="svg-cap">Soru 1.3 devresi. Kaynak zamanla sönüyor.</div></div>
+<p><strong>a)</strong> <span style="white-space:nowrap">$i(t)$'yi</span> bulunuz. <strong>b)</strong> Akımın en büyük değerini ve anını bulunuz. <strong>c)</strong> Grafiğini çiziniz.</p>
+</article>
+<div class="section-bar" id="k2"><span class="sec-num">2</span>1. mertebe, yüksek dereceli denklem</div>
+<div class="theorem-box"><span class="theorem-title">Önce fikir</span><p>Bu denklemlerde <span style="white-space:nowrap">$y'$'nün</span> karesi ya da küpü var, o yüzden $y'$ doğrudan yalnız kalmıyor. $y'=p$ yaz ve sırayla şunlara bak:</p><ol class="solution-steps"><li><strong>Çarpanlara ayrılıyor mu?</strong> Ayrılıyorsa her çarpan ayrı, kolay bir denklemdir.</li><li><strong>$y$ yalnız kalıyor mu?</strong> $y=f(x,p)$ yaz, <span style="white-space:nowrap">$x$'e</span> göre türev al. Solda $y'$ yerine $p$ gelir; geriye yalnız $x$ ve $p$ kalır.</li><li><strong>$x$ yalnız kalıyor mu?</strong> $x=f(y,p)$ yaz, <span style="white-space:nowrap">$y$'ye</span> göre türev al. Solda $\dfrac{dx}{dy}=\dfrac1p$ gelir.</li></ol><p>Türevden sonra ifade genelde iki çarpana ayrılır. İçinde $p'$ olan çarpan <strong>genel çözümü</strong> (sabitli), olmayan çarpan <strong>aykırı çözümü</strong> (sabitsiz) verir.</p></div>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 2.1</span><span class="exam-badge exam-badge--final">Isınma</span></div>
+<p>$(y')^2-(x+y)\,y'+xy=0$ denkleminin çözümlerini bulunuz.</p>
+</article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 2.2</span><span class="exam-badge exam-badge--final">Sınav ayarı</span></div>
+<p>$x(y')^2-2yy'+4x=0$ denkleminin genel ve aykırı çözümünü bulunuz. ($x>0$)</p>
+</article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 2.3</span><span class="exam-badge exam-badge--final">Bir tık zor</span></div>
+<p>$y=2xy'+y^2(y')^3$ denklemini <span style="white-space:nowrap">$x$'e</span> göre çözerek genel ve aykırı çözümünü bulunuz.</p>
+</article>
+<div class="section-bar" id="k3"><span class="sec-num">3</span>Yüksek mertebe denklem</div>
+
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 3.1</span><span class="exam-badge exam-badge--final">Isınma</span></div>
+<p>$y''-4y'+4y=6e^{2x}+8$ denkleminin genel çözümünü bulunuz.</p>
+</article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 3.2</span><span class="exam-badge exam-badge--final">Sınav ayarı</span></div>
+<p>$x^2y''-2xy'+2y=x^2+10\sin(\ln x)$ denkleminin genel çözümünü bulunuz. ($x>0$)</p>
+</article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 3.3</span><span class="exam-badge exam-badge--final">Bir tık zor</span></div>
+<p>$(2x+1)^2y''+2(2x+1)y'-16y=24x+12$ denkleminin genel çözümünü bulunuz. ($2x+1>0$)</p>
+</article>
+<div class="section-bar" id="k4"><span class="sec-num">4</span>Laplace</div>
+
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 4.1</span><span class="exam-badge exam-badge--final">Isınma</span></div>
+<p><strong>a)</strong> $\mathcal L\{e^{-2t}\sin3t\}$, $\;$<strong>b)</strong> $\mathcal L\{t^2e^{4t}\}$, $\;$<strong>c)</strong> $\mathcal L^{-1}\left\{\dfrac{2s+3}{s^2+4s+13}\right\}$ ifadelerini bulunuz.</p>
+</article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 4.2</span><span class="exam-badge exam-badge--final">Sınav ayarı</span></div>
+<p>$y''+3y'+2y=4$, $\;y(0)=1$, $\;y'(0)=0$ problemini Laplace ile çözünüz.</p>
+</article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 4.3</span><span class="exam-badge exam-badge--final">Bir tık zor</span></div>
+<p>$y''+4y'+4y=6te^{-2t}$, $\;y(0)=1$, $\;y'(0)=0$ problemini Laplace ile çözünüz.</p>
+</article>
+<div class="section-bar" id="k5"><span class="sec-num">5</span>Vize öncesi konular</div>
+
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 5.1</span><span class="exam-badge exam-badge--final">Isınma</span></div>
+<p>$(2xy+3)\,dx+(x^2+4y)\,dy=0$, $\;y(1)=1$ problemini çözünüz.</p>
+</article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 5.2</span><span class="exam-badge exam-badge--final">Sınav ayarı</span></div>
+<p>$y'=2x+2xy^2$, $\;y(0)=1$ problemini çözünüz.</p>
+</article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 5.3</span><span class="exam-badge exam-badge--final">Bir tık zor</span></div>
+<p>Bir bakteri kültüründe artış hızı o andaki sayıyla orantılıdır. Başlangıçta 300 olan sayı 3 saat sonra 400 oluyor.</p>
+<p><strong>a)</strong> Sayı kaç saatte iki katına çıkar? <strong>b)</strong> Sayı 1200 olunca antibiyotik veriliyor ve artık $N'=-0{,}2N$ (saat cinsinden) oluyor. Antibiyotikten kaç saat sonra sayı tekrar 300 olur?</p>
+</article>
+<div class="section-bar page-break" id="c1"><span class="sec-num">1</span>Devre sorusu (Laplace): çözümler</div>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 1.1</span><span class="method-badge">RL, başlangıç akımı sıfır</span></div>
+<div class="solution-block">
+<ol class="solution-steps">
+<li>Çevre denklemi: kaynak gerilimi, bobin ve direnç arasında paylaşılır. $2i'+10i=20$. 2'ye böl: $i'+5i=10$.</li>
+<li>Laplace al. $i'$ yerine $sI-i(0)$ gelir, burada $i(0)=0$: $$(s+5)I=\frac{10}{s}\;\Rightarrow\; I=\frac{10}{s(s+5)}=\frac2s-\frac2{s+5}$$</li>
+<li>Ters dönüşüm: $i=2-2e^{-5t}$ A.</li>
+<li>$v_R=10\,i=20-20e^{-5t}$ V. Kalanı bobindedir: $v_L=20-v_R=20e^{-5t}$ V.</li>
+</ol>
+<div class="svg-box" style="text-align:center"><svg role="img" aria-label="v_R 0'dan 20 V'a çıkar, v_L 20 V'tan 0'a iner." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 222" width="430" height="222" style="width:100%;height:auto;max-width:430px"><path d="M121.0 186V26" stroke="#dce6f2"/><text x="121.0" y="202.0" text-anchor="middle" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">0,2</text><path d="M221.5 186V26" stroke="#dce6f2"/><text x="221.5" y="202.0" text-anchor="middle" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">0,5</text><path d="M389.0 186V26" stroke="#dce6f2"/><text x="389.0" y="202.0" text-anchor="middle" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">1</text><path d="M50 182.0H400" stroke="#dce6f2"/><text x="46.0" y="186.0" text-anchor="end" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">0</text><path d="M50 107.0H400" stroke="#dce6f2"/><text x="46.0" y="111.0" text-anchor="end" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">10</text><path d="M50 32.0H400" stroke="#dce6f2"/><text x="46.0" y="36.0" text-anchor="end" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">20</text><path d="M54 182.0H406M54 186V18" stroke="#12284c" stroke-width="1.8"/><polyline fill="none" stroke="#1e6045" stroke-width="2.6" points="54.0,182.0 57.7,173.9 61.4,166.2 65.2,159.0 68.9,152.1 72.6,145.6 76.3,139.5 80.1,133.7 83.8,128.2 87.5,123.0 91.2,118.1 94.9,113.4 98.7,109.0 102.4,104.9 106.1,100.9 109.8,97.2 113.6,93.7 117.3,90.3 121.0,87.2 124.7,84.2 128.4,81.4 132.2,78.7 135.9,76.2 139.6,73.8 143.3,71.5 147.1,69.4 150.8,67.4 154.5,65.5 158.2,63.7 161.9,61.9 165.7,60.3 169.4,58.8 173.1,57.4 176.8,56.0 180.6,54.7 184.3,53.5 188.0,52.3 191.7,51.2 195.4,50.2 199.2,49.2 202.9,48.3 206.6,47.4 210.3,46.5 214.1,45.8 217.8,45.0 221.5,44.3 225.2,43.6 228.9,43.0 232.7,42.4 236.4,41.9 240.1,41.3 243.8,40.8 247.6,40.3 251.3,39.9 255.0,39.5 258.7,39.1 262.4,38.7 266.2,38.3 269.9,38.0 273.6,37.7 277.3,37.4 281.1,37.1 284.8,36.8 288.5,36.5 292.2,36.3 295.9,36.1 299.7,35.8 303.4,35.6 307.1,35.4 310.8,35.2 314.6,35.1 318.3,34.9 322.0,34.7 325.7,34.6 329.4,34.5 333.2,34.3 336.9,34.2 340.6,34.1 344.3,34.0 348.1,33.9 351.8,33.8 355.5,33.7 359.2,33.6 362.9,33.5 366.7,33.4 370.4,33.3 374.1,33.3 377.8,33.2 381.6,33.1 385.3,33.1 389.0,33.0"/><polyline fill="none" stroke="#9b2c2c" stroke-width="2.6" points="54.0,32.0 57.7,40.1 61.4,47.8 65.2,55.0 68.9,61.9 72.6,68.4 76.3,74.5 80.1,80.3 83.8,85.8 87.5,91.0 91.2,95.9 94.9,100.6 98.7,105.0 102.4,109.1 106.1,113.1 109.8,116.8 113.6,120.3 117.3,123.7 121.0,126.8 124.7,129.8 128.4,132.6 132.2,135.3 135.9,137.8 139.6,140.2 143.3,142.5 147.1,144.6 150.8,146.6 154.5,148.5 158.2,150.3 161.9,152.1 165.7,153.7 169.4,155.2 173.1,156.6 176.8,158.0 180.6,159.3 184.3,160.5 188.0,161.7 191.7,162.8 195.4,163.8 199.2,164.8 202.9,165.7 206.6,166.6 210.3,167.5 214.1,168.2 217.8,169.0 221.5,169.7 225.2,170.4 228.9,171.0 232.7,171.6 236.4,172.1 240.1,172.7 243.8,173.2 247.6,173.7 251.3,174.1 255.0,174.5 258.7,174.9 262.4,175.3 266.2,175.7 269.9,176.0 273.6,176.3 277.3,176.6 281.1,176.9 284.8,177.2 288.5,177.5 292.2,177.7 295.9,177.9 299.7,178.2 303.4,178.4 307.1,178.6 310.8,178.8 314.6,178.9 318.3,179.1 322.0,179.3 325.7,179.4 329.4,179.5 333.2,179.7 336.9,179.8 340.6,179.9 344.3,180.0 348.1,180.1 351.8,180.2 355.5,180.3 359.2,180.4 362.9,180.5 366.7,180.6 370.4,180.7 374.1,180.7 377.8,180.8 381.6,180.9 385.3,180.9 389.0,181.0"/><text x="288.5" y="54.5" text-anchor="start" font-size="14" fill="#1e6045" font-family="'Patrick Hand','Segoe Print',sans-serif">v<tspan dy="3" font-size="9.5">R</tspan></text><text x="288.5" y="165.5" text-anchor="start" font-size="14" fill="#9b2c2c" font-family="'Patrick Hand','Segoe Print',sans-serif">v<tspan dy="3" font-size="9.5">L</tspan></text><text x="406.0" y="216.0" text-anchor="end" font-size="14" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif">t (s)</text><text x="62.0" y="20.0" text-anchor="start" font-size="14" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif">V</text></svg><div class="svg-cap">$v_R$ 0'dan 20 V'a çıkar, $v_L$ 20 V'tan 0'a iner.</div></div>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$i=2(1-e^{-5t})$ A, $\;v_R=20(1-e^{-5t})$ V, $\;v_L=20e^{-5t}$ V</span></div>
+<p>Grafik için üç nokta yeter: başlangıç değeri, son değer ve $t=\dfrac LR=0{,}2$ s. Bu anda yolun yaklaşık %63'ü alınmıştır.</p>
+</div></article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 1.2</span><span class="method-badge">RL, başlangıç akımı var</span></div>
+<div class="solution-block">
+<ol class="solution-steps">
+<li>$3i'+6i=12$, yani $i'+2i=4$.</li>
+<li>Laplace al. Bu kez $i(0)=5$ sıfır değil, unutma: $$sI-5+2I=\frac4s\;\Rightarrow\; I=\frac{5s+4}{s(s+2)}$$</li>
+<li>Basit kesirlere ayır. $s=0$ için $\dfrac42=2$; $s=-2$ için $\dfrac{-10+4}{-2}=3$: $$I=\frac2s+\frac3{s+2}\;\Rightarrow\; i=2+3e^{-2t}$$</li>
+<li>$v_L=3i'=3\cdot(-6e^{-2t})=-18e^{-2t}$ V. İşareti eksi, çünkü akım <strong>azalıyor</strong>; bobin akımı sürdürmek için depoladığı enerjiyi geri veriyor.</li>
+</ol>
+<div class="svg-box" style="text-align:center"><svg role="img" aria-label="Akım 5 A'den başlar, 2 A'e <strong>iner</strong>." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 222" width="430" height="222" style="width:100%;height:auto;max-width:430px"><path d="M121.0 186V26" stroke="#dce6f2"/><text x="121.0" y="202.0" text-anchor="middle" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">0,5</text><path d="M188.0 186V26" stroke="#dce6f2"/><text x="188.0" y="202.0" text-anchor="middle" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">1</text><path d="M322.0 186V26" stroke="#dce6f2"/><text x="322.0" y="202.0" text-anchor="middle" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">2</text><path d="M50 182.0H400" stroke="#dce6f2"/><text x="46.0" y="186.0" text-anchor="end" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">0</text><path d="M50 122.0H400" stroke="#dce6f2"/><text x="46.0" y="126.0" text-anchor="end" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">2</text><path d="M50 32.0H400" stroke="#dce6f2"/><text x="46.0" y="36.0" text-anchor="end" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">5</text><path d="M54 182.0H406M54 186V18" stroke="#12284c" stroke-width="1.8"/><polyline fill="none" stroke="#1e6045" stroke-width="2.6" points="54.0,32.0 57.7,36.9 61.4,41.5 65.2,45.8 68.9,49.9 72.6,53.8 76.3,57.5 80.1,61.0 83.8,64.3 87.5,67.4 91.2,70.4 94.9,73.2 98.7,75.8 102.4,78.3 106.1,80.7 109.8,82.9 113.6,85.0 117.3,87.0 121.0,88.9 124.7,90.7 128.4,92.4 132.2,94.0 135.9,95.5 139.6,96.9 143.3,98.3 147.1,99.6 150.8,100.8 154.5,101.9 158.2,103.0 161.9,104.0 165.7,105.0 169.4,105.9 173.1,106.8 176.8,107.6 180.6,108.4 184.3,109.1 188.0,109.8 191.7,110.5 195.4,111.1 199.2,111.7 202.9,112.2 206.6,112.8 210.3,113.3 214.1,113.7 217.8,114.2 221.5,114.6 225.2,115.0 228.9,115.4 232.7,115.7 236.4,116.1 240.1,116.4 243.8,116.7 247.6,117.0 251.3,117.3 255.0,117.5 258.7,117.8 262.4,118.0 266.2,118.2 269.9,118.4 273.6,118.6 277.3,118.8 281.1,119.0 284.8,119.1 288.5,119.3 292.2,119.4 295.9,119.6 299.7,119.7 303.4,119.8 307.1,119.9 310.8,120.1 314.6,120.2 318.3,120.3 322.0,120.4 325.7,120.4 329.4,120.5 333.2,120.6 336.9,120.7 340.6,120.8 344.3,120.8 348.1,120.9 351.8,120.9 355.5,121.0 359.2,121.1 362.9,121.1 366.7,121.2 370.4,121.2 374.1,121.2 377.8,121.3 381.6,121.3 385.3,121.4 389.0,121.4"/><polyline fill="none" stroke="#8a93a5" stroke-width="2.6" points="54.0,122.0 57.7,122.0 61.4,122.0 65.2,122.0 68.9,122.0 72.6,122.0 76.3,122.0 80.1,122.0 83.8,122.0 87.5,122.0 91.2,122.0 94.9,122.0 98.7,122.0 102.4,122.0 106.1,122.0 109.8,122.0 113.6,122.0 117.3,122.0 121.0,122.0 124.7,122.0 128.4,122.0 132.2,122.0 135.9,122.0 139.6,122.0 143.3,122.0 147.1,122.0 150.8,122.0 154.5,122.0 158.2,122.0 161.9,122.0 165.7,122.0 169.4,122.0 173.1,122.0 176.8,122.0 180.6,122.0 184.3,122.0 188.0,122.0 191.7,122.0 195.4,122.0 199.2,122.0 202.9,122.0 206.6,122.0 210.3,122.0 214.1,122.0 217.8,122.0 221.5,122.0 225.2,122.0 228.9,122.0 232.7,122.0 236.4,122.0 240.1,122.0 243.8,122.0 247.6,122.0 251.3,122.0 255.0,122.0 258.7,122.0 262.4,122.0 266.2,122.0 269.9,122.0 273.6,122.0 277.3,122.0 281.1,122.0 284.8,122.0 288.5,122.0 292.2,122.0 295.9,122.0 299.7,122.0 303.4,122.0 307.1,122.0 310.8,122.0 314.6,122.0 318.3,122.0 322.0,122.0 325.7,122.0 329.4,122.0 333.2,122.0 336.9,122.0 340.6,122.0 344.3,122.0 348.1,122.0 351.8,122.0 355.5,122.0 359.2,122.0 362.9,122.0 366.7,122.0 370.4,122.0 374.1,122.0 377.8,122.0 381.6,122.0 385.3,122.0 389.0,122.0"/><text x="114.3" y="77.0" text-anchor="start" font-size="14" fill="#1e6045" font-family="'Patrick Hand','Segoe Print',sans-serif">i(t)</text><text x="406.0" y="216.0" text-anchor="end" font-size="14" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif">t (s)</text><text x="62.0" y="20.0" text-anchor="start" font-size="14" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif">i (A)</text></svg><div class="svg-cap">Akım 5 A'den başlar, 2 A'e <strong>iner</strong>.</div></div>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$i=2+3e^{-2t}$ A, $\;v_L=-18e^{-2t}$ V</span></div>
+<p>Kontrol: <span style="white-space:nowrap">$t=0$'da</span> $v_R=6\cdot5=30$ V, $v_L=-18$ V, toplam 12 V ✓.</p>
+</div></article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 1.3</span><span class="method-badge">RL, üstel kaynak</span></div>
+<div class="solution-block">
+<ol class="solution-steps">
+<li>$i'+5i=10e^{-3t}$. Laplace al: $$sI-1+5I=\frac{10}{s+3}\;\Rightarrow\; I=\frac1{s+5}+\frac{10}{(s+3)(s+5)}$$</li>
+<li>İkinci terim: $\dfrac{10}{(s+3)(s+5)}=\dfrac5{s+3}-\dfrac5{s+5}$. Topla: $I=\dfrac5{s+3}-\dfrac4{s+5}$.</li>
+<li>$i=5e^{-3t}-4e^{-5t}$ A.</li>
+<li>En büyük değerde eğim sıfırdır: $-15e^{-3t}+20e^{-5t}=0$. Buradan $e^{-2t}=\dfrac34$ ve $t=\dfrac12\ln\dfrac43\approx0{,}144$ s. Yerine yaz: $i\approx1{,}30$ A.</li>
+</ol>
+<div class="svg-box" style="text-align:center"><svg role="img" aria-label="Akım 1 A'den 1,3 A'e çıkar, sonra sıfıra iner." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 222" width="430" height="222" style="width:100%;height:auto;max-width:430px"><path d="M86.2 186V26" stroke="#dce6f2"/><text x="86.2" y="202.0" text-anchor="middle" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">0,144</text><path d="M165.7 186V26" stroke="#dce6f2"/><text x="165.7" y="202.0" text-anchor="middle" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">0,5</text><path d="M277.3 186V26" stroke="#dce6f2"/><text x="277.3" y="202.0" text-anchor="middle" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">1</text><path d="M389.0 186V26" stroke="#dce6f2"/><text x="389.0" y="202.0" text-anchor="middle" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">1,5</text><path d="M50 182.0H400" stroke="#dce6f2"/><text x="46.0" y="186.0" text-anchor="end" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">0</text><path d="M50 74.9H400" stroke="#dce6f2"/><text x="46.0" y="78.9" text-anchor="end" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">1</text><path d="M50 42.7H400" stroke="#dce6f2"/><text x="46.0" y="46.7" text-anchor="end" font-size="12.5" fill="#526074" font-family="'Patrick Hand','Segoe Print',sans-serif">1,3</text><path d="M54 182.0H406M54 186V18" stroke="#12284c" stroke-width="1.8"/><polyline fill="none" stroke="#1e6045" stroke-width="2.6" points="54.0,74.9 57.7,66.7 61.4,60.0 65.2,54.7 68.9,50.5 72.6,47.3 76.3,45.1 80.1,43.6 83.8,42.9 87.5,42.9 91.2,43.3 94.9,44.3 98.7,45.7 102.4,47.4 106.1,49.4 109.8,51.7 113.6,54.3 117.3,57.0 121.0,59.8 124.7,62.8 128.4,65.9 132.2,69.0 135.9,72.2 139.6,75.4 143.3,78.6 147.1,81.9 150.8,85.1 154.5,88.3 158.2,91.5 161.9,94.6 165.7,97.6 169.4,100.7 173.1,103.6 176.8,106.5 180.6,109.3 184.3,112.1 188.0,114.8 191.7,117.4 195.4,119.9 199.2,122.4 202.9,124.8 206.6,127.1 210.3,129.3 214.1,131.5 217.8,133.6 221.5,135.6 225.2,137.6 228.9,139.4 232.7,141.3 236.4,143.0 240.1,144.7 243.8,146.3 247.6,147.8 251.3,149.3 255.0,150.8 258.7,152.1 262.4,153.5 266.2,154.7 269.9,155.9 273.6,157.1 277.3,158.2 281.1,159.3 284.8,160.3 288.5,161.3 292.2,162.2 295.9,163.1 299.7,164.0 303.4,164.8 307.1,165.6 310.8,166.4 314.6,167.1 318.3,167.8 322.0,168.4 325.7,169.1 329.4,169.7 333.2,170.2 336.9,170.8 340.6,171.3 344.3,171.8 348.1,172.3 351.8,172.7 355.5,173.2 359.2,173.6 362.9,174.0 366.7,174.4 370.4,174.7 374.1,175.1 377.8,175.4 381.6,175.7 385.3,176.0 389.0,176.3"/><text x="165.7" y="74.9" text-anchor="start" font-size="14" fill="#1e6045" font-family="'Patrick Hand','Segoe Print',sans-serif">i(t)</text><text x="406.0" y="216.0" text-anchor="end" font-size="14" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif">t (s)</text><text x="62.0" y="20.0" text-anchor="start" font-size="14" fill="#1e4e8c" font-family="'Patrick Hand','Segoe Print',sans-serif">i (A)</text></svg><div class="svg-cap">Akım 1 A'den 1,3 A'e çıkar, sonra sıfıra iner.</div></div>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$i=5e^{-3t}-4e^{-5t}$ A; en büyük değer $\approx1{,}30$ A, $t\approx0{,}144$ s</span></div>
+<p>Kontrol: $i(0)=5-4=1$ ✓. Kaynak söndüğü için akım da sonunda sıfıra gider.</p>
+</div></article>
+<div class="section-bar" id="c2"><span class="sec-num">2</span>1. mertebe, yüksek dereceli denklem: çözümler</div>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 2.1</span><span class="method-badge">Çarpanlara ayırma</span></div>
+<div class="solution-block">
+<ol class="solution-steps">
+<li>$y'=p$ yaz: $p^2-(x+y)p+xy=0$. Çarpımı $xy$, toplamı $x+y$ olan iki sayı $x$ ve <span style="white-space:nowrap">$y$'dir</span>: $(p-x)(p-y)=0$.</li>
+<li>$p=x$: $\;y'=x$, integral al: $y=\dfrac{x^2}2+C$.</li>
+<li>$p=y$: $\;\dfrac{dy}y=dx$, yani $y=Ce^x$.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$\left(y-\dfrac{x^2}2-C\right)\left(y-Ce^x\right)=0$</span></div>
+</div></article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 2.2</span><span class="method-badge">y'ye göre çözme</span></div>
+<div class="solution-block">
+<ol class="solution-steps">
+<li>$y'=p$ yaz, <span style="white-space:nowrap">$y$'yi</span> yalnız bırak: $2yp=xp^2+4x$, yani $y=\dfrac{xp}2+\dfrac{2x}p$.</li>
+<li><span style="white-space:nowrap">$x$'e</span> göre türev al. $p$ de <span style="white-space:nowrap">$x$'e</span> bağlı, çarpım kuralını unutma: $$p=\frac p2+\frac{x}{2}p'+\frac2p-\frac{2x}{p^2}p'$$</li>
+<li>$p'$ içermeyenleri sola topla, iki tarafı ortak çarpana ayır: $$\frac{p^2-4}{2p}=x\,p'\,\frac{p^2-4}{2p^2}\;\Rightarrow\;(p^2-4)\,(p-xp')=0$$</li>
+<li><strong>Genel çözüm</strong>: $p=x\dfrac{dp}{dx}$, yani $\dfrac{dp}p=\dfrac{dx}x$ ve $p=Cx$. Bunu 1. adımdaki <span style="white-space:nowrap">$y$'de</span> yerine yaz: $y=\dfrac{Cx^2}2+\dfrac2C$.</li>
+<li><strong>Aykırı çözüm</strong>: $p^2=4$, $p=\pm2$. Yerine yaz: $y=\pm(x+x)=\pm2x$.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">Genel: $y=\dfrac{Cx^2}2+\dfrac2C$, $\;$ aykırı: $y=\pm2x$</span></div>
+<p>Dikkat: <span style="white-space:nowrap">$p=Cx$'i</span> integre etme, denklemde yerine yaz. İntegre edersen fazladan bir sabit çıkar.</p>
+</div></article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 2.3</span><span class="method-badge">x'e göre çözme</span></div>
+<div class="solution-block">
+<ol class="solution-steps">
+<li>$y'=p$ yaz, <span style="white-space:nowrap">$x$'i</span> yalnız bırak: $x=\dfrac y{2p}-\dfrac{y^2p^2}2$.</li>
+<li><span style="white-space:nowrap">$y$'ye</span> göre türev al. Solda $\dfrac{dx}{dy}=\dfrac1p$ olur, burada $p'=\dfrac{dp}{dy}$: $$\frac1p=\frac1{2p}-\frac{y\,p'}{2p^2}-yp^2-y^2p\,p'$$</li>
+<li>Hepsini sola topla, ikişer ikişer grupla: $$\frac{1}{2p}(1+2yp^3)+\frac{y\,p'}{2p^2}(1+2yp^3)=0\;\Rightarrow\;(1+2yp^3)(p+yp')=0$$</li>
+<li><strong>Genel çözüm</strong>: $p+y\dfrac{dp}{dy}=0$, yani $(yp)'=0$ ve $p=\dfrac Cy$. 1. adımda yerine yaz: $x=\dfrac{y^2}{2C}-\dfrac{C^2}2$, yani $y^2=2Cx+C^3$.</li>
+<li><strong>Aykırı çözüm</strong>: $2yp^3=-1$, yani $yp^3=-\dfrac12$. Asıl denklemde $y^2p^3=y\cdot yp^3=-\dfrac y2$ olduğundan $y=2xp-\dfrac y2$ ve $p=\dfrac{3y}{4x}$.</li>
+<li>Bunu <span style="white-space:nowrap">$2yp^3=-1$'de</span> yerine yaz: $2y\cdot\dfrac{27y^3}{64x^3}=-1$, yani $27y^4=-32x^3$.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">Genel: $y^2=2Cx+C^3$, $\;$ aykırı: $27y^4+32x^3=0$</span></div>
+</div></article>
+<div class="section-bar" id="c3"><span class="sec-num">3</span>Yüksek mertebe denklem: çözümler</div>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 3.1</span><span class="method-badge">Sabit katsayılı, BKK</span></div>
+<div class="solution-block">
+<ol class="solution-steps">
+<li>Homojen kısım: $r^2-4r+4=(r-2)^2=0$, kök 2 iki kez. $y_h=(C_1+C_2x)e^{2x}$.</li>
+<li>Özel çözüm tahmini. 8 için sabit: $y=B$, $4B=8$, $B=2$.</li>
+<li>$6e^{2x}$ için ilk tahmin $Ae^{2x}$; ama bu <span style="white-space:nowrap">$y_h$'de</span> var. $x$ ile çarp: $Axe^{2x}$ o da var. Bir daha çarp: $y=Ax^2e^{2x}$.</li>
+<li>Yerine koymayı kısaltalım: $y=ue^{2x}$ yazınca sol taraf $u''e^{2x}$ olur (çünkü kök iki kez 2). $u=Ax^2$ için $u''=2A=6$, $A=3$.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$y=(C_1+C_2x+3x^2)\,e^{2x}+2$</span></div>
+</div></article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 3.2</span><span class="method-badge">Cauchy–Euler</span></div>
+<div class="solution-block">
+<ol class="solution-steps">
+<li>$x=e^t$ de. $xy'\to Dy$, $\;x^2y''\to D(D-1)y$ (burada $D$, <span style="white-space:nowrap">$t$'ye</span> göre türev): $$(D^2-3D+2)\,y=e^{2t}+10\sin t$$</li>
+<li>Homojen: $(D-1)(D-2)=0$, $\;y_h=C_1e^t+C_2e^{2t}=C_1x+C_2x^2$.</li>
+<li>$e^{2t}$ için: 2 bir köktür, yani $D=2$ paydayı sıfırlar. Tahmini $t$ ile çarp: $y=Ate^{2t}$. Yerine yazınca $A(2\cdot2-3)=1$, $A=1$: $\;te^{2t}$.</li>
+<li>$10\sin t$ için: $y=a\sin t+b\cos t$ dene. $y''=-y$ olduğundan sol taraf $y-3y'$ kalır: $$(a+3b)\sin t+(b-3a)\cos t=10\sin t$$ $b=3a$ ve $10a=10$: $a=1$, $b=3$.</li>
+<li>Geri dön: $t=\ln x$, $e^{2t}=x^2$.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$y=C_1x+C_2x^2+x^2\ln x+\sin(\ln x)+3\cos(\ln x)$</span></div>
+</div></article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 3.3</span><span class="method-badge">Legendre</span></div>
+<div class="solution-block">
+<ol class="solution-steps">
+<li>$2x+1=e^t$ de. Cauchy–Euler'den tek farkı, her türevin <span style="white-space:nowrap">$x$'in</span> katsayısı olan 2'yi getirmesi: $(2x+1)y'\to2Dy$, $\;(2x+1)^2y''\to4D(D-1)y$.</li>
+<li>Sağ taraf: $24x+12=12(2x+1)=12e^t$. Yerine yaz: $$4D(D-1)y+4Dy-16y=12e^t\;\Rightarrow\;(D^2-4)\,y=3e^t$$</li>
+<li>Homojen: $D=\pm2$, $\;y_h=C_1e^{2t}+C_2e^{-2t}$.</li>
+<li>Özel: 1 kök değil, payda sıfırlanmaz. $D=1$ koy: $\dfrac{3e^t}{1-4}=-e^t$.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$y=C_1(2x+1)^2+\dfrac{C_2}{(2x+1)^2}-(2x+1)$</span></div>
+</div></article>
+<div class="section-bar" id="c4"><span class="sec-num">4</span>Laplace: çözümler</div>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 4.1</span><span class="method-badge">Kaydırma</span></div>
+<div class="solution-block">
+<ol class="solution-steps">
+<li>Kural: $e^{at}$ ile çarpmak, dönüşümde $s$ yerine $s-a$ yazmaktır.</li>
+<li><strong>a)</strong> $\sin3t\to\dfrac3{s^2+9}$. $s$ yerine $s+2$: $\dfrac3{(s+2)^2+9}$.</li>
+<li><strong>b)</strong> $t^2\to\dfrac2{s^3}$. $s$ yerine $s-4$: $\dfrac2{(s-4)^3}$.</li>
+<li><strong>c)</strong> Paydanın reel kökü yok, kareye tamamla: $(s+2)^2+9$. Payı da $s+2$ cinsinden yaz: $2s+3=2(s+2)-1$. $$\frac{2(s+2)}{(s+2)^2+9}-\frac13\cdot\frac3{(s+2)^2+9}$$</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">a) $\dfrac3{(s+2)^2+9}$ $\;$ b) $\dfrac2{(s-4)^3}$ $\;$ c) $e^{-2t}\left(2\cos3t-\dfrac13\sin3t\right)$</span></div>
+</div></article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 4.2</span><span class="method-badge">Başlangıç değer problemi</span></div>
+<div class="solution-block">
+<ol class="solution-steps">
+<li>Laplace al: $(s^2Y-s-0)+3(sY-1)+2Y=\dfrac4s$.</li>
+<li><span style="white-space:nowrap">$Y$'yi</span> topla: $(s^2+3s+2)Y=s+3+\dfrac4s$, yani $Y=\dfrac{s^2+3s+4}{s(s+1)(s+2)}$.</li>
+<li>Her kök için o çarpanı kapat, kalanında kökü yerine yaz: $s=0$: $\dfrac42=2$; $\;s=-1$: $\dfrac{2}{-1}=-2$; $\;s=-2$: $\dfrac{2}{2}=1$.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$y=2-2e^{-t}+e^{-2t}$</span></div>
+<p>Kontrol: $y(0)=2-2+1=1$ ✓, $\;y'(0)=2-2=0$ ✓.</p>
+</div></article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 4.3</span><span class="method-badge">Katlı kök</span></div>
+<div class="solution-block">
+<ol class="solution-steps">
+<li>Laplace al. $te^{-2t}\to\dfrac1{(s+2)^2}$: $\;(s^2Y-s)+4(sY-1)+4Y=\dfrac6{(s+2)^2}$.</li>
+<li>$(s+2)^2Y=s+4+\dfrac6{(s+2)^2}$.</li>
+<li><span style="white-space:nowrap">$s+4$'ü</span> $(s+2)+2$ diye yaz, sonra <span style="white-space:nowrap">$(s+2)^2$'ye</span> böl. Basit kesre gerek kalmaz: $$Y=\frac1{s+2}+\frac2{(s+2)^2}+\frac6{(s+2)^4}$$</li>
+<li>$\dfrac{6}{s^4}\to t^3$ olduğundan son terim $t^3e^{-2t}$ verir.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$y=e^{-2t}(1+2t+t^3)$</span></div>
+</div></article>
+<div class="section-bar" id="c5"><span class="sec-num">5</span>Vize öncesi konular: çözümler</div>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 5.1</span><span class="method-badge">Tam diferansiyel</span></div>
+<div class="solution-block">
+<ol class="solution-steps">
+<li>Test: $M_y=2x$, $N_x=2x$. Eşit, yani tam diferansiyel. Demek ki türevleri $M$ ve $N$ olan bir $F(x,y)$ var.</li>
+<li><span style="white-space:nowrap">$M$'yi</span> <span style="white-space:nowrap">$x$'e</span> göre integre et: $F=x^2y+3x+g(y)$.</li>
+<li><span style="white-space:nowrap">$y$'ye</span> göre türevi $N$ olmalı: $x^2+g'(y)=x^2+4y$, yani $g=2y^2$.</li>
+<li>$F=C$: $x^2y+3x+2y^2=C$. $(1,1)$ için $1+3+2=6$.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$x^2y+3x+2y^2=6$</span></div>
+</div></article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 5.2</span><span class="method-badge">Değişkenlerine ayırma</span></div>
+<div class="solution-block">
+<ol class="solution-steps">
+<li>Sağ tarafı çarpanlara ayır: $y'=2x(1+y^2)$. Artık $x$ ve $y$ ayrılabilir.</li>
+<li>$\dfrac{dy}{1+y^2}=2x\,dx$. İntegral al: $\arctan y=x^2+C$.</li>
+<li>$x=0$, $y=1$: $\arctan1=\dfrac\pi4=C$.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">$y=\tan\left(x^2+\dfrac\pi4\right)$</span></div>
+</div></article>
+<article class="question-card"><div class="question-header"><span class="question-badge">Soru 5.3</span><span class="method-badge">Artma ve azalma</span></div>
+<div class="solution-block">
+<ol class="solution-steps">
+<li>"Hızı sayıyla orantılı" demek $N'=kN$ demektir. Ayır ve integral al: $N=300e^{kt}$.</li>
+<li>$N(3)=400$: $e^{3k}=\dfrac43$, $\;k=\dfrac13\ln\dfrac43\approx0{,}0959$.</li>
+<li><strong>a)</strong> $e^{kt}=2$: $t=\dfrac{\ln2}k\approx7{,}23$ saat. Başlangıç sayısı sadeleşti, yani cevap ona bağlı değil.</li>
+<li><strong>b)</strong> Saati antibiyotik anında sıfırla: $N=1200e^{-0{,}2t}=300$. $e^{-0{,}2t}=\dfrac14$, $\;t=\dfrac{\ln4}{0{,}2}\approx6{,}93$ saat.</li>
+</ol>
+<div class="answer-highlight"><span class="answer-label">Cevap:</span><span class="math">a) $\approx7{,}23$ saat, $\;$ b) $\approx6{,}93$ saat</span></div>
+</div></article>
+<footer class="sheet-footer"><span>Diferansiyel Denklemler · Fasikül 06</span><span>Özgün çalışma soruları</span></footer>
+
+  </main>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+</body>
+</html>

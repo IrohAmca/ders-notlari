@@ -243,8 +243,8 @@
       "code": "Konu & Çözümler",
       "subtitle": "Yüksek mertebe, BKK, Legendre, Laplace dönüşümleri, devre çözümleri, transfer fonksiyonu, akciğer RC modeli ve çıkmış vize/final çözümleri.",
       "accent": "navy",
-      "badge": "5 Fasikül",
-      "stats": "2 konu anlatımı · 2 sınav çözümü · final provası",
+      "badge": "6 Fasikül",
+      "stats": "2 konu anlatımı · 2 sınav çözümü · final provası · konu konu sorular",
       "path": "courses/diferansiyel-denklemler/index.html",
       "resources": [],
       "tags": [
@@ -300,6 +300,15 @@
           "meta": "2 deneme · 13 soru",
           "html": "courses/diferansiyel-denklemler/05_Final_Provasi.html",
           "pdf": "courses/diferansiyel-denklemler/pdf/05_Final_Provasi.pdf"
+        },
+        {
+          "id": "06_Konu_Konu_Sorular",
+          "label": "Fasikül 06",
+          "title": "Konu Konu Final Soruları",
+          "description": "Finalde beklenen beş başlığın her birinden üç soru: ısınma, sınav ayarı ve bir tık zor. Çözümleri adım adım, devre ve grafik çizimleriyle.",
+          "meta": "5 başlık · 15 soru",
+          "html": "courses/diferansiyel-denklemler/06_Konu_Konu_Sorular.html",
+          "pdf": "courses/diferansiyel-denklemler/pdf/06_Konu_Konu_Sorular.pdf"
         }
       ]
     },
